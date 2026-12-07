@@ -1,0 +1,9 @@
+# All rdfs:subClassOf triples by subject and object kind (named or anonymous).
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?s_named ?o_named (COUNT(*) AS ?n) WHERE {
+  ?s rdfs:subClassOf ?o .
+  BIND(isIRI(?s) AS ?s_named)
+  BIND(isIRI(?o) AS ?o_named)
+} GROUP BY ?s_named ?o_named

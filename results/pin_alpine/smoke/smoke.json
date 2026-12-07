@@ -1,0 +1,144 @@
+{
+ "check": "PIN-ALPINE-smoke",
+ "machine": "Alpine aa100",
+ "env_lock": "env/lock-alpine-pinned.txt",
+ "slurm_job_id": "35023282",
+ "hostname": "c3gpu-c2-u13",
+ "conda_prefix": "/projects/user/software/anaconda/envs/loco_lms_pinned",
+ "checks": {
+  "versions": {
+   "installed": {
+    "python": "3.10.13",
+    "torch": "2.2.1",
+    "transformers": "4.32.0",
+    "tokenizers": "0.13.3",
+    "bitsandbytes": "0.43.0",
+    "peft": "0.9.0",
+    "pysdd": "0.2.11",
+    "accelerate": "0.28.0",
+    "huggingface-hub": "0.21.4",
+    "safetensors": "0.4.2",
+    "sentencepiece": "0.2.0",
+    "numpy": "1.26.4",
+    "scikit-learn": "1.4.1.post1",
+    "datasets": "2.18.0",
+    "gdown": "5.1.0",
+    "torchvision": "0.17.1",
+    "torchaudio": "2.2.1"
+   },
+   "mismatches": {},
+   "pass": true
+  },
+  "cuda": {
+   "torch_version": "2.2.1",
+   "torch_cuda": "11.8",
+   "cudnn": 8700,
+   "cuda_available": true,
+   "arch_list": [
+    "sm_50",
+    "sm_60",
+    "sm_61",
+    "sm_70",
+    "sm_75",
+    "sm_80",
+    "sm_86",
+    "sm_37",
+    "sm_90",
+    "compute_37"
+   ],
+   "device_count": 1,
+   "device_name": "NVIDIA A100-PCIE-40GB MIG 3g.20gb",
+   "capability": [
+    8,
+    0
+   ],
+   "total_mem_gib": 19.62,
+   "nvidia_smi": "NVIDIA A100-PCIE-40GB, 590.48.01, 40960 MiB, Enabled\nNVIDIA A100-PCIE-40GB, 590.48.01, 40960 MiB, Enabled\nNVIDIA A100-PCIE-40GB, 590.48.01, 40960 MiB, Enabled",
+   "pass": true
+  },
+  "matmul": {
+   "fp32": {
+    "rel_err_vs_cpu_f64": 1.144894398616884e-06,
+    "tol": 0.001,
+    "s": 1.259,
+    "pass": true
+   },
+   "bf16": {
+    "rel_err_vs_cpu_f64": 0.0028775617275922046,
+    "tol": 0.05,
+    "s": 0.526,
+    "pass": true
+   },
+   "tf32_matmul_allowed": false,
+   "pass": true
+  },
+  "bnb": {
+   "bnb_version": "0.43.0",
+   "out_dtype": "torch.bfloat16",
+   "rel_err_vs_dequantized": 0.0,
+   "pass": true
+  },
+  "provenance": {
+   "numpy_blas_runtime": [
+    {
+     "internal_api": "mkl",
+     "version": "2020.0.4",
+     "filepath": "/projects/user/software/anaconda/envs/loco_lms_pinned/lib/libmkl_rt.so"
+    }
+   ],
+   "mkl_conda": {
+    "version": "2020.4",
+    "build": "h726a3e6_304",
+    "channel": "https://conda.anaconda.org/conda-forge/linux-64"
+   },
+   "torch_cuda": "11.8",
+   "cudnn": 8700,
+   "mapped_cublas_cudnn": [
+    "/projects/user/software/anaconda/envs/loco_lms_pinned/lib/libcublas.so.11.11.3.6",
+    "/projects/user/software/anaconda/envs/loco_lms_pinned/lib/libcublasLt.so.11.11.3.6",
+    "/projects/user/software/anaconda/envs/loco_lms_pinned/lib/python3.10/site-packages/torch/lib/libcudnn.so.8",
+    "/projects/user/software/anaconda/envs/loco_lms_pinned/lib/python3.10/site-packages/torch/lib/libcudnn_ops_infer.so.8"
+   ],
+   "libcublas_conda": {
+    "version": "11.11.3.6",
+    "build": "0",
+    "channel": "https://conda.anaconda.org/nvidia/linux-64"
+   },
+   "pytorch_conda": {
+    "version": "2.2.1",
+    "build": "py3.10_cuda11.8_cudnn8.7.0_0",
+    "channel": "https://conda.anaconda.org/pytorch/linux-64"
+   },
+   "numpy_version": "1.26.4",
+   "pass": true
+  },
+  "pysdd": {
+   "model_count": 3,
+   "models": [
+    {
+     "1": 1,
+     "2": 1
+    },
+    {
+     "1": 0,
+     "2": 0
+    },
+    {
+     "1": 0,
+     "2": 1
+    }
+   ],
+   "pysdd_file": "/projects/user/software/anaconda/envs/loco_lms_pinned/lib/python3.10/site-packages/pysdd/__init__.py",
+   "pass": true
+  },
+  "upstream": {
+   "modules": {
+    "utils.constraints": "/projects/user/loco-belief/third_party/loco-llm/utils/constraints.py",
+    "models.loco.model": "/projects/user/loco-belief/third_party/loco-llm/models/loco/model.py",
+    "models.loco.trainer": "/projects/user/loco-belief/third_party/loco-llm/models/loco/trainer.py"
+   },
+   "pass": true
+  }
+ },
+ "pass": true
+}

@@ -1,0 +1,42 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 4.13kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.10.13-slim-bookworm
+#2 DONE 0.5s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/9] FROM docker.io/library/python:3.10.13-slim-bookworm@sha256:1326d0fd281d283b077fd249e618339a44c9ca5aae6e05cb4f069a087e827922
+#4 DONE 0.0s
+
+#5 [7/9] RUN set -e; L=pysdd/lib/libsdd-2.0; mkdir -p /build/obj;     printf '%s\n' '#include "sdd.h"'       'extern int sdd_vtree_is_sub(const Vtree* vtree1, const Vtree* vtree2);'       'extern float hit_rate(SddHash* hash);'       'extern float ave_lookup_cost(SddHash* hash);' > /build/extern_inlines.c;     for f in $(find $L/src -name '*.c' | sort) /build/extern_inlines.c; do       gcc -O2 -std=c99 -fPIC -w -I$L -I$L/include -c "$f" -o "/build/obj/$(echo "$f" | tr '/' '_').o";     done;     rm pysdd/lib/sdd-2.0/lib/Linux/libsdd.a;     ar rcs pysdd/lib/sdd-2.0/lib/Linux/libsdd.a /build/obj/*.o;     pip install --no-cache-dir --no-build-isolation .
+#5 CACHED
+
+#6 [4/9] WORKDIR /build
+#6 CACHED
+
+#7 [6/9] WORKDIR /build/PySDD-0.2.11
+#7 CACHED
+
+#8 [5/9] RUN python -c "import urllib.request as u; u.urlretrieve('https://files.pythonhosted.org/packages/e2/eb/26991dfeb4a9e6ffb5f2c51673e492b407a10de066836eb302cedd528d76/PySDD-0.2.11.tar.gz', 'PySDD-0.2.11.tar.gz')"  && echo "c1ab11c8e3ce98fb415bb233a87834bfb57c5c50c12a509e4cbf2e496117363d  PySDD-0.2.11.tar.gz" | sha256sum -c -  && tar xzf PySDD-0.2.11.tar.gz
+#8 CACHED
+
+#9 [2/9] RUN apt-get update  && apt-get install -y --no-install-recommends gcc libc6-dev  && rm -rf /var/lib/apt/lists/*
+#9 CACHED
+
+#10 [3/9] RUN pip install --no-cache-dir cython==0.29.37 setuptools==68.2.2 wheel==0.41.2
+#10 CACHED
+
+#11 [8/9] RUN python -c "import pysdd.sdd, Cython, setuptools, sys; from importlib.metadata import version; print('python', sys.version.split()[0], 'pysdd', version('pysdd'), 'cython', Cython.__version__, 'setuptools', setuptools.__version__)"
+#11 CACHED
+
+#12 exporting to image
+#12 exporting layers done
+#12 writing image sha256:f0c87f9181e67c1d82e4d6b95ae78ed84e742af2ce99a7330d1eda9d11cc0957 done
+#12 naming to docker.io/library/pysdd-0211 done
+#12 DONE 0.0s

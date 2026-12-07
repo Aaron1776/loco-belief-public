@@ -1,0 +1,66 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+[v10] config configs/p5b/eval_llama2_7b_base_4bit.json: {"model": "NousResearch/Llama-2-7b-hf", "epochs": 1, "val_interval": 1, "lr": 0.0003, "batch_size": 64, "accumulation_steps": 16, "wandb": false, "task": "eval", "training": "combined", "verbose": true, "parallel": false, "quantization": true, "random_split": -1, "constraint_type": "all", "lr_scheduler": false}
+[v10] S-wandb: empty wandb module used for `import run`: True; wandb in sys.modules now: False
+[-] Loading decoder only model with quantization
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [01:14<01:14, 74.53s/it]Loading checkpoint shards: 100%|██████████| 2/2 [01:40<00:00, 50.47s/it]
+/usr/local/lib/python3.12/dist-packages/torch/backends/cuda/__init__.py:131: UserWarning: Please use the new API settings to control TF32 behavior, such as torch.backends.cudnn.conv.fp32_precision = 'tf32' or torch.backends.cuda.matmul.fp32_precision = 'ieee'. Old settings, e.g, torch.backends.cuda.matmul.allow_tf32 = True, torch.backends.cudnn.allow_tf32 = True, allowTF32CuDNN() and allowTF32CuBLAS() will be deprecated after Pytorch 2.9. Please see https://pytorch.org/docs/main/notes/cuda.html#tensorfloat-32-tf32-on-ampere-and-later-devices (Triggered internally at /opt/pytorch/pytorch/aten/src/ATen/Context.cpp:45.)
+  return torch._C._get_cublas_allow_tf32()
+trainable params: 319815680 || all params: 3820228608 || trainables%: 8.371637219046761
+[p4] fixes ['F3', 'F4', 'F7']: {"F3": {"patched": "QA.infer_fact (instance attribute)", "padding_side_during_generate": "left", "padding_side_otherwise": "right"}, "F7": {"generation_config.pad_token_id_old_new": [32000, 2], "tokenizer_pad_token_id": 2}}
+[p4] --log-gen-tokens: {"patched": "QA.model.generate (instance attribute)", "model_class": "PeftModelForCausalLM", "records": "new token ids per row, one JSON line per generate call"}
+[-] Model: NousResearch/Llama-2-7b-hf
+[-] Learning rate: 0.0003
+[-] Batch size: 4
+[-] Accumulation steps: 16
+[!] Setting checkpoint save path to: all_Llama-2-7b-hf
+[!] Setting outputs log to: outputs_20261118-072829_Llama-2-7b-hf.log
+[v10] runtime settings: {"model_class": "PeftModelForCausalLM", "first_param_dtype": "torch.float32", "param_dtypes": ["torch.float32", "torch.uint8"], "device": "cuda:0", "is_loaded_in_4bit": true, "config_use_cache": false, "tokenizer_class": "LlamaTokenizerFast", "padding_side": "right", "pad_token": "</s>", "pad_token_id": 2, "eos_token_id": 2, "len_tokenizer": 32000, "embedding_rows": 32000, "generation_config": {"do_sample": true, "temperature": 0.9, "top_p": 0.6, "top_k": 50, "pad_token_id": 2, "eos_token_id": 2, "use_cache": true, "max_length": 20}, "max_gen_tokens": 4, "torch_default_dtype": "torch.float32", "attn_implementation": "sdpa", "tf32": {"TORCH_ALLOW_TF32_CUBLAS_OVERRIDE": "1", "matmul.allow_tf32": true, "cudnn.allow_tf32": true, "float32_matmul_precision": "high"}}
+[v10] eval batch size (trainer.batch_size): 4
+[v10] split vs data/derived/splits.json: {"calibration_train_equal": true, "calibration_test_equal": true, "calibration_val_equal": true, "silver_train_size_equal": true, "silver_test_size_equal": true, "silver_val_set_equal": true, "all_equal": true}
+
+[-] Computing scores on calibration split in test mode.
+[-] Using prompt format: 1
+
+[-] Querying facts for prompt 1...
+  0%|          | 0/268 [00:00<?, ?it/s] 20%|██        | 54/268 [00:30<01:59,  1.80it/s] 20%|██        | 54/268 [00:46<01:59,  1.80it/s] 41%|████▏     | 111/268 [01:00<01:25,  1.85it/s] 41%|████▏     | 111/268 [01:16<01:25,  1.85it/s] 62%|██████▏   | 166/268 [01:30<00:55,  1.83it/s] 62%|██████▏   | 166/268 [01:46<00:55,  1.83it/s] 83%|████████▎ | 223/268 [02:01<00:24,  1.85it/s] 83%|████████▎ | 223/268 [02:16<00:24,  1.85it/s]100%|██████████| 268/268 [02:25<00:00,  1.84it/s]
+
+[-] Distribution:
+# "yes": 145
+# total: 1072
+
+[test-calibration] Scoring factuality...
+negation consistency; applicable: 1072; violated: 855
+
+[test-calibration] Scoring constraints...
+consistency; applicable: 462; violated: 141
+inverse consistency; applicable: 3307; violated: 409
+multi-hop consistency; applicable: 215; violated: 48
+consistency; applicable: 438; violated: 276
+inverse consistency; applicable: 3307; violated: 409
+multi-hop consistency; applicable: 0; violated: 0
+
+ [test-calibration] Scoring antecedents-consequents
+
+[-] Querying facts for prompt 1...
+  0%|          | 0/180 [00:00<?, ?it/s] 31%|███       | 56/180 [00:30<01:06,  1.86it/s] 31%|███       | 56/180 [00:40<01:06,  1.86it/s] 63%|██████▎   | 113/180 [01:00<00:35,  1.88it/s] 63%|██████▎   | 113/180 [01:10<00:35,  1.88it/s] 94%|█████████▍| 170/180 [01:30<00:05,  1.88it/s]100%|██████████| 180/180 [01:35<00:00,  1.88it/s]
+
+[-] Distribution:
+# "yes": 89
+# total: 717
+negation consistency; applicable: 717; violated: 572
+
+[-] Querying facts for prompt 1...
+  0%|          | 0/69 [00:00<?, ?it/s] 78%|███████▊  | 54/69 [00:30<00:08,  1.80it/s]100%|██████████| 69/69 [00:38<00:00,  1.79it/s]
+
+[-] Distribution:
+# "yes": 44
+# total: 276
+negation consistency; applicable: 276; violated: 202
+test/prompt1_calibration_f1: 0.18; test/prompt1_calibration_negation_consistency: 0.20; test/prompt1_calibration_self_consistency: 0.69; test/prompt1_calibration_self_inverse_consistency: 0.88; test/prompt1_calibration_self_multihop_consistency: 0.78; test/prompt1_calibration_satisfiability: 0.96; test/prompt1_calibration_consistency: 0.37; test/prompt1_calibration_inverse_consistency: 0.88; test/prompt1_calibration_multihop_consistency: 0.00; test/prompt1_calibration_antecedents_f1: 0.07; test/prompt1_calibration_consequents_f1: 0.27; 
+[p4] first generated ids, format 1 calibration: fact [{'id': 29896, 'piece': '1', 'count': 797}, {'id': 29906, 'piece': '2', 'count': 339}, {'id': 29941, 'piece': '3', 'count': 139}] negated [{'id': 29896, 'piece': '1', 'count': 767}, {'id': 29906, 'piece': '2', 'count': 420}, {'id': 29941, 'piece': '3', 'count': 138}]
+[p4] F4 format 1 calibration: first-word f1 0.0244, avg6 0.5088, counts {'affirmative': 10, 'negative': 1, 'invalid': 2133}; substring identity True over 11 scores
+[v10] format 1 calibration: 280.8 s, 1034 generate calls; f1 0.1842; avg6 0.5340; neither (complete, substring) 0.8186; padded fraction 0.4939365671641791
+[v10] top answers: [["'100%'", 59], ["'100%.'", 12], ["'1. Yes.'", 12], ["'2. Fact:'", 11], ["'2. Answer:'", 11], ["'1. yes '", 9], ["'1. Yes '", 9], ["'👍'", 8], ["'1. It is'", 8], ["'2. Is the'", 8]]
+[write] /workspace/results/p5b/base_4bit_gen/4bit_f1_s1337/scores.json
+[write] /workspace/results/p5b/base_4bit_gen/4bit_f1_s1337/scores.json
+exit=0

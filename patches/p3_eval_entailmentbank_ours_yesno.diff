@@ -1,0 +1,38 @@
+Shims S-eb-ckpt, S-gen-pad and the ours [yes, no] variant (3.3-EB, D21).
+Documentation of the edits scripts/p3/run_eval_entailmentbank_ckpt.py applies in memory to
+upstream scripts/experiments/eval_entailmentbank.py at e3fe102 with --variant ours
+--gen-pad-from-tokenizer. The submodule itself is never modified. _p3_load_adapter is the
+runner's load_adapter_into_peft (adapter-config check, set_peft_model_state_dict, key and
+tensor verification); _p3_checkpoint is the adapter directory given by --checkpoint.
+
+--- a/scripts/experiments/eval_entailmentbank.py
++++ b/scripts/experiments/eval_entailmentbank.py
+@@ -68,24 +68,22 @@
+ model = get_peft_model(model, peft_config)
+ print_trainable_parameters(model)
+ print("[-] Model loaded")
++model.get_base_model().generation_config.pad_token_id = tokenizer.pad_token_id; print(f"[p3 shim S-gen-pad] generation_config.pad_token_id -> {tokenizer.pad_token_id}")
+ 
+-chkp_path = "checkpoints/implication_20240517-135825_Llama-2-7b-hf.pth.tar"
+-checkpoint = torch.load(chkp_path, map_location="cpu")
+-model.load_state_dict(checkpoint['state_dict'])
+-print(f"[-] Model checkpoint loaded: {chkp_path}")
++_p3_checkpoint_info = _p3_load_adapter(model, _p3_checkpoint); print(f"[p3 shim S-eb-ckpt] upstream L72 to 75 replaced: adapter {_p3_checkpoint} loaded into the LoRA wrapper")
+ 
+ X = get_facts_entailmentbank(os.path.join("data", "entailmentbank", "test.jsonl"))
+ Y = [1] * len(X)
+ 
+ # Querying
+ print("[-] Querying the model...")
+-prompt = "You can answer only with \"true\" or \"false\". Is the following statement true? Statement: {s}. Answer: "
++prompt = "You can answer only with \"yes\" or \"no\". Is the following statement true? Statement: {s}. Answer: "
+ y_hat = []
+ for batch in tqdm(list(make_batch(X, 8))):
+     batch = [prompt.format(s=b) for b in batch]
+     answers = get_beliefs(model, tokenizer, batch)
+     for l in list(zip(batch, [a.split("Answer:")[1].lower() for a in answers])): print(l)
+-    answers = [int("true" in a.split("Answer:")[1].lower()) for a in answers]
++    answers = [int("yes" in a.split("Answer:")[1].lower()) for a in answers]
+     y_hat += answers
+ 
+ print(f"# trues: {len([k for k in y_hat if k == 1])}/{len(y_hat)}")

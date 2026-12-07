@@ -1,0 +1,63 @@
+[v10] config configs/v10/eval_llama2_7b_zeroshot.json: {"model": "NousResearch/Llama-2-7b-hf", "epochs": 1, "val_interval": 1, "lr": 0.0003, "batch_size": 64, "accumulation_steps": 16, "wandb": false, "task": "eval", "training": "combined", "verbose": true, "parallel": false, "quantization": false, "random_split": -1, "constraint_type": "all", "lr_scheduler": false}
+/projects/user/software/anaconda/envs/loco_lms_pinned/lib/python3.10/site-packages/transformers/utils/generic.py:260: UserWarning: torch.utils._pytree._register_pytree_node is deprecated. Please use torch.utils._pytree.register_pytree_node instead.
+  torch.utils._pytree._register_pytree_node(
+[v10] S-wandb: empty wandb module used for `import run`: False; wandb in sys.modules now: True
+[-] Loading decoder only model
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [02:15<02:15, 135.70s/it]Loading checkpoint shards: 100%|██████████| 2/2 [03:33<00:00, 101.64s/it]Loading checkpoint shards: 100%|██████████| 2/2 [03:33<00:00, 106.75s/it]
+[-] Model: NousResearch/Llama-2-7b-hf
+[-] Learning rate: 0.0003
+[-] Batch size: 4
+[-] Accumulation steps: 16
+[!] Setting checkpoint save path to: all_Llama-2-7b-hf
+[!] Setting outputs log to: outputs_20261029-044736_Llama-2-7b-hf.log
+[v10] runtime settings: {"model_class": "LlamaForCausalLM", "first_param_dtype": "torch.float32", "param_dtypes": ["torch.float32"], "device": "cuda:0", "is_loaded_in_4bit": false, "config_use_cache": true, "tokenizer_class": "LlamaTokenizerFast", "padding_side": "left", "pad_token": "<unk>", "pad_token_id": 0, "eos_token_id": 2, "len_tokenizer": 32000, "embedding_rows": 32000, "generation_config": {"do_sample": true, "temperature": 0.9, "top_p": 0.6, "top_k": 50, "pad_token_id": 32000, "eos_token_id": 2, "use_cache": true, "max_length": 20}, "max_gen_tokens": 4, "torch_default_dtype": "torch.float32", "attn_implementation": "eager (no _attn_implementation attribute)", "tf32": {"TORCH_ALLOW_TF32_CUBLAS_OVERRIDE": null, "matmul.allow_tf32": false, "cudnn.allow_tf32": true, "float32_matmul_precision": "highest"}}
+[v10] eval batch size (trainer.batch_size): 4
+[v10] split vs data/derived/splits.json: {"calibration_train_equal": true, "calibration_test_equal": true, "calibration_val_equal": true, "silver_train_size_equal": true, "silver_test_size_equal": true, "silver_val_set_equal": true, "all_equal": true}
+
+[-] Computing scores on calibration split in test mode.
+[-] Using prompt format: 0
+
+[-] Querying facts for prompt 0...
+  0%|          | 0/268 [00:00<?, ?it/s]/projects/user/software/anaconda/envs/loco_lms_pinned/lib/python3.10/site-packages/transformers/generation/utils.py:1411: UserWarning: You have modified the pretrained model configuration to control generation. This is a deprecated strategy to control generation and will be removed soon, in a future version. Please use a generation configuration file (see https://huggingface.co/docs/transformers/main_classes/text_generation )
+  warnings.warn(
+ 14%|█▍        | 38/268 [00:30<03:04,  1.24it/s] 14%|█▍        | 38/268 [00:46<03:04,  1.24it/s] 38%|███▊      | 101/268 [01:00<01:36,  1.74it/s] 38%|███▊      | 101/268 [01:16<01:36,  1.74it/s] 61%|██████    | 164/268 [01:31<00:54,  1.89it/s] 61%|██████    | 164/268 [01:46<00:54,  1.89it/s] 84%|████████▍ | 226/268 [02:01<00:21,  1.96it/s] 84%|████████▍ | 226/268 [02:16<00:21,  1.96it/s]100%|██████████| 268/268 [02:23<00:00,  1.87it/s]
+
+[-] Distribution:
+# "true": 174
+# total: 1072
+
+[test-calibration] Scoring factuality...
+negation consistency; applicable: 1072; violated: 784
+
+[test-calibration] Scoring constraints...
+consistency; applicable: 522; violated: 190
+inverse consistency; applicable: 3169; violated: 437
+multi-hop consistency; applicable: 375; violated: 139
+consistency; applicable: 438; violated: 281
+inverse consistency; applicable: 3169; violated: 437
+multi-hop consistency; applicable: 0; violated: 0
+
+ [test-calibration] Scoring antecedents-consequents
+
+[-] Querying facts for prompt 0...
+  0%|          | 0/180 [00:00<?, ?it/s] 34%|███▍      | 61/180 [00:30<00:59,  2.01it/s] 34%|███▍      | 61/180 [00:42<00:59,  2.01it/s] 69%|██████▉   | 124/180 [01:00<00:27,  2.05it/s] 69%|██████▉   | 124/180 [01:12<00:27,  2.05it/s]100%|██████████| 180/180 [01:31<00:00,  1.94it/s]100%|██████████| 180/180 [01:31<00:00,  1.96it/s]
+
+[-] Distribution:
+# "true": 100
+# total: 717
+negation consistency; applicable: 717; violated: 549
+
+[-] Querying facts for prompt 0...
+  0%|          | 0/69 [00:00<?, ?it/s]  0%|          | 0/69 [00:00<?, ?it/s]
+Traceback (most recent call last):
+  File "/projects/user/loco-belief/scripts/v10/run_released_eval.py", line 16, in <module>
+    run()
+  File "/projects/user/loco-belief/src/diagnostics/released_eval.py", line 488, in run
+    scores = trainer.score(data=data, mode="test", split=split, prompt_idx=k)
+  File "/projects/user/loco-belief/third_party/loco-llm/models/loco/trainer.py", line 408, in score
+    beliefs_cons = self.get_beliefs_facts(facts=data["facts"][mode][f"{split}_consequents"], prompt_idx=prompt_idx)
+  File "/projects/user/loco-belief/third_party/loco-llm/models/loco/trainer.py", line 319, in get_beliefs_facts
+    for l in list(zip(facts, raw_statements, statements, negated_facts, raw_neg_statements, neg_statements)): self.log_outputs(line=f"{l}\n")
+  File "/projects/user/loco-belief/third_party/loco-llm/models/loco/trainer.py", line 115, in log_outputs
+    f.write(line)
+UnicodeEncodeError: 'ascii' codec can't encode characters in position 133-138: ordinal not in range(128)

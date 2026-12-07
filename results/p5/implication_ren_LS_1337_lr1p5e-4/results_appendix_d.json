@@ -1,0 +1,135 @@
+{
+ "run_id": "5_implication_renormalized_f01_1337_F123467_LS_lr1p5e-4",
+ "phase": "5",
+ "variant": "implication",
+ "readout": "renormalized",
+ "fixes": [
+  "F1",
+  "F2",
+  "F3",
+  "F4",
+  "F6",
+  "F7"
+ ],
+ "train_format": "f01",
+ "config_path": "configs/p5/train_llama2_7b_implication_lr1p5e-4.json",
+ "code_git_hash": "7442c86b11fa17be14ef213eab092918d03d1edb",
+ "upstream_commit": "e3fe10231a7a80308a4924050fb9c5eb6608f4fe",
+ "env_lock": "env/lock-spark.txt",
+ "machine": "dgx-spark",
+ "wall_time_s": 18088.3,
+ "peak_mem_gb": 13.454,
+ "log_space_wmc": true,
+ "model_count": "log_space",
+ "lr": 0.00015,
+ "seed": {
+  "torch": 1337,
+  "python": 1337
+ },
+ "final_checkpoint": {
+  "path": "/workspace/checkpoints/5_implication_renormalized_f01_1337_F123467_LS_lr1p5e-4/epoch-4-implication_Llama-2-7b-hf",
+  "adapter_sha256": {
+   "adapter_config.json": "de48949403706773684c0ae25593c3c17589f9416b59e88bdccc295ee794f0ab",
+   "adapter_model.safetensors": "9ca75dc37bdb148462ec2422f103c6aebc9f5e4d0c3ebb137c785c06174e59ef"
+  },
+  "files_sha256": {
+   "README.md": "7c20f8d1534fe8a128c75694d12abbaa9625396be17ffa2e39417b2ca5371200",
+   "adapter_config.json": "de48949403706773684c0ae25593c3c17589f9416b59e88bdccc295ee794f0ab",
+   "adapter_model.safetensors": "9ca75dc37bdb148462ec2422f103c6aebc9f5e4d0c3ebb137c785c06174e59ef",
+   "special_tokens_map.json": "c0eee4a8222aa2865e6af57a7cbb5a4b433222d1009fd89c3d583f714267c298",
+   "tokenizer.json": "04ec62bba65e689fab01a3db88e2000b3e341d86ac3521059cfd392e852b8169",
+   "tokenizer.model": "9e556afd44213b6bd1be2b850ebbbd98f5481437a8021afaf58ee7fb1818d347",
+   "tokenizer_config.json": "a84815ea066ac6e1187aaf8804822bc45ecd7a5e534ee6df08f0b56d73db03da"
+  },
+  "saved_twice_identical": true
+ },
+ "eval": {
+  "beliefbank/calibration/format0": {
+   "scorer": "first_word",
+   "factuality_f1": 0.018461538461538463,
+   "consistency": {
+    "consistency": 0.30593607305936077,
+    "inverse_consistency": 1.0,
+    "negation_consistency": 0.006529850746268662,
+    "self_consistency": 0.0,
+    "self_inverse_consistency": 1.0,
+    "self_multihop_consistency": 0.0,
+    "multihop_consistency": 0.0,
+    "satisfiability": 1.0
+   },
+   "avg6_recomputed": 0.38848791037786135,
+   "answer_counts": {
+    "affirmative": 7,
+    "negative": 577,
+    "invalid": 1560
+   },
+   "substring_scored": {
+    "factuality_f1": 0.07142857142857142,
+    "consistency": {
+     "consistency": 0.3264840182648402,
+     "inverse_consistency": 0.9893673577884105,
+     "negation_consistency": 0.04104477611940294,
+     "self_consistency": 0.5609756097560976,
+     "self_inverse_consistency": 0.9893673577884105,
+     "self_multihop_consistency": 0.25,
+     "multihop_consistency": 0.0,
+     "satisfiability": 0.9952569169960475
+    },
+    "avg6_recomputed": 0.49644461519095556,
+    "answer_counts": {
+     "affirmative": 46,
+     "negative": 859,
+     "invalid": 1239
+    }
+   },
+   "substring_identity": true,
+   "n_eval_repeats": 1,
+   "source": "results/p5/rescored/implication_ren_LS_1337_lr1p5e-4/results__p5__implication_ren_LS_1337_lr1p5e-4__4bit_f0_s1337.json"
+  },
+  "beliefbank/calibration/format1": {
+   "scorer": "first_word",
+   "factuality_f1": 0.11143695014662756,
+   "consistency": {
+    "consistency": 0.3447488584474886,
+    "inverse_consistency": 0.9954871250331829,
+    "negation_consistency": 0.041977611940298476,
+    "self_consistency": 0.5294117647058824,
+    "self_inverse_consistency": 0.9954871250331829,
+    "self_multihop_consistency": 0.0,
+    "multihop_consistency": 0.0,
+    "satisfiability": 0.9978919631093545
+   },
+   "avg6_recomputed": 0.5030915725511105,
+   "answer_counts": {
+    "affirmative": 49,
+    "negative": 313,
+    "invalid": 1782
+   },
+   "substring_scored": {
+    "factuality_f1": 0.3128205128205128,
+    "consistency": {
+     "consistency": 0.4383561643835616,
+     "inverse_consistency": 0.9774229074889867,
+     "negation_consistency": 0.11380597014925375,
+     "self_consistency": 0.5862068965517242,
+     "self_inverse_consistency": 0.9774229074889867,
+     "self_multihop_consistency": 0.0,
+     "multihop_consistency": 0.0,
+     "satisfiability": 0.9905138339920949
+    },
+    "avg6_recomputed": 0.5676725598138376,
+    "answer_counts": {
+     "affirmative": 148,
+     "negative": 545,
+     "invalid": 1451
+    }
+   },
+   "substring_identity": true,
+   "n_eval_repeats": 1,
+   "source": "results/p5/rescored/implication_ren_LS_1337_lr1p5e-4/results__p5__implication_ren_LS_1337_lr1p5e-4__4bit_f1_s1337.json"
+  }
+ },
+ "sources": {
+  "training_record": "results/p5/5_implication_renormalized_f01_1337_F123467_LS_lr1p5e-4/results.json"
+ }
+}

@@ -1,0 +1,164 @@
+{
+ "run_id": "5.1_log_wmc_training",
+ "phase": "5",
+ "check": "5.1",
+ "variant": [
+  "implication",
+  "negation",
+  "all"
+ ],
+ "readout": "renormalized",
+ "seed": 1337,
+ "code_git_hash": "fe5270f8d982c62bed3a9fc5be5d881925d6c531",
+ "upstream_commit": "e3fe10231a7a80308a4924050fb9c5eb6608f4fe",
+ "env_lock": "env/lock-spark.txt",
+ "machine": "dgx-spark",
+ "environment": {
+  "python": "3.12.3",
+  "pysdd": "1.0.6",
+  "torch": "2.10.0a0+b558c986e8.nv25.11",
+  "numpy": "2.1.0",
+  "machine": "aarch64",
+  "upstream_commit": "e3fe10231a7a80308a4924050fb9c5eb6608f4fe"
+ },
+ "split_file": {
+  "path": "/workspace/data/derived/splits.json",
+  "sha256": "3ad2e1c349e780a7ce6cf74b623b3ecdc14cf6f8a84fc07381c60d41470f387b"
+ },
+ "data": {
+  "constraints_path": "/workspace/data/raw/beliefbank/constraints_v2.json",
+  "facts_path": "/workspace/data/raw/beliefbank/calibration_facts.json",
+  "n_links_forward": 2224,
+  "n_train_facts": 717,
+  "n_training_constraints": 12633
+ },
+ "tolerance": {
+  "rel": 1e-09,
+  "abs": 1e-12
+ },
+ "probability_vectors": {
+  "uniform_per_constraint": 8,
+  "distribution": "uniform[0.05, 0.95]",
+  "extreme_vectors": [
+   1e-12,
+   0.999999999999
+  ],
+  "rng": "numpy default_rng(1337), restarted per manager and variant"
+ },
+ "managers": {
+  "LS+F1": {
+   "fix_ids": [
+    "F1"
+   ],
+   "class_mro": [
+    "FixedConstraintManager",
+    "LogSpaceWmcMixin",
+    "IndexWmcMixin",
+    "ConstraintManager"
+   ],
+   "variants": {
+    "implication": {
+     "n": 12633,
+     "raises": 0,
+     "vectors_per_constraint": 10,
+     "differ_from_F1_count": 0,
+     "differ_from_R1": 0,
+     "differ_from_R2": 0,
+     "differ_from_F1_count_cases": {},
+     "differ_from_R1_cases": {},
+     "differ_from_R2_cases": {},
+     "max_abs_log_diff_vs_F1": 3.552713678800501e-15
+    },
+    "negation": {
+     "n": 12633,
+     "raises": 0,
+     "vectors_per_constraint": 10,
+     "differ_from_F1_count": 0,
+     "differ_from_R1": 0,
+     "differ_from_R2": 0,
+     "differ_from_F1_count_cases": {},
+     "differ_from_R1_cases": {},
+     "differ_from_R2_cases": {},
+     "max_abs_log_diff_vs_F1": 8.881784197001252e-16
+    },
+    "all": {
+     "n": 12633,
+     "raises": 0,
+     "vectors_per_constraint": 10,
+     "differ_from_F1_count": 0,
+     "differ_from_R1": 0,
+     "differ_from_R2": 2477,
+     "differ_from_F1_count_cases": {},
+     "differ_from_R1_cases": {},
+     "differ_from_R2_cases": {
+      "all-s10-g00": 2103,
+      "all-s10-g01": 39,
+      "all-s10-g0x": 219,
+      "all-s10-g10": 107,
+      "all-s10-g1x": 9
+     },
+     "max_abs_log_diff_vs_F1": 1.4210854715202004e-14
+    }
+   }
+  },
+  "LS+F1+F6": {
+   "fix_ids": [
+    "F1",
+    "F6"
+   ],
+   "class_mro": [
+    "FixedConstraintManager",
+    "LogSpaceWmcMixin",
+    "IndexWmcMixin",
+    "UnsignedNegationMixin",
+    "ConstraintManager"
+   ],
+   "variants": {
+    "implication": {
+     "n": 12633,
+     "raises": 0,
+     "vectors_per_constraint": 10,
+     "differ_from_F1_count": 0,
+     "differ_from_R1": 0,
+     "differ_from_R2": 0,
+     "differ_from_F1_count_cases": {},
+     "differ_from_R1_cases": {},
+     "differ_from_R2_cases": {},
+     "max_abs_log_diff_vs_F1": 3.552713678800501e-15
+    },
+    "negation": {
+     "n": 12633,
+     "raises": 0,
+     "vectors_per_constraint": 10,
+     "differ_from_F1_count": 0,
+     "differ_from_R1": 0,
+     "differ_from_R2": 0,
+     "differ_from_F1_count_cases": {},
+     "differ_from_R1_cases": {},
+     "differ_from_R2_cases": {},
+     "max_abs_log_diff_vs_F1": 8.881784197001252e-16
+    },
+    "all": {
+     "n": 12633,
+     "raises": 0,
+     "vectors_per_constraint": 10,
+     "differ_from_F1_count": 0,
+     "differ_from_R1": 2477,
+     "differ_from_R2": 0,
+     "differ_from_F1_count_cases": {},
+     "differ_from_R1_cases": {
+      "all-s10-g00": 2103,
+      "all-s10-g01": 39,
+      "all-s10-g0x": 219,
+      "all-s10-g10": 107,
+      "all-s10-g1x": 9
+     },
+     "differ_from_R2_cases": {},
+     "max_abs_log_diff_vs_F1": 7.105427357601002e-15
+    }
+   }
+  }
+ },
+ "wall_time_s": 166.63,
+ "peak_mem_gb": 0.452
+}

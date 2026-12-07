@@ -1,0 +1,125 @@
+{
+  "cpu_only": false,
+  "argv": [
+    "scripts/pin_spark/smoke.py",
+    "--out",
+    "results/pin_spark/smoke/smoke_gpu.json"
+  ],
+  "versions": {
+    "python": "3.10.13",
+    "machine": "aarch64",
+    "torch": "2.10.0+cu130",
+    "transformers": "4.32.0",
+    "tokenizers": "0.13.3",
+    "peft": "0.9.0",
+    "accelerate": "0.28.0",
+    "bitsandbytes": "0.50.2",
+    "huggingface-hub": "0.21.4",
+    "safetensors": "0.4.2",
+    "sentencepiece": "0.2.0",
+    "numpy": "1.26.4",
+    "regex": "2023.12.25",
+    "scikit-learn": "1.4.1.post1",
+    "scipy": "1.12.0",
+    "datasets": "2.18.0",
+    "pysdd": "0.2.11",
+    "triton": "3.6.0",
+    "typing_extensions": "4.16.0",
+    "torch.version.cuda": "13.0",
+    "TORCH_ALLOW_TF32_CUBLAS_OVERRIDE": null,
+    "matmul.allow_tf32": false,
+    "cudnn.allow_tf32": true,
+    "float32_matmul_precision": "highest",
+    "s": 0.71
+  },
+  "compile": {
+    "files": 38,
+    "syntax_errors": [],
+    "ok": true,
+    "s": 0.02
+  },
+  "tokenizer": {
+    "class": "LlamaTokenizerFast",
+    "len": 32000,
+    "pad_token": "<unk>",
+    "pad_token_id": 0,
+    "padding_side": "left",
+    "example_ids": [
+      1,
+      1317,
+      372,
+      1565,
+      393,
+      385,
+      394,
+      10222,
+      2124,
+      338,
+      263,
+      11199,
+      29973,
+      673,
+      29901,
+      29871
+    ],
+    "ok": true,
+    "s": 0.29
+  },
+  "cuda": {
+    "arch_list": [
+      "sm_80",
+      "sm_90",
+      "sm_100",
+      "sm_110",
+      "sm_120",
+      "compute_120"
+    ],
+    "device": "NVIDIA GB10",
+    "capability": [
+      12,
+      1
+    ],
+    "torch.float32": {
+      "rel_err_vs_cpu_fp64": 1.1451317882190662e-06,
+      "s": 2.359
+    },
+    "torch.bfloat16": {
+      "rel_err_vs_cpu_fp64": 0.0028778592362282045,
+      "s": 2.093
+    },
+    "fp32_looks_like_tf32": false,
+    "ok": true,
+    "s": 5.09
+  },
+  "bnb": {
+    "rel_err": 0.09183449298143387,
+    "ok": true,
+    "s": 1.31
+  },
+  "tiny4bit": {
+    "model_class": "PeftModelForCausalLM",
+    "linear4bit_targets": [
+      "down_proj",
+      "gate_proj",
+      "k_proj",
+      "o_proj",
+      "q_proj",
+      "up_proj",
+      "v_proj"
+    ],
+    "logits_shape": [
+      1,
+      5,
+      32000
+    ],
+    "logits_finite": true,
+    "generated_shape": [
+      1,
+      9
+    ],
+    "is_loaded_in_4bit": true,
+    "ok": true,
+    "s": 1.58
+  },
+  "all_ok": true
+}

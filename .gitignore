@@ -1,0 +1,21 @@
+# Large artifacts live only on the DGX Spark
+# data/derived/ is versioned for small derived files only (D14)
+data/*
+!data/derived/
+checkpoints/
+hf_cache/
+wandb/
+*.log
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# IDE and OS
+.idea/
+.DS_Store
+
+# Results logs are evidence; the *.log rule above must not drop them (found 2026-10-28)
+!results/**/*.log

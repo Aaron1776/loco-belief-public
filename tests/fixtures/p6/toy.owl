@@ -1,0 +1,97 @@
+<?xml version="1.0"?>
+<!-- Phase 6 toy ontology (6.1 tooling check and survey tests). Hand-written, RDF/XML like the
+     released DOID and Mondo files. Own namespace http://example.org/toy/TOY_, one foreign class.
+
+     Asserted:
+       T2 infectious disease  SubClassOf T1 disease
+       T3 genetic disease     SubClassOf T1
+       T2 DisjointWith T3                                   (pairwise, owl:disjointWith)
+       T4 viral disease, T5 bacterial disease, T8 fungal disease  SubClassOf T2
+       AllDisjointClasses(T4, T5, T8)                       (n-ary)
+       T7 monogenic disease   SubClassOf T3
+       T9 pneumonia           SubClassOf T1, SubClassOf (located in some OTH_1 lung)
+       T10 viral pneumonia    EquivalentTo T9 and T4        (two inferred named parents)
+       T11 obsolete class     SubClassOf T1, owl:deprecated true
+     Expected counts (OWL API): 11 named classes (10 TOY_, 1 OTH_), 9 SubClassOf, 1 EquivalentClasses,
+     2 DisjointClasses, 1 object property. -->
+<rdf:RDF xmlns="http://example.org/toy#"
+     xml:base="http://example.org/toy"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
+    <owl:Ontology rdf:about="http://example.org/toy.owl">
+        <owl:versionIRI rdf:resource="http://example.org/toy/releases/2026-11-17/toy.owl"/>
+    </owl:Ontology>
+
+    <owl:ObjectProperty rdf:about="http://example.org/toy/located_in">
+        <rdfs:label xml:lang="en">located in</rdfs:label>
+    </owl:ObjectProperty>
+
+    <owl:Class rdf:about="http://example.org/toy/TOY_0001">
+        <rdfs:label xml:lang="en">disease</rdfs:label>
+    </owl:Class>
+    <owl:Class rdf:about="http://example.org/toy/TOY_0002">
+        <rdfs:label xml:lang="en">infectious disease</rdfs:label>
+        <rdfs:subClassOf rdf:resource="http://example.org/toy/TOY_0001"/>
+        <owl:disjointWith rdf:resource="http://example.org/toy/TOY_0003"/>
+    </owl:Class>
+    <owl:Class rdf:about="http://example.org/toy/TOY_0003">
+        <rdfs:label xml:lang="en">genetic disease</rdfs:label>
+        <rdfs:subClassOf rdf:resource="http://example.org/toy/TOY_0001"/>
+    </owl:Class>
+    <owl:Class rdf:about="http://example.org/toy/TOY_0004">
+        <rdfs:label xml:lang="en">viral disease</rdfs:label>
+        <rdfs:subClassOf rdf:resource="http://example.org/toy/TOY_0002"/>
+    </owl:Class>
+    <owl:Class rdf:about="http://example.org/toy/TOY_0005">
+        <rdfs:label xml:lang="en">bacterial disease</rdfs:label>
+        <rdfs:subClassOf rdf:resource="http://example.org/toy/TOY_0002"/>
+    </owl:Class>
+    <owl:Class rdf:about="http://example.org/toy/TOY_0007">
+        <rdfs:label xml:lang="en">monogenic disease</rdfs:label>
+        <rdfs:subClassOf rdf:resource="http://example.org/toy/TOY_0003"/>
+    </owl:Class>
+    <owl:Class rdf:about="http://example.org/toy/TOY_0008">
+        <rdfs:label xml:lang="en">fungal disease</rdfs:label>
+        <rdfs:subClassOf rdf:resource="http://example.org/toy/TOY_0002"/>
+    </owl:Class>
+    <owl:Class rdf:about="http://example.org/toy/TOY_0009">
+        <rdfs:label xml:lang="en">pneumonia</rdfs:label>
+        <rdfs:subClassOf rdf:resource="http://example.org/toy/TOY_0001"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://example.org/toy/located_in"/>
+                <owl:someValuesFrom rdf:resource="http://example.org/other/OTH_0001"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    <owl:Class rdf:about="http://example.org/toy/TOY_0010">
+        <rdfs:label xml:lang="en">viral pneumonia</rdfs:label>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://example.org/toy/TOY_0009"/>
+                    <rdf:Description rdf:about="http://example.org/toy/TOY_0004"/>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+    <owl:Class rdf:about="http://example.org/toy/TOY_0011">
+        <rdfs:label xml:lang="en">obsolete disease</rdfs:label>
+        <rdfs:subClassOf rdf:resource="http://example.org/toy/TOY_0001"/>
+        <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    </owl:Class>
+    <owl:Class rdf:about="http://example.org/other/OTH_0001">
+        <rdfs:label xml:lang="en">lung</rdfs:label>
+    </owl:Class>
+
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://example.org/toy/TOY_0004"/>
+            <rdf:Description rdf:about="http://example.org/toy/TOY_0005"/>
+            <rdf:Description rdf:about="http://example.org/toy/TOY_0008"/>
+        </owl:members>
+    </rdf:Description>
+</rdf:RDF>

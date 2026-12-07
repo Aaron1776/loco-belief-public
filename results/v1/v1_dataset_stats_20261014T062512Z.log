@@ -1,0 +1,27 @@
+[links] {'top_level_keys': ['directed', 'multigraph', 'graph', 'nodes', 'links'], 'nodes': 1846, 'links_total': 4060, 'links_by_direction_and_weight': {'forward:yes_yes': 1836, 'back:yes_yes': 1836, 'forward:yes_no': 388}, 'forward_links': 2224, 'forward_unique_source_target_pairs': 2224, 'forward_duplicate_pairs': 0, 'forward_negated_antecedent': 0, 'forward_negated_consequent': 388, 'forward_distinct_antecedent_predicates': 147, 'forward_distinct_consequent_predicates': 1662}
+[calibration] facts=1072 entities=7 T1=796 T2=276 train=717 val=79 grounded={'whole_set': 14039, 'T1': 14005, 'train_split': 12633}
+[silver] facts=12636 entities=85 T1=9504 T2=3132 train=8554 val=None grounded={'whole_set': 170457, 'T1': 169913, 'train_split': 152832}
+[entailmentbank] {"lines": 340, "depth_of_proof_histogram": {"0": 1, "1": 86, "2": 90, "3": 72, "4": 53, "5": 22, "6": 14, "7": 2}, "all": {"trees": 340, "unique_ids": 339, "sum_length_of_proof": 1109, "sum_proof_steps_arrows": 1109, "length_of_proof_equals_arrow_count_all": true, "sum_triples": 1526, "sum_intermediate_conclusions": 1109, "sum_sent_ids_used_in_proof": 1526, "upstream_statements": 2635, "upstream_statements_unique_strings": 2393, "mean_nodes_per_tree_triples_plus_intermediates": 7.75, "mean_nodes_per_tree_used_sents_plus_intermediates": 7.75, "mean_steps_per_tree": 3.2618}, "depth_le_5": {"trees": 324, "unique_ids": 323, "sum_length_of_proof": 964, "sum_proof_steps_arrows": 964, "length_of_proof_equals_arrow_count_all": true, "sum_triples": 1364, "sum_intermediate_conclusions": 964, "sum_sent_ids_used_in_proof": 1364, "upstream_statements": 2328, "upstream_statements_unique_strings": 2125, "mean_nodes_per_tree_triples_plus_intermediates": 7.1852, "mean_nodes_per_tree_used_sents_plus_intermediates": 7.1852, "mean_steps_per_tree": 2.9753}}
+[conceptnet] train_facts.json (267 bytes):
+{"human": {"IsA,human": "yes"}, "boat": {"IsA,boat": "yes"}, "animal": {"IsA,animal": "yes"}, "city": {"IsA,city": "yes"}, "car": {"IsA,car": "yes"}, "phone": {"IsA,phone": "yes"}, "rock": {"IsA,rock": "yes"}, "earth": {"IsA,earth": "yes"}, "sky": {"IsA,sky": "yes"}}
+
+[comparison] name | paper | measured
+  calibration.facts | 1072 | 1072 | equal=True
+  calibration.entities | 7 | 7 | equal=True
+  calibration.antecedents | 796 | 796 | equal=True
+  calibration.consequents | 276 | 276 | equal=True
+  calibration.grounded_constraints | 14005 | {'whole_set': 14039, 'T1': 14005, 'train_split': 12633} | equal candidates=['T1']
+  silver.facts | 12636 | 12636 | equal=True
+  silver.entities | 85 | 85 | equal=True
+  silver.antecedents | 9504 | 9504 | equal=True
+  silver.consequents | 3132 | 3132 | equal=True
+  silver.grounded_constraints | 169913 | {'whole_set': 170457, 'T1': 169913, 'train_split': 152832} | equal candidates=['T1']
+  abstract_implications | 2224 | {'forward_links': 2224, 'forward_unique_pairs': 2224, 'links_total': 4060} | equal candidates=['forward_links', 'forward_unique_pairs']
+  entailmentbank.trees | 302 | {'lines_all': 340, 'unique_ids_all': 339, 'lines_depth_le_5': 324} | equal candidates=[]
+  entailmentbank.constraints | 805 | {'sum_length_of_proof_all': 1109, 'sum_length_of_proof_depth_le_5': 964} | equal candidates=[]
+  entailmentbank.statement_nodes_per_tree | 6.57 | {'triples_plus_intermediates_all': 7.75, 'triples_plus_intermediates_depth_le_5': 7.1852, 'used_sents_plus_intermediates_all': 7.75, 'used_sents_plus_intermediates_depth_le_5': 7.1852} | equal candidates=[]
+  entailmentbank.constraints_per_tree | 2.66 | {'mean_steps_all': 3.2618, 'mean_steps_depth_le_5': 2.9753} | equal candidates=[]
+  entailmentbank.table17_total_statements | 2635 | {'upstream_statements_all': 2635, 'upstream_statements_depth_le_5': 2328, 'unique_strings_all': 2393} | equal candidates=['upstream_statements_all']
+  class_balance.true_fraction_approx | 0.1 | {'calibration': 0.300373, 'silver': 0.280073} | equal candidates=[]
+[meta] wrote results/v1/v1_dataset_stats_20261014T062512Z.json
+[meta] wrote results/v1/v1_dataset_stats_20261014T062512Z.log

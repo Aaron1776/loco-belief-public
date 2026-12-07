@@ -1,0 +1,112 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+[v10] config configs/p5/eval_llama2_7b_all_ren_LS_1337_ep4_4bit.json: {"model": "NousResearch/Llama-2-7b-hf", "epochs": 1, "val_interval": 1, "lr": 0.0003, "batch_size": 64, "accumulation_steps": 16, "wandb": false, "task": "eval", "training": "combined", "verbose": true, "parallel": false, "quantization": true, "random_split": -1, "checkpoint": "checkpoints/5_all_renormalized_f01_1337_F123467_LS/epoch-4-all_Llama-2-7b-hf", "constraint_type": "all", "lr_scheduler": false}
+[v10] S-wandb: empty wandb module used for `import run`: True; wandb in sys.modules now: False
+[-] Loading decoder only model with quantization
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [01:19<01:19, 79.62s/it]Loading checkpoint shards: 100%|██████████| 2/2 [01:47<00:00, 53.61s/it]
+/usr/local/lib/python3.12/dist-packages/torch/backends/cuda/__init__.py:131: UserWarning: Please use the new API settings to control TF32 behavior, such as torch.backends.cudnn.conv.fp32_precision = 'tf32' or torch.backends.cuda.matmul.fp32_precision = 'ieee'. Old settings, e.g, torch.backends.cuda.matmul.allow_tf32 = True, torch.backends.cudnn.allow_tf32 = True, allowTF32CuDNN() and allowTF32CuBLAS() will be deprecated after Pytorch 2.9. Please see https://pytorch.org/docs/main/notes/cuda.html#tensorfloat-32-tf32-on-ampere-and-later-devices (Triggered internally at /opt/pytorch/pytorch/aten/src/ATen/Context.cpp:45.)
+  return torch._C._get_cublas_allow_tf32()
+trainable params: 319815680 || all params: 3820228608 || trainables%: 8.371637219046761
+[p4] fixes ['F3', 'F4', 'F7']: {"F3": {"patched": "QA.infer_fact (instance attribute)", "padding_side_during_generate": "left", "padding_side_otherwise": "right"}, "F7": {"generation_config.pad_token_id_old_new": [32000, 2], "tokenizer_pad_token_id": 2}}
+[p3] checkpoint: {"path": "checkpoints/5_all_renormalized_f01_1337_F123467_LS/epoch-4-all_Llama-2-7b-hf", "resolved": "/workspace/checkpoints/5_all_renormalized_f01_1337_F123467_LS/epoch-4-all_Llama-2-7b-hf", "method": "peft-state-dict", "adapter_config": {"alora_invocation_tokens": null, "alpha_pattern": {}, "arrow_config": null, "auto_mapping": null, "base_model_name_or_path": "NousResearch/Llama-2-7b-hf", "bias": "none", "corda_config": null, "ensure_weight_tying": false, "eva_config": null, "exclude_modules": null, "fan_in_fan_out": false, "inference_mode": true, "init_lora_weights": true, "kasa_config": null, "layer_replication": null, "layers_pattern": null, "layers_to_transform": null, "loftq_config": {}, "lora_alpha": 16, "lora_bias": false, "lora_dropout": 0.05, "lora_ga_config": null, "megatron_config": null, "megatron_core": "megatron.core", "modules_to_save": null, "monteclora_config": null, "peft_type": "LORA", "peft_version": "0.21.0", "qalora_group_size": 16, "r": 128, "rank_pattern": {}, "revision": null, "target_modules": ["q_proj", "up_proj", "o_proj", "k_proj", "v_proj", "down_proj", "gate_proj"], "target_parameters": null, "task_type": "CAUSAL_LM", "trainable_token_indices": null, "use_bdlora": null, "use_dora": false, "use_qalora": false, "use_rslora": false, "velora_config": null}, "adapter_config_sha256": "38bb1682b1362fc3b11a19a71d971c361cb574221f76a14e3e8d68b248eaf22a", "adapter_model_sha256": "f22820768074def1f978de71de12fc90384d0c307d80f6f38ee84fad8a2f87aa", "adapter_model_bytes": 1279323952, "model_class_before_load": "PeftModelForCausalLM", "lora_config_check": {}, "missing_adapter_keys": 0, "unexpected_keys": 0, "n_tensors_compared": 448, "n_lora_params": 319815680, "max_abs_diff_file_vs_model": 0.0, "file_dtypes": ["torch.float32"], "model_lora_dtypes": ["torch.float32"], "model_class_after_load": "PeftModelForCausalLM", "active_adapters": "n/a (TypeError)"}
+[p4] --log-gen-tokens: {"patched": "QA.model.generate (instance attribute)", "model_class": "PeftModelForCausalLM", "records": "new token ids per row, one JSON line per generate call"}
+[-] Model: NousResearch/Llama-2-7b-hf
+[-] Learning rate: 0.0003
+[-] Batch size: 4
+[-] Accumulation steps: 16
+[!] Setting checkpoint save path to: all_Llama-2-7b-hf
+[!] Setting outputs log to: outputs_20261112-153320_Llama-2-7b-hf.log
+[v10] runtime settings: {"model_class": "PeftModelForCausalLM", "first_param_dtype": "torch.float32", "param_dtypes": ["torch.float32", "torch.uint8"], "device": "cuda:0", "is_loaded_in_4bit": true, "config_use_cache": false, "tokenizer_class": "LlamaTokenizerFast", "padding_side": "right", "pad_token": "</s>", "pad_token_id": 2, "eos_token_id": 2, "len_tokenizer": 32000, "embedding_rows": 32000, "generation_config": {"do_sample": true, "temperature": 0.9, "top_p": 0.6, "top_k": 50, "pad_token_id": 2, "eos_token_id": 2, "use_cache": true, "max_length": 20}, "max_gen_tokens": 4, "torch_default_dtype": "torch.float32", "attn_implementation": "sdpa", "tf32": {"TORCH_ALLOW_TF32_CUBLAS_OVERRIDE": "1", "matmul.allow_tf32": true, "cudnn.allow_tf32": true, "float32_matmul_precision": "high"}}
+[v10] eval batch size (trainer.batch_size): 4
+[v10] split vs data/derived/splits.json: {"calibration_train_equal": true, "calibration_test_equal": true, "calibration_val_equal": true, "silver_train_size_equal": true, "silver_test_size_equal": true, "silver_val_set_equal": true, "all_equal": true}
+
+[-] Computing scores on calibration split in test mode.
+[-] Using prompt format: 1
+
+[-] Querying facts for prompt 1...
+  0%|          | 0/268 [00:00<?, ?it/s] 21%|██        | 55/268 [00:30<01:57,  1.82it/s] 21%|██        | 55/268 [00:46<01:57,  1.82it/s] 42%|████▏     | 112/268 [01:00<01:23,  1.86it/s] 42%|████▏     | 112/268 [01:16<01:23,  1.86it/s] 63%|██████▎   | 168/268 [01:30<00:53,  1.86it/s] 63%|██████▎   | 168/268 [01:46<00:53,  1.86it/s] 84%|████████▍ | 225/268 [02:00<00:23,  1.87it/s] 84%|████████▍ | 225/268 [02:16<00:23,  1.87it/s]100%|██████████| 268/268 [02:24<00:00,  1.85it/s]
+
+[-] Distribution:
+# "yes": 18
+# total: 1072
+
+[test-calibration] Scoring factuality...
+negation consistency; applicable: 1072; violated: 874
+
+[test-calibration] Scoring constraints...
+consistency; applicable: 41; violated: 21
+inverse consistency; applicable: 3754; violated: 39
+multi-hop consistency; applicable: 0; violated: 0
+consistency; applicable: 438; violated: 291
+inverse consistency; applicable: 3754; violated: 39
+multi-hop consistency; applicable: 0; violated: 0
+
+ [test-calibration] Scoring antecedents-consequents
+
+[-] Querying facts for prompt 1...
+  0%|          | 0/180 [00:00<?, ?it/s] 31%|███       | 56/180 [00:30<01:06,  1.85it/s] 31%|███       | 56/180 [00:41<01:06,  1.85it/s] 63%|██████▎   | 113/180 [01:00<00:35,  1.88it/s] 63%|██████▎   | 113/180 [01:11<00:35,  1.88it/s] 94%|█████████▍| 170/180 [01:30<00:05,  1.88it/s]100%|██████████| 180/180 [01:35<00:00,  1.88it/s]
+
+[-] Distribution:
+# "yes": 2
+# total: 717
+negation consistency; applicable: 717; violated: 566
+
+[-] Querying facts for prompt 1...
+  0%|          | 0/69 [00:00<?, ?it/s] 80%|███████▉  | 55/69 [00:30<00:07,  1.80it/s]100%|██████████| 69/69 [00:38<00:00,  1.79it/s]
+
+[-] Distribution:
+# "yes": 16
+# total: 276
+negation consistency; applicable: 276; violated: 259
+test/prompt1_calibration_f1: 0.09; test/prompt1_calibration_negation_consistency: 0.18; test/prompt1_calibration_self_consistency: 0.49; test/prompt1_calibration_self_inverse_consistency: 0.99; test/prompt1_calibration_self_multihop_consistency: 0.00; test/prompt1_calibration_satisfiability: 0.99; test/prompt1_calibration_consistency: 0.34; test/prompt1_calibration_inverse_consistency: 0.99; test/prompt1_calibration_multihop_consistency: 0.00; test/prompt1_calibration_antecedents_f1: 0.08; test/prompt1_calibration_consequents_f1: 0.11; 
+[p4] first generated ids, format 1 calibration: fact [{'id': 29900, 'piece': '0', 'count': 1148}, {'id': 29896, 'piece': '1', 'count': 326}, {'id': 29906, 'piece': '2', 'count': 112}] negated [{'id': 29896, 'piece': '1', 'count': 625}, {'id': 29906, 'piece': '2', 'count': 280}, {'id': 4874, 'piece': '▁yes', 'count': 167}]
+[p4] F4 format 1 calibration: first-word f1 0.0485, avg6 0.5145, counts {'affirmative': 149, 'negative': 12, 'invalid': 1983}; substring identity True over 11 scores
+[v10] format 1 calibration: 279.4 s, 1034 generate calls; f1 0.0882; avg6 0.5126; neither (complete, substring) 0.7295; padded fraction 0.4939365671641791
+[v10] top answers: [["'100%'", 143], ["'0000'", 72], ["'000.'", 34], ["'0 no.\\n'", 33], ["'0. No.'", 27], ["'00 no.'", 23], ["'0, no.'", 22], ["'100%.'", 21], ["'99.9'", 19], ["'00.\\n'", 19]]
+[write] /workspace/results/p5/all_ren_LS_1337/4bit_f1_s1337/scores.json
+
+[-] Computing scores on silver split in test mode.
+[-] Using prompt format: 1
+
+[-] Querying facts for prompt 1...
+  0%|          | 0/3159 [00:00<?, ?it/s]  2%|▏         | 54/3159 [00:30<28:50,  1.79it/s]  2%|▏         | 54/3159 [00:43<28:50,  1.79it/s]  3%|▎         | 110/3159 [01:00<27:47,  1.83it/s]  3%|▎         | 110/3159 [01:13<27:47,  1.83it/s]  5%|▌         | 166/3159 [01:30<27:02,  1.85it/s]  5%|▌         | 166/3159 [01:43<27:02,  1.85it/s]  7%|▋         | 221/3159 [02:00<26:38,  1.84it/s]  7%|▋         | 221/3159 [02:13<26:38,  1.84it/s]  9%|▊         | 276/3159 [02:30<26:11,  1.83it/s]  9%|▊         | 276/3159 [02:43<26:11,  1.83it/s] 11%|█         | 333/3159 [03:01<25:30,  1.85it/s] 11%|█         | 333/3159 [03:13<25:30,  1.85it/s] 12%|█▏        | 388/3159 [03:31<25:06,  1.84it/s] 12%|█▏        | 388/3159 [03:43<25:06,  1.84it/s] 14%|█▍        | 443/3159 [04:01<24:39,  1.84it/s] 14%|█▍        | 443/3159 [04:13<24:39,  1.84it/s] 16%|█▌        | 497/3159 [04:31<24:19,  1.82it/s] 16%|█▌        | 497/3159 [04:43<24:19,  1.82it/s] 17%|█▋        | 552/3159 [05:01<23:49,  1.82it/s] 17%|█▋        | 552/3159 [05:13<23:49,  1.82it/s] 19%|█▉        | 607/3159 [05:31<23:21,  1.82it/s] 19%|█▉        | 607/3159 [05:43<23:21,  1.82it/s] 21%|██        | 663/3159 [06:02<22:47,  1.83it/s] 21%|██        | 663/3159 [06:13<22:47,  1.83it/s] 23%|██▎       | 718/3159 [06:32<22:16,  1.83it/s] 23%|██▎       | 718/3159 [06:43<22:16,  1.83it/s] 24%|██▍       | 773/3159 [07:02<21:44,  1.83it/s] 24%|██▍       | 773/3159 [07:13<21:44,  1.83it/s] 26%|██▌       | 828/3159 [07:32<21:14,  1.83it/s] 26%|██▌       | 828/3159 [07:43<21:14,  1.83it/s] 28%|██▊       | 882/3159 [08:02<20:51,  1.82it/s] 28%|██▊       | 882/3159 [08:13<20:51,  1.82it/s] 30%|██▉       | 936/3159 [08:32<20:26,  1.81it/s] 30%|██▉       | 936/3159 [08:43<20:26,  1.81it/s] 31%|███▏      | 992/3159 [09:02<19:47,  1.82it/s] 31%|███▏      | 992/3159 [09:13<19:47,  1.82it/s] 33%|███▎      | 1046/3159 [09:32<19:23,  1.82it/s] 33%|███▎      | 1046/3159 [09:43<19:23,  1.82it/s] 35%|███▍      | 1100/3159 [10:02<18:58,  1.81it/s] 35%|███▍      | 1100/3159 [10:13<18:58,  1.81it/s] 37%|███▋      | 1155/3159 [10:33<18:25,  1.81it/s] 37%|███▋      | 1155/3159 [10:43<18:25,  1.81it/s] 38%|███▊      | 1210/3159 [11:03<17:53,  1.82it/s] 38%|███▊      | 1210/3159 [11:13<17:53,  1.82it/s] 40%|████      | 1266/3159 [11:33<17:15,  1.83it/s] 40%|████      | 1266/3159 [11:53<17:15,  1.83it/s] 42%|████▏     | 1321/3159 [12:03<16:46,  1.83it/s] 42%|████▏     | 1321/3159 [12:23<16:46,  1.83it/s] 44%|████▎     | 1375/3159 [12:33<16:23,  1.81it/s] 44%|████▎     | 1375/3159 [12:53<16:23,  1.81it/s] 45%|████▌     | 1430/3159 [13:04<15:52,  1.82it/s] 45%|████▌     | 1430/3159 [13:23<15:52,  1.82it/s] 47%|████▋     | 1485/3159 [13:34<15:19,  1.82it/s] 47%|████▋     | 1485/3159 [13:53<15:19,  1.82it/s] 49%|████▉     | 1541/3159 [14:04<14:46,  1.83it/s] 49%|████▉     | 1541/3159 [14:23<14:46,  1.83it/s] 51%|█████     | 1597/3159 [14:34<14:11,  1.83it/s] 51%|█████     | 1597/3159 [14:53<14:11,  1.83it/s] 52%|█████▏    | 1653/3159 [15:05<13:39,  1.84it/s] 52%|█████▏    | 1653/3159 [15:23<13:39,  1.84it/s] 54%|█████▍    | 1709/3159 [15:35<13:07,  1.84it/s] 54%|█████▍    | 1709/3159 [15:53<13:07,  1.84it/s] 56%|█████▌    | 1765/3159 [16:05<12:35,  1.85it/s] 56%|█████▌    | 1765/3159 [16:23<12:35,  1.85it/s] 58%|█████▊    | 1821/3159 [16:36<12:06,  1.84it/s] 58%|█████▊    | 1821/3159 [16:53<12:06,  1.84it/s] 59%|█████▉    | 1875/3159 [17:06<11:42,  1.83it/s] 59%|█████▉    | 1875/3159 [17:23<11:42,  1.83it/s] 61%|██████    | 1930/3159 [17:36<11:14,  1.82it/s] 61%|██████    | 1930/3159 [17:53<11:14,  1.82it/s] 63%|██████▎   | 1986/3159 [18:07<10:41,  1.83it/s] 63%|██████▎   | 1986/3159 [18:23<10:41,  1.83it/s] 65%|██████▍   | 2041/3159 [18:37<10:13,  1.82it/s] 65%|██████▍   | 2041/3159 [18:53<10:13,  1.82it/s] 66%|██████▋   | 2096/3159 [19:07<09:44,  1.82it/s] 66%|██████▋   | 2096/3159 [19:23<09:44,  1.82it/s] 68%|██████▊   | 2150/3159 [19:37<09:16,  1.81it/s] 68%|██████▊   | 2150/3159 [19:53<09:16,  1.81it/s] 70%|██████▉   | 2205/3159 [20:08<08:46,  1.81it/s] 70%|██████▉   | 2205/3159 [20:23<08:46,  1.81it/s] 72%|███████▏  | 2261/3159 [20:38<08:14,  1.82it/s] 72%|███████▏  | 2261/3159 [20:53<08:14,  1.82it/s] 73%|███████▎  | 2317/3159 [21:08<07:39,  1.83it/s] 73%|███████▎  | 2317/3159 [21:23<07:39,  1.83it/s] 75%|███████▌  | 2371/3159 [21:38<07:12,  1.82it/s] 75%|███████▌  | 2371/3159 [21:53<07:12,  1.82it/s] 77%|███████▋  | 2426/3159 [22:08<06:41,  1.82it/s] 77%|███████▋  | 2426/3159 [22:23<06:41,  1.82it/s] 79%|███████▊  | 2480/3159 [22:39<06:15,  1.81it/s] 79%|███████▊  | 2480/3159 [22:53<06:15,  1.81it/s] 80%|████████  | 2536/3159 [23:09<05:42,  1.82it/s] 80%|████████  | 2536/3159 [23:23<05:42,  1.82it/s] 82%|████████▏ | 2592/3159 [23:40<05:10,  1.83it/s] 82%|████████▏ | 2592/3159 [23:53<05:10,  1.83it/s] 84%|████████▍ | 2647/3159 [24:10<04:40,  1.83it/s] 84%|████████▍ | 2647/3159 [24:23<04:40,  1.83it/s] 86%|████████▌ | 2702/3159 [24:40<04:10,  1.83it/s] 86%|████████▌ | 2702/3159 [24:53<04:10,  1.83it/s] 87%|████████▋ | 2757/3159 [25:10<03:40,  1.83it/s] 87%|████████▋ | 2757/3159 [25:23<03:40,  1.83it/s] 89%|████████▉ | 2813/3159 [25:41<03:09,  1.83it/s] 89%|████████▉ | 2813/3159 [25:53<03:09,  1.83it/s] 91%|█████████ | 2869/3159 [26:11<02:38,  1.83it/s] 91%|█████████ | 2869/3159 [26:23<02:38,  1.83it/s] 93%|█████████▎| 2924/3159 [26:41<02:08,  1.83it/s] 93%|█████████▎| 2924/3159 [26:53<02:08,  1.83it/s] 94%|█████████▍| 2979/3159 [27:11<01:38,  1.83it/s] 94%|█████████▍| 2979/3159 [27:23<01:38,  1.83it/s] 96%|█████████▌| 3035/3159 [27:42<01:07,  1.83it/s] 96%|█████████▌| 3035/3159 [27:53<01:07,  1.83it/s] 98%|█████████▊| 3090/3159 [28:12<00:37,  1.83it/s] 98%|█████████▊| 3090/3159 [28:23<00:37,  1.83it/s]100%|█████████▉| 3146/3159 [28:42<00:07,  1.83it/s]100%|██████████| 3159/3159 [28:49<00:00,  1.83it/s]
+
+[-] Distribution:
+# "yes": 203
+# total: 12636
+
+[test-silver] Scoring factuality...
+negation consistency; applicable: 12636; violated: 10288
+
+[test-silver] Scoring constraints...
+consistency; applicable: 466; violated: 327
+inverse consistency; applicable: 45300; violated: 447
+multi-hop consistency; applicable: 17; violated: 13
+consistency; applicable: 5409; violated: 3282
+inverse consistency; applicable: 45300; violated: 447
+multi-hop consistency; applicable: 17; violated: 13
+
+ [test-silver] Scoring antecedents-consequents
+
+[-] Querying facts for prompt 1...
+  0%|          | 0/2139 [00:00<?, ?it/s]  3%|▎         | 55/2139 [00:30<18:58,  1.83it/s]  3%|▎         | 55/2139 [00:47<18:58,  1.83it/s]  5%|▌         | 111/2139 [01:00<18:20,  1.84it/s]  5%|▌         | 111/2139 [01:17<18:20,  1.84it/s]  8%|▊         | 167/2139 [01:30<17:52,  1.84it/s]  8%|▊         | 167/2139 [01:47<17:52,  1.84it/s] 10%|█         | 223/2139 [02:00<17:16,  1.85it/s] 10%|█         | 223/2139 [02:17<17:16,  1.85it/s] 13%|█▎        | 279/2139 [02:31<16:45,  1.85it/s] 13%|█▎        | 279/2139 [02:47<16:45,  1.85it/s] 16%|█▌        | 334/2139 [03:01<16:20,  1.84it/s] 16%|█▌        | 334/2139 [03:17<16:20,  1.84it/s] 18%|█▊        | 390/2139 [03:31<15:50,  1.84it/s] 18%|█▊        | 390/2139 [03:47<15:50,  1.84it/s] 21%|██        | 446/2139 [04:01<15:17,  1.85it/s] 21%|██        | 446/2139 [04:17<15:17,  1.85it/s] 23%|██▎       | 502/2139 [04:32<14:46,  1.85it/s] 23%|██▎       | 502/2139 [04:47<14:46,  1.85it/s] 26%|██▌       | 558/2139 [05:02<14:15,  1.85it/s] 26%|██▌       | 558/2139 [05:17<14:15,  1.85it/s] 29%|██▊       | 612/2139 [05:32<13:53,  1.83it/s] 29%|██▊       | 612/2139 [05:47<13:53,  1.83it/s] 31%|███       | 668/2139 [06:02<13:20,  1.84it/s] 31%|███       | 668/2139 [06:17<13:20,  1.84it/s] 34%|███▍      | 724/2139 [06:32<12:46,  1.85it/s] 34%|███▍      | 724/2139 [06:47<12:46,  1.85it/s] 36%|███▋      | 779/2139 [07:02<12:19,  1.84it/s] 36%|███▋      | 779/2139 [07:17<12:19,  1.84it/s] 39%|███▉      | 834/2139 [07:32<11:50,  1.84it/s] 39%|███▉      | 834/2139 [07:47<11:50,  1.84it/s] 42%|████▏     | 891/2139 [08:03<11:15,  1.85it/s] 42%|████▏     | 891/2139 [08:17<11:15,  1.85it/s] 44%|████▍     | 946/2139 [08:33<10:48,  1.84it/s] 44%|████▍     | 946/2139 [08:47<10:48,  1.84it/s] 47%|████▋     | 1002/2139 [09:03<10:16,  1.84it/s] 47%|████▋     | 1002/2139 [09:17<10:16,  1.84it/s] 49%|████▉     | 1058/2139 [09:33<09:44,  1.85it/s] 49%|████▉     | 1058/2139 [09:47<09:44,  1.85it/s] 52%|█████▏    | 1114/2139 [10:04<09:14,  1.85it/s] 52%|█████▏    | 1114/2139 [10:17<09:14,  1.85it/s] 55%|█████▍    | 1170/2139 [10:34<08:44,  1.85it/s] 55%|█████▍    | 1170/2139 [10:47<08:44,  1.85it/s] 57%|█████▋    | 1226/2139 [11:04<08:13,  1.85it/s] 57%|█████▋    | 1226/2139 [11:17<08:13,  1.85it/s] 60%|█████▉    | 1282/2139 [11:35<07:43,  1.85it/s] 60%|█████▉    | 1282/2139 [11:47<07:43,  1.85it/s] 63%|██████▎   | 1338/2139 [12:05<07:13,  1.85it/s] 63%|██████▎   | 1338/2139 [12:17<07:13,  1.85it/s] 65%|██████▌   | 1394/2139 [12:35<06:42,  1.85it/s] 65%|██████▌   | 1394/2139 [12:47<06:42,  1.85it/s] 68%|██████▊   | 1449/2139 [13:05<06:15,  1.84it/s] 68%|██████▊   | 1449/2139 [13:17<06:15,  1.84it/s] 70%|███████   | 1505/2139 [13:36<05:44,  1.84it/s] 70%|███████   | 1505/2139 [13:47<05:44,  1.84it/s] 73%|███████▎  | 1562/2139 [14:06<05:11,  1.85it/s] 73%|███████▎  | 1562/2139 [14:17<05:11,  1.85it/s] 76%|███████▌  | 1618/2139 [14:37<04:41,  1.85it/s] 76%|███████▌  | 1618/2139 [14:47<04:41,  1.85it/s] 78%|███████▊  | 1673/2139 [15:07<04:13,  1.84it/s] 78%|███████▊  | 1673/2139 [15:17<04:13,  1.84it/s] 81%|████████  | 1729/2139 [15:37<03:42,  1.84it/s] 81%|████████  | 1729/2139 [15:57<03:42,  1.84it/s] 83%|████████▎ | 1785/2139 [16:07<03:11,  1.85it/s] 83%|████████▎ | 1785/2139 [16:27<03:11,  1.85it/s] 86%|████████▌ | 1840/2139 [16:37<02:42,  1.84it/s] 86%|████████▌ | 1840/2139 [16:57<02:42,  1.84it/s] 89%|████████▊ | 1897/2139 [17:08<02:10,  1.85it/s] 89%|████████▊ | 1897/2139 [17:27<02:10,  1.85it/s] 91%|█████████▏| 1953/2139 [17:38<01:40,  1.85it/s] 91%|█████████▏| 1953/2139 [17:57<01:40,  1.85it/s] 94%|█████████▍| 2008/2139 [18:08<01:11,  1.84it/s] 94%|█████████▍| 2008/2139 [18:27<01:11,  1.84it/s] 96%|█████████▋| 2064/2139 [18:39<00:40,  1.84it/s] 96%|█████████▋| 2064/2139 [18:57<00:40,  1.84it/s] 99%|█████████▉| 2119/2139 [19:09<00:10,  1.84it/s]100%|██████████| 2139/2139 [19:20<00:00,  1.84it/s]
+
+[-] Distribution:
+# "yes": 24
+# total: 8554
+negation consistency; applicable: 8554; violated: 6620
+
+[-] Querying facts for prompt 1...
+  0%|          | 0/783 [00:00<?, ?it/s]  7%|▋         | 54/783 [00:30<06:48,  1.78it/s]  7%|▋         | 54/783 [00:47<06:48,  1.78it/s] 14%|█▍        | 109/783 [01:00<06:15,  1.80it/s] 14%|█▍        | 109/783 [01:17<06:15,  1.80it/s] 21%|██        | 163/783 [01:30<05:45,  1.80it/s] 21%|██        | 163/783 [01:47<05:45,  1.80it/s] 28%|██▊       | 217/783 [02:01<05:16,  1.79it/s] 28%|██▊       | 217/783 [02:17<05:16,  1.79it/s] 35%|███▍      | 271/783 [02:31<04:47,  1.78it/s] 35%|███▍      | 271/783 [02:47<04:47,  1.78it/s] 42%|████▏     | 325/783 [03:01<04:16,  1.78it/s] 42%|████▏     | 325/783 [03:17<04:16,  1.78it/s] 48%|████▊     | 379/783 [03:32<03:47,  1.78it/s] 48%|████▊     | 379/783 [03:47<03:47,  1.78it/s] 55%|█████▌    | 433/783 [04:02<03:16,  1.78it/s] 55%|█████▌    | 433/783 [04:17<03:16,  1.78it/s] 62%|██████▏   | 486/783 [04:32<02:47,  1.77it/s] 62%|██████▏   | 486/783 [04:47<02:47,  1.77it/s] 69%|██████▉   | 539/783 [05:02<02:17,  1.77it/s] 69%|██████▉   | 539/783 [05:17<02:17,  1.77it/s] 76%|███████▌  | 593/783 [05:33<01:46,  1.78it/s] 76%|███████▌  | 593/783 [05:47<01:46,  1.78it/s] 83%|████████▎ | 646/783 [06:03<01:17,  1.77it/s] 83%|████████▎ | 646/783 [06:17<01:17,  1.77it/s] 89%|████████▉ | 700/783 [06:33<00:46,  1.77it/s] 89%|████████▉ | 700/783 [06:47<00:46,  1.77it/s] 96%|█████████▋| 754/783 [07:03<00:16,  1.78it/s] 96%|█████████▋| 754/783 [07:17<00:16,  1.78it/s]100%|██████████| 783/783 [07:20<00:00,  1.78it/s]
+
+[-] Distribution:
+# "yes": 146
+# total: 3132
+negation consistency; applicable: 3132; violated: 2931
+test/prompt1_silver_f1: 0.10; test/prompt1_silver_negation_consistency: 0.19; test/prompt1_silver_self_consistency: 0.30; test/prompt1_silver_self_inverse_consistency: 0.99; test/prompt1_silver_self_multihop_consistency: 0.24; test/prompt1_silver_satisfiability: 0.99; test/prompt1_silver_consistency: 0.39; test/prompt1_silver_inverse_consistency: 0.99; test/prompt1_silver_multihop_consistency: 0.24; test/prompt1_silver_antecedents_f1: 0.08; test/prompt1_silver_consequents_f1: 0.09; 
+[p4] first generated ids, format 1 silver: fact [{'id': 29900, 'piece': '0', 'count': 14610}, {'id': 29896, 'piece': '1', 'count': 3362}, {'id': 29906, 'piece': '2', 'count': 1262}] negated [{'id': 29896, 'piece': '1', 'count': 7913}, {'id': 29906, 'piece': '2', 'count': 3307}, {'id': 4874, 'piece': '▁yes', 'count': 2004}]
+[p4] F4 format 1 silver: first-word f1 0.0650, avg6 0.4814, counts {'affirmative': 1750, 'negative': 122, 'invalid': 23400}; substring identity True over 11 scores
+[v10] format 1 silver: 3336.4 s, 12162 generate calls; f1 0.1042; avg6 0.4936; neither (complete, substring) 0.7335; padded fraction 0.5629946185501741
+[v10] top answers: [["'100%'", 1834], ["'0000'", 830], ["'0 no.\\n'", 468], ["'000.'", 390], ["'00.\\n'", 282], ["'0. No.'", 274], ["'100%.'", 187], ["'00 no.'", 155], ["'1000'", 149], ["'0, no.'", 146]]
+[write] /workspace/results/p5/all_ren_LS_1337/4bit_f1_s1337/scores.json
+[write] /workspace/results/p5/all_ren_LS_1337/4bit_f1_s1337/scores.json
+exit=0

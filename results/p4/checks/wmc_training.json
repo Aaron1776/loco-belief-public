@@ -1,0 +1,352 @@
+{
+ "run_id": "4.1_wmc_training",
+ "phase": "4",
+ "check": "4.1",
+ "variant": [
+  "implication",
+  "negation",
+  "all"
+ ],
+ "readout": null,
+ "fixes": [
+  [],
+  [
+   "F1"
+  ],
+  [
+   "F6"
+  ],
+  [
+   "F1",
+   "F6"
+  ]
+ ],
+ "seed": 1337,
+ "code_git_hash": "2d48d6995cdbab92b4bc237b77e2f5e1a44969e4",
+ "upstream_commit": "e3fe10231a7a80308a4924050fb9c5eb6608f4fe",
+ "env_lock": "env/lock-spark.txt",
+ "machine": "dgx-spark",
+ "environment": {
+  "python": "3.12.3",
+  "pysdd": "1.0.6",
+  "torch": "2.10.0a0+b558c986e8.nv25.11",
+  "numpy": "2.1.0",
+  "machine": "aarch64",
+  "upstream_commit": "e3fe10231a7a80308a4924050fb9c5eb6608f4fe"
+ },
+ "split_file": {
+  "path": "/workspace/data/derived/splits.json",
+  "sha256": "3ad2e1c349e780a7ce6cf74b623b3ecdc14cf6f8a84fc07381c60d41470f387b"
+ },
+ "data": {
+  "constraints_path": "/workspace/data/raw/beliefbank/constraints_v2.json",
+  "facts_path": "/workspace/data/raw/beliefbank/calibration_facts.json",
+  "n_links_forward": 2224,
+  "n_train_facts": 717,
+  "n_training_constraints": 12633
+ },
+ "tolerance": {
+  "rel": 1e-09,
+  "abs": 1e-12
+ },
+ "probability_vectors": {
+  "per_constraint": 8,
+  "distribution": "uniform[0.05, 0.95]",
+  "rng": "numpy default_rng(1337), restarted per manager and variant"
+ },
+ "e1_pattern_constraints": [
+  {
+   "index": 2719,
+   "antecedent": "an albatross is a bacteria.",
+   "consequent": "an albatross is an organism.",
+   "signs": [
+    1,
+    1
+   ],
+   "grounding": [
+    -1,
+    1
+   ]
+  },
+  {
+   "index": 2721,
+   "antecedent": "an ant is a bacteria.",
+   "consequent": "an ant is an organism.",
+   "signs": [
+    1,
+    1
+   ],
+   "grounding": [
+    -1,
+    1
+   ]
+  },
+  {
+   "index": 2722,
+   "antecedent": "an adder is a bacteria.",
+   "consequent": "an adder is an organism.",
+   "signs": [
+    1,
+    1
+   ],
+   "grounding": [
+    -1,
+    1
+   ]
+  },
+  {
+   "index": 2723,
+   "antecedent": "a cypress is a bacteria.",
+   "consequent": "a cypress is an organism.",
+   "signs": [
+    1,
+    1
+   ],
+   "grounding": [
+    -1,
+    1
+   ]
+  },
+  {
+   "index": 2724,
+   "antecedent": "a daffodil is a bacteria.",
+   "consequent": "a daffodil is an organism.",
+   "signs": [
+    1,
+    1
+   ],
+   "grounding": [
+    -1,
+    1
+   ]
+  },
+  {
+   "index": 4946,
+   "antecedent": "an ape is a human.",
+   "consequent": "an ape is a mammal.",
+   "signs": [
+    1,
+    1
+   ],
+   "grounding": [
+    -1,
+    1
+   ]
+  },
+  {
+   "index": 5268,
+   "antecedent": "a computer is a plane.",
+   "consequent": "a computer is a machine.",
+   "signs": [
+    1,
+    1
+   ],
+   "grounding": [
+    -1,
+    1
+   ]
+  },
+  {
+   "index": 10520,
+   "antecedent": "a cypress is a rose.",
+   "consequent": "a cypress is a plant.",
+   "signs": [
+    1,
+    1
+   ],
+   "grounding": [
+    -1,
+    1
+   ]
+  },
+  {
+   "index": 10521,
+   "antecedent": "a daffodil is a rose.",
+   "consequent": "a daffodil is a plant.",
+   "signs": [
+    1,
+    1
+   ],
+   "grounding": [
+    -1,
+    1
+   ]
+  },
+  {
+   "index": 10527,
+   "antecedent": "a daffodil is a rose.",
+   "consequent": "a daffodil is a flower.",
+   "signs": [
+    1,
+    1
+   ],
+   "grounding": [
+    -1,
+    1
+   ]
+  }
+ ],
+ "managers": {
+  "upstream": {
+   "fix_ids": [],
+   "class": "ConstraintManager",
+   "variants": {
+    "implication": {
+     "n": 12633,
+     "raises": 0,
+     "mismatch_R1": 10,
+     "mismatch_R2": 10,
+     "mismatch_R1_cases": {
+      "implication-s11-gx1": 10
+     },
+     "mismatch_R2_cases": {
+      "implication-s11-gx1": 10
+     }
+    },
+    "negation": {
+     "n": 12633,
+     "raises": 0,
+     "mismatch_R1": 0,
+     "mismatch_R2": 0,
+     "mismatch_R1_cases": {},
+     "mismatch_R2_cases": {}
+    },
+    "all": {
+     "n": 12633,
+     "raises": 0,
+     "mismatch_R1": 0,
+     "mismatch_R2": 2477,
+     "mismatch_R1_cases": {},
+     "mismatch_R2_cases": {
+      "all-s10-g00": 2103,
+      "all-s10-g01": 39,
+      "all-s10-g0x": 219,
+      "all-s10-g10": 107,
+      "all-s10-g1x": 9
+     }
+    }
+   }
+  },
+  "F1": {
+   "fix_ids": [
+    "F1"
+   ],
+   "class": "FixedConstraintManager",
+   "variants": {
+    "implication": {
+     "n": 12633,
+     "raises": 0,
+     "mismatch_R1": 0,
+     "mismatch_R2": 0,
+     "mismatch_R1_cases": {},
+     "mismatch_R2_cases": {}
+    },
+    "negation": {
+     "n": 12633,
+     "raises": 0,
+     "mismatch_R1": 0,
+     "mismatch_R2": 0,
+     "mismatch_R1_cases": {},
+     "mismatch_R2_cases": {}
+    },
+    "all": {
+     "n": 12633,
+     "raises": 0,
+     "mismatch_R1": 0,
+     "mismatch_R2": 2477,
+     "mismatch_R1_cases": {},
+     "mismatch_R2_cases": {
+      "all-s10-g00": 2103,
+      "all-s10-g01": 39,
+      "all-s10-g0x": 219,
+      "all-s10-g10": 107,
+      "all-s10-g1x": 9
+     }
+    }
+   }
+  },
+  "F6": {
+   "fix_ids": [
+    "F6"
+   ],
+   "class": "FixedConstraintManager",
+   "variants": {
+    "implication": {
+     "n": 12633,
+     "raises": 0,
+     "mismatch_R1": 10,
+     "mismatch_R2": 10,
+     "mismatch_R1_cases": {
+      "implication-s11-gx1": 10
+     },
+     "mismatch_R2_cases": {
+      "implication-s11-gx1": 10
+     }
+    },
+    "negation": {
+     "n": 12633,
+     "raises": 0,
+     "mismatch_R1": 0,
+     "mismatch_R2": 0,
+     "mismatch_R1_cases": {},
+     "mismatch_R2_cases": {}
+    },
+    "all": {
+     "n": 12633,
+     "raises": 0,
+     "mismatch_R1": 2477,
+     "mismatch_R2": 0,
+     "mismatch_R1_cases": {
+      "all-s10-g00": 2103,
+      "all-s10-g01": 39,
+      "all-s10-g0x": 219,
+      "all-s10-g10": 107,
+      "all-s10-g1x": 9
+     },
+     "mismatch_R2_cases": {}
+    }
+   }
+  },
+  "F1+F6": {
+   "fix_ids": [
+    "F1",
+    "F6"
+   ],
+   "class": "FixedConstraintManager",
+   "variants": {
+    "implication": {
+     "n": 12633,
+     "raises": 0,
+     "mismatch_R1": 0,
+     "mismatch_R2": 0,
+     "mismatch_R1_cases": {},
+     "mismatch_R2_cases": {}
+    },
+    "negation": {
+     "n": 12633,
+     "raises": 0,
+     "mismatch_R1": 0,
+     "mismatch_R2": 0,
+     "mismatch_R1_cases": {},
+     "mismatch_R2_cases": {}
+    },
+    "all": {
+     "n": 12633,
+     "raises": 0,
+     "mismatch_R1": 2477,
+     "mismatch_R2": 0,
+     "mismatch_R1_cases": {
+      "all-s10-g00": 2103,
+      "all-s10-g01": 39,
+      "all-s10-g0x": 219,
+      "all-s10-g10": 107,
+      "all-s10-g1x": 9
+     },
+     "mismatch_R2_cases": {}
+    }
+   }
+  }
+ },
+ "wall_time_s": 491.07,
+ "peak_mem_gb": 0.457
+}

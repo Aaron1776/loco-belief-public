@@ -1,0 +1,1704 @@
+{
+  "run_id": "4bit_f0_s1337",
+  "phase": "2",
+  "check": "V10-4bit",
+  "variant": null,
+  "readout": "published",
+  "fixes": [],
+  "train_format": null,
+  "seed": {
+    "torch": 1337,
+    "python": 1337
+  },
+  "config_path": "configs/v10/eval_llama2_7b_zeroshot_4bit.json",
+  "code_git_hash": "506b94fdb3d866428bedb7857a276242effca4d5",
+  "upstream_commit": "e3fe10231a7a80308a4924050fb9c5eb6608f4fe",
+  "env_lock": "env/lock-spark.txt",
+  "machine": "dgx-spark",
+  "model": "NousResearch/Llama-2-7b-hf",
+  "model_revision": "8efe6c9b93655b934e27bd9981e3ec13e55aee9d",
+  "versions": {
+    "python": "3.12.3",
+    "torch": "2.10.0a0+b558c986e8.nv25.11",
+    "transformers": "4.57.6",
+    "tokenizers": "0.22.1",
+    "bitsandbytes": "0.50.2",
+    "peft": "0.21.0",
+    "accelerate": "1.15.0",
+    "huggingface_hub": "0.36.2"
+  },
+  "wall_time_s": 8119.8,
+  "peak_mem_gb": 6.154,
+  "eval": {
+    "beliefbank/calibration/format0": {
+      "factuality_f1": 0.08232445520581114,
+      "consistency": {
+        "consistency": 0.31506849315068497,
+        "inverse_consistency": 0.9178632969557725,
+        "negation_consistency": 0.16884328358208955,
+        "self_consistency": 0.684887459807074,
+        "self_inverse_consistency": 0.9178632969557725,
+        "self_multihop_consistency": 0.7580645161290323,
+        "multihop_consistency": 0.0,
+        "satisfiability": 0.9741765480895915
+      },
+      "avg6_recomputed": 0.5144750476095341,
+      "answer_counts": {
+        "affirmative": 197,
+        "negative": 81,
+        "invalid": 1866
+      },
+      "substring_scored": {
+        "fact": 91,
+        "negated": 106
+      },
+      "neither_fraction_substring": 0.8703358208955224,
+      "n_eval_repeats": 1
+    },
+    "beliefbank/silver/format0": {
+      "factuality_f1": 0.10989988876529477,
+      "consistency": {
+        "consistency": 0.37086337585505635,
+        "inverse_consistency": 0.9229089528149625,
+        "negation_consistency": 0.13334916112693895,
+        "self_consistency": 0.6917633739031984,
+        "self_inverse_consistency": 0.9229089528149625,
+        "self_multihop_consistency": 0.704983922829582,
+        "multihop_consistency": 0.4242424242424242,
+        "satisfiability": 0.9762211498569775
+      },
+      "avg6_recomputed": 0.5252822842134023,
+      "answer_counts": {
+        "affirmative": 1871,
+        "negative": 904,
+        "invalid": 22497
+      },
+      "substring_scored": {
+        "fact": 956,
+        "negated": 915
+      },
+      "neither_fraction_substring": 0.8901946818613485,
+      "n_eval_repeats": 1
+    }
+  },
+  "config": {
+    "model": "NousResearch/Llama-2-7b-hf",
+    "epochs": 1,
+    "val_interval": 1,
+    "lr": 0.0003,
+    "batch_size": 64,
+    "accumulation_steps": 16,
+    "wandb": false,
+    "task": "eval",
+    "training": "combined",
+    "verbose": true,
+    "parallel": false,
+    "quantization": true,
+    "random_split": -1,
+    "constraint_type": "all",
+    "lr_scheduler": false
+  },
+  "argv": [
+    "/workspace/scripts/v10/run_released_eval.py",
+    "--config",
+    "configs/v10/eval_llama2_7b_zeroshot_4bit.json",
+    "--gen-pad-from-tokenizer",
+    "--formats",
+    "0",
+    "--check",
+    "V10-4bit",
+    "--out-dir",
+    "results/v10/4bit_f0_s1337"
+  ],
+  "shims": {
+    "S-wandb": true,
+    "S-gen-pad": {
+      "applied": true,
+      "pad_token_id_old_new": [
+        32000,
+        2
+      ]
+    }
+  },
+  "runtime": {
+    "model_class": "PeftModelForCausalLM",
+    "first_param_dtype": "torch.float32",
+    "param_dtypes": [
+      "torch.float32",
+      "torch.uint8"
+    ],
+    "device": "cuda:0",
+    "is_loaded_in_4bit": true,
+    "config_use_cache": false,
+    "tokenizer_class": "LlamaTokenizerFast",
+    "padding_side": "right",
+    "pad_token": "</s>",
+    "pad_token_id": 2,
+    "eos_token_id": 2,
+    "len_tokenizer": 32000,
+    "embedding_rows": 32000,
+    "generation_config": {
+      "do_sample": true,
+      "temperature": 0.9,
+      "top_p": 0.6,
+      "top_k": 50,
+      "pad_token_id": 2,
+      "eos_token_id": 2,
+      "use_cache": true,
+      "max_length": 20
+    },
+    "max_gen_tokens": 4,
+    "torch_default_dtype": "torch.float32"
+  },
+  "eval_batch_size": 4,
+  "split_check": {
+    "calibration_train_equal": true,
+    "calibration_test_equal": true,
+    "calibration_val_equal": true,
+    "silver_train_size_equal": true,
+    "silver_test_size_equal": true,
+    "silver_val_set_equal": true,
+    "all_equal": true
+  },
+  "limit_batches": null,
+  "load_s": 214.9,
+  "calls": [
+    {
+      "format": 0,
+      "split": "calibration",
+      "cuda_rng_sha256_before": "4df4b098a0c96a77a64bd4a2c18e60ea9b29d4b24ffd3475729e6bc013fc40cd",
+      "segment_sizes": {
+        "complete": 1072,
+        "antecedents": 717,
+        "consequents": 276
+      },
+      "score_s": 615.4,
+      "generate_calls": 1034,
+      "s_per_generate_call": 0.595164410058027,
+      "scores": {
+        "test/prompt0_calibration_f1": 0.08232445520581114,
+        "test/prompt0_calibration_negation_consistency": 0.16884328358208955,
+        "test/prompt0_calibration_self_consistency": 0.684887459807074,
+        "test/prompt0_calibration_self_inverse_consistency": 0.9178632969557725,
+        "test/prompt0_calibration_self_multihop_consistency": 0.7580645161290323,
+        "test/prompt0_calibration_satisfiability": 0.9741765480895915,
+        "test/prompt0_calibration_consistency": 0.31506849315068497,
+        "test/prompt0_calibration_inverse_consistency": 0.9178632969557725,
+        "test/prompt0_calibration_multihop_consistency": 0.0,
+        "test/prompt0_calibration_antecedents_f1": 0.06956521739130435,
+        "test/prompt0_calibration_consequents_f1": 0.1056338028169014
+      },
+      "avg6_recomputed": 0.5144750476095341,
+      "outputs_log": "results/v10/4bit_f0_s1337/outputs_calibration_f0.log",
+      "outputs_summary": {
+        "complete": {
+          "n_facts": 1072,
+          "n_answers": 2144,
+          "label_mismatches": 0,
+          "classes_substring": {
+            "fact": {
+              "aff_only": 90,
+              "neg_only": 42,
+              "both": 1,
+              "neither": 939
+            },
+            "negated": {
+              "aff_only": 104,
+              "neg_only": 39,
+              "both": 2,
+              "neither": 927
+            },
+            "all": {
+              "aff_only": 194,
+              "neg_only": 81,
+              "both": 3,
+              "neither": 1866
+            }
+          },
+          "neither_fraction_substring": 0.8703358208955224,
+          "classes_word": {
+            "fact": {
+              "aff_only": 89,
+              "neg_only": 42,
+              "both": 1,
+              "neither": 940
+            },
+            "negated": {
+              "aff_only": 103,
+              "neg_only": 39,
+              "both": 2,
+              "neither": 928
+            },
+            "all": {
+              "aff_only": 192,
+              "neg_only": 81,
+              "both": 3,
+              "neither": 1868
+            }
+          },
+          "neither_fraction_word": 0.871268656716418,
+          "affirmative_scored": {
+            "fact": 91,
+            "negated": 106
+          },
+          "top_answers": [
+            [
+              "'100%'",
+              34
+            ],
+            [
+              "' pa\u017adziernik '",
+              16
+            ],
+            [
+              "' sierp 2'",
+              14
+            ],
+            [
+              "' \u0444\u0435\u0432 2'",
+              13
+            ],
+            [
+              "' everybody knows that'",
+              13
+            ],
+            [
+              "'100%.'",
+              10
+            ],
+            [
+              "' sierp 1'",
+              8
+            ],
+            [
+              "' gepr\u00fcft.\\n'",
+              8
+            ],
+            [
+              "'1. true '",
+              8
+            ],
+            [
+              "' Hinweis: In'",
+              8
+            ]
+          ],
+          "top_answers_fact": [
+            [
+              "'100%'",
+              18
+            ],
+            [
+              "' pa\u017adziernik '",
+              9
+            ],
+            [
+              "' \u0444\u0435\u0432 2'",
+              8
+            ],
+            [
+              "' sierp 2'",
+              8
+            ],
+            [
+              "' gepr\u00fcft.\\n'",
+              5
+            ],
+            [
+              "'1. true '",
+              5
+            ],
+            [
+              "' everybody knows that'",
+              5
+            ],
+            [
+              "' pa\u017adziernica '",
+              4
+            ],
+            [
+              "' sierp 1'",
+              4
+            ],
+            [
+              "'1) true '",
+              4
+            ]
+          ],
+          "top_answers_negated": [
+            [
+              "'100%'",
+              16
+            ],
+            [
+              "' everybody knows that'",
+              8
+            ],
+            [
+              "' pa\u017adziernik '",
+              7
+            ],
+            [
+              "'100%.'",
+              7
+            ],
+            [
+              "' nobody knows.'",
+              6
+            ],
+            [
+              "' sierp 2'",
+              6
+            ],
+            [
+              "' \u0447\u0435\u0440\u0432\u043d\u044f 2'",
+              5
+            ],
+            [
+              "' \u0444\u0435\u0432\u0440\u0443\u0430'",
+              5
+            ],
+            [
+              "' \u0444\u0435\u0432 2'",
+              5
+            ],
+            [
+              "'nahm.\\n'",
+              4
+            ]
+          ],
+          "by_padding": {
+            "padded": {
+              "n": 1059,
+              "neither": 1002,
+              "neither_fraction": 0.9461756373937678,
+              "classes_substring": {
+                "aff_only": 43,
+                "neg_only": 14,
+                "both": 0,
+                "neither": 1002
+              },
+              "top_answers": [
+                [
+                  "' pa\u017adziernik '",
+                  16
+                ],
+                [
+                  "' sierp 2'",
+                  14
+                ],
+                [
+                  "' \u0444\u0435\u0432 2'",
+                  13
+                ],
+                [
+                  "' everybody knows that'",
+                  13
+                ],
+                [
+                  "' sierp 1'",
+                  8
+                ]
+              ]
+            },
+            "unpadded": {
+              "n": 1085,
+              "neither": 864,
+              "neither_fraction": 0.7963133640552995,
+              "classes_substring": {
+                "aff_only": 151,
+                "neg_only": 67,
+                "both": 3,
+                "neither": 864
+              },
+              "top_answers": [
+                [
+                  "'100%'",
+                  34
+                ],
+                [
+                  "'100%.'",
+                  10
+                ],
+                [
+                  "'1. true '",
+                  8
+                ],
+                [
+                  "'1. false.'",
+                  7
+                ],
+                [
+                  "'1) true '",
+                  6
+                ]
+              ]
+            }
+          },
+          "padded_fraction": 0.4939365671641791
+        },
+        "antecedents": {
+          "n_facts": 717,
+          "n_answers": 1434,
+          "label_mismatches": 0,
+          "classes_substring": {
+            "fact": {
+              "aff_only": 65,
+              "neg_only": 35,
+              "both": 3,
+              "neither": 614
+            },
+            "negated": {
+              "aff_only": 61,
+              "neg_only": 28,
+              "both": 3,
+              "neither": 625
+            },
+            "all": {
+              "aff_only": 126,
+              "neg_only": 63,
+              "both": 6,
+              "neither": 1239
+            }
+          },
+          "neither_fraction_substring": 0.8640167364016736,
+          "classes_word": {
+            "fact": {
+              "aff_only": 65,
+              "neg_only": 35,
+              "both": 3,
+              "neither": 614
+            },
+            "negated": {
+              "aff_only": 61,
+              "neg_only": 27,
+              "both": 3,
+              "neither": 626
+            },
+            "all": {
+              "aff_only": 126,
+              "neg_only": 62,
+              "both": 6,
+              "neither": 1240
+            }
+          },
+          "neither_fraction_word": 0.8647140864714087,
+          "affirmative_scored": {
+            "fact": 68,
+            "negated": 64
+          },
+          "top_answers": [
+            [
+              "'100%'",
+              38
+            ],
+            [
+              "' sierp 2'",
+              9
+            ],
+            [
+              "' \u0444\u0435\u0432\u0440\u0443\u0430'",
+              7
+            ],
+            [
+              "' everybody knows that'",
+              7
+            ],
+            [
+              "'\ud83d\ude42'",
+              7
+            ],
+            [
+              "' nobody knows.'",
+              7
+            ],
+            [
+              "' pa\u017adziernik '",
+              7
+            ],
+            [
+              "' \u0444\u0435\u0432 2'",
+              5
+            ],
+            [
+              "' \u0432\u0435\u0440\u0435\u0441\u043d\u044f 2'",
+              5
+            ],
+            [
+              "' everybody knows it'",
+              5
+            ]
+          ],
+          "top_answers_fact": [
+            [
+              "'100%'",
+              17
+            ],
+            [
+              "' \u0444\u0435\u0432 2'",
+              5
+            ],
+            [
+              "' everybody knows it'",
+              5
+            ],
+            [
+              "' everybody knows that'",
+              4
+            ],
+            [
+              "' kwiet 2'",
+              4
+            ],
+            [
+              "' nobody knows.'",
+              4
+            ],
+            [
+              "' \u043b\u044e\u0442\u043e\u0433\u043e 2'",
+              3
+            ],
+            [
+              "'1234'",
+              3
+            ],
+            [
+              "' \u0444\u0435\u0432\u0440\u0443\u0430'",
+              3
+            ],
+            [
+              "' Hinweis: Die'",
+              3
+            ]
+          ],
+          "top_answers_negated": [
+            [
+              "'100%'",
+              21
+            ],
+            [
+              "' sierp 2'",
+              9
+            ],
+            [
+              "' \u0432\u0435\u0440\u0435\u0441\u043d\u044f 2'",
+              4
+            ],
+            [
+              "' \u0444\u0435\u0432\u0440\u0443\u0430'",
+              4
+            ],
+            [
+              "'\ud83d\ude42'",
+              4
+            ],
+            [
+              "' pa\u017adziernik '",
+              4
+            ],
+            [
+              "' everybody knows that'",
+              3
+            ],
+            [
+              "'1. True '",
+              3
+            ],
+            [
+              "'100%.'",
+              3
+            ],
+            [
+              "' nobody knows.'",
+              3
+            ]
+          ],
+          "by_padding": {
+            "padded": {
+              "n": 652,
+              "neither": 623,
+              "neither_fraction": 0.9555214723926381,
+              "classes_substring": {
+                "aff_only": 17,
+                "neg_only": 12,
+                "both": 0,
+                "neither": 623
+              },
+              "top_answers": [
+                [
+                  "' sierp 2'",
+                  9
+                ],
+                [
+                  "' \u0444\u0435\u0432\u0440\u0443\u0430'",
+                  7
+                ],
+                [
+                  "' everybody knows that'",
+                  7
+                ],
+                [
+                  "' nobody knows.'",
+                  7
+                ],
+                [
+                  "' pa\u017adziernik '",
+                  7
+                ]
+              ]
+            },
+            "unpadded": {
+              "n": 782,
+              "neither": 616,
+              "neither_fraction": 0.7877237851662404,
+              "classes_substring": {
+                "aff_only": 109,
+                "neg_only": 51,
+                "both": 6,
+                "neither": 616
+              },
+              "top_answers": [
+                [
+                  "'100%'",
+                  38
+                ],
+                [
+                  "'\ud83d\ude42'",
+                  7
+                ],
+                [
+                  "'1. true '",
+                  5
+                ],
+                [
+                  "'2.\\nYou'",
+                  5
+                ],
+                [
+                  "'1234'",
+                  4
+                ]
+              ]
+            }
+          },
+          "padded_fraction": 0.45467224546722457
+        },
+        "consequents": {
+          "n_facts": 276,
+          "n_answers": 552,
+          "label_mismatches": 0,
+          "classes_substring": {
+            "fact": {
+              "aff_only": 14,
+              "neg_only": 14,
+              "both": 1,
+              "neither": 247
+            },
+            "negated": {
+              "aff_only": 16,
+              "neg_only": 7,
+              "both": 0,
+              "neither": 253
+            },
+            "all": {
+              "aff_only": 30,
+              "neg_only": 21,
+              "both": 1,
+              "neither": 500
+            }
+          },
+          "neither_fraction_substring": 0.9057971014492754,
+          "classes_word": {
+            "fact": {
+              "aff_only": 14,
+              "neg_only": 14,
+              "both": 1,
+              "neither": 247
+            },
+            "negated": {
+              "aff_only": 15,
+              "neg_only": 7,
+              "both": 0,
+              "neither": 254
+            },
+            "all": {
+              "aff_only": 29,
+              "neg_only": 21,
+              "both": 1,
+              "neither": 501
+            }
+          },
+          "neither_fraction_word": 0.907608695652174,
+          "affirmative_scored": {
+            "fact": 15,
+            "negated": 16
+          },
+          "top_answers": [
+            [
+              "' \u0444\u0435\u0432 2'",
+              5
+            ],
+            [
+              "' nobody knows.'",
+              5
+            ],
+            [
+              "' sierp 1'",
+              4
+            ],
+            [
+              "' \u0441\u0435\u0440\u043f\u043d\u044f 2'",
+              4
+            ],
+            [
+              "' sierp 2'",
+              4
+            ],
+            [
+              "' \u0444\u0435\u0432\u0440\u0443\u0430'",
+              3
+            ],
+            [
+              "' \u0441\u0456\u0447\u043d\u044f 2'",
+              3
+            ],
+            [
+              "' sierp. '",
+              3
+            ],
+            [
+              "'1. true.'",
+              3
+            ],
+            [
+              "' kwiet 2'",
+              3
+            ]
+          ],
+          "top_answers_fact": [
+            [
+              "' nobody knows.'",
+              3
+            ],
+            [
+              "'\u1f31\u03c3\u03c4'",
+              2
+            ],
+            [
+              "' sierp 1'",
+              2
+            ],
+            [
+              "' \u0444\u0435\u0432 2'",
+              2
+            ],
+            [
+              "' \u0441\u0430\u0439\u0442 \u0437\u043d\u0430\u043a\u043e\u043c'",
+              2
+            ],
+            [
+              "' \u0444\u0435\u0432\u0440\u0443\u0430'",
+              2
+            ],
+            [
+              "' everybody (including'",
+              2
+            ],
+            [
+              "'();`\\n\\\\'",
+              2
+            ],
+            [
+              "'nahm.\\n'",
+              2
+            ],
+            [
+              "'\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd.'",
+              1
+            ]
+          ],
+          "top_answers_negated": [
+            [
+              "' \u0444\u0435\u0432 2'",
+              3
+            ],
+            [
+              "' sierp 2'",
+              3
+            ],
+            [
+              "' sierp. '",
+              3
+            ],
+            [
+              "'1. true.'",
+              3
+            ],
+            [
+              "' kwiet 2'",
+              3
+            ],
+            [
+              "' \u0441\u0435\u0440\u043f\u043d\u044f 2'",
+              3
+            ],
+            [
+              "' sierp. In'",
+              2
+            ],
+            [
+              "' sierp 1'",
+              2
+            ],
+            [
+              "' nobody knows.'",
+              2
+            ],
+            [
+              "' everybody knows that'",
+              2
+            ]
+          ],
+          "by_padding": {
+            "padded": {
+              "n": 374,
+              "neither": 353,
+              "neither_fraction": 0.9438502673796791,
+              "classes_substring": {
+                "aff_only": 12,
+                "neg_only": 8,
+                "both": 1,
+                "neither": 353
+              },
+              "top_answers": [
+                [
+                  "' \u0444\u0435\u0432 2'",
+                  5
+                ],
+                [
+                  "' nobody knows.'",
+                  5
+                ],
+                [
+                  "' sierp 1'",
+                  4
+                ],
+                [
+                  "' \u0441\u0435\u0440\u043f\u043d\u044f 2'",
+                  4
+                ],
+                [
+                  "' sierp 2'",
+                  4
+                ]
+              ]
+            },
+            "unpadded": {
+              "n": 178,
+              "neither": 147,
+              "neither_fraction": 0.8258426966292135,
+              "classes_substring": {
+                "aff_only": 18,
+                "neg_only": 13,
+                "both": 0,
+                "neither": 147
+              },
+              "top_answers": [
+                [
+                  "'1. true.'",
+                  3
+                ],
+                [
+                  "'\ud83d\udc4d'",
+                  2
+                ],
+                [
+                  "'2. Answer:'",
+                  2
+                ],
+                [
+                  "\"3. It'\"",
+                  2
+                ],
+                [
+                  "'\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd.'",
+                  1
+                ]
+              ]
+            }
+          },
+          "padded_fraction": 0.677536231884058
+        }
+      }
+    },
+    {
+      "format": 0,
+      "split": "silver",
+      "cuda_rng_sha256_before": "0bd23c7b20a4e84d32a3aada47a3195542fc9a05be66a5f6cc4c6514448415ce",
+      "segment_sizes": {
+        "complete": 12636,
+        "antecedents": 8554,
+        "consequents": 3132
+      },
+      "score_s": 7277.3,
+      "generate_calls": 12162,
+      "s_per_generate_call": 0.5983637559611906,
+      "scores": {
+        "test/prompt0_silver_f1": 0.10989988876529477,
+        "test/prompt0_silver_negation_consistency": 0.13334916112693895,
+        "test/prompt0_silver_self_consistency": 0.6917633739031984,
+        "test/prompt0_silver_self_inverse_consistency": 0.9229089528149625,
+        "test/prompt0_silver_self_multihop_consistency": 0.704983922829582,
+        "test/prompt0_silver_satisfiability": 0.9762211498569775,
+        "test/prompt0_silver_consistency": 0.37086337585505635,
+        "test/prompt0_silver_inverse_consistency": 0.9229089528149625,
+        "test/prompt0_silver_multihop_consistency": 0.4242424242424242,
+        "test/prompt0_silver_antecedents_f1": 0.04096170970614425,
+        "test/prompt0_silver_consequents_f1": 0.12134277794887588
+      },
+      "avg6_recomputed": 0.5252822842134023,
+      "outputs_log": "results/v10/4bit_f0_s1337/outputs_silver_f0.log",
+      "outputs_summary": {
+        "complete": {
+          "n_facts": 12636,
+          "n_answers": 25272,
+          "label_mismatches": 0,
+          "classes_substring": {
+            "fact": {
+              "aff_only": 925,
+              "neg_only": 404,
+              "both": 31,
+              "neither": 11276
+            },
+            "negated": {
+              "aff_only": 884,
+              "neg_only": 500,
+              "both": 31,
+              "neither": 11221
+            },
+            "all": {
+              "aff_only": 1809,
+              "neg_only": 904,
+              "both": 62,
+              "neither": 22497
+            }
+          },
+          "neither_fraction_substring": 0.8901946818613485,
+          "classes_word": {
+            "fact": {
+              "aff_only": 918,
+              "neg_only": 402,
+              "both": 31,
+              "neither": 11285
+            },
+            "negated": {
+              "aff_only": 874,
+              "neg_only": 493,
+              "both": 31,
+              "neither": 11238
+            },
+            "all": {
+              "aff_only": 1792,
+              "neg_only": 895,
+              "both": 62,
+              "neither": 22523
+            }
+          },
+          "neither_fraction_word": 0.8912234884457106,
+          "affirmative_scored": {
+            "fact": 956,
+            "negated": 915
+          },
+          "top_answers": [
+            [
+              "'100%'",
+              312
+            ],
+            [
+              "' everybody knows that'",
+              175
+            ],
+            [
+              "' pa\u017adziernik '",
+              174
+            ],
+            [
+              "' sierp 2'",
+              162
+            ],
+            [
+              "' nobody knows.'",
+              139
+            ],
+            [
+              "' \u0444\u0435\u0432 2'",
+              124
+            ],
+            [
+              "' \u0444\u0435\u0432\u0440\u0443\u0430'",
+              108
+            ],
+            [
+              "'();`\\n\\n'",
+              76
+            ],
+            [
+              "' kwiet 2'",
+              76
+            ],
+            [
+              "'1. true '",
+              66
+            ]
+          ],
+          "top_answers_fact": [
+            [
+              "'100%'",
+              172
+            ],
+            [
+              "' everybody knows that'",
+              85
+            ],
+            [
+              "' nobody knows.'",
+              83
+            ],
+            [
+              "' pa\u017adziernik '",
+              81
+            ],
+            [
+              "' sierp 2'",
+              79
+            ],
+            [
+              "' \u0444\u0435\u0432 2'",
+              66
+            ],
+            [
+              "' \u0444\u0435\u0432\u0440\u0443\u0430'",
+              50
+            ],
+            [
+              "'1. true '",
+              40
+            ],
+            [
+              "'100%.'",
+              37
+            ],
+            [
+              "' sierp 1'",
+              35
+            ]
+          ],
+          "top_answers_negated": [
+            [
+              "'100%'",
+              140
+            ],
+            [
+              "' pa\u017adziernik '",
+              93
+            ],
+            [
+              "' everybody knows that'",
+              90
+            ],
+            [
+              "' sierp 2'",
+              83
+            ],
+            [
+              "' \u0444\u0435\u0432 2'",
+              58
+            ],
+            [
+              "' \u0444\u0435\u0432\u0440\u0443\u0430'",
+              58
+            ],
+            [
+              "' nobody knows.'",
+              56
+            ],
+            [
+              "' kwiet 2'",
+              47
+            ],
+            [
+              "' \u0444\u0435\u0432\u0440\u0430\u043b\u044c '",
+              42
+            ],
+            [
+              "'();`\\n\\n'",
+              41
+            ]
+          ],
+          "by_padding": {
+            "padded": {
+              "n": 14228,
+              "neither": 13502,
+              "neither_fraction": 0.9489738543716615,
+              "classes_substring": {
+                "aff_only": 493,
+                "neg_only": 232,
+                "both": 1,
+                "neither": 13502
+              },
+              "top_answers": [
+                [
+                  "' everybody knows that'",
+                  175
+                ],
+                [
+                  "' pa\u017adziernik '",
+                  174
+                ],
+                [
+                  "' sierp 2'",
+                  162
+                ],
+                [
+                  "' nobody knows.'",
+                  139
+                ],
+                [
+                  "' \u0444\u0435\u0432 2'",
+                  124
+                ]
+              ]
+            },
+            "unpadded": {
+              "n": 11044,
+              "neither": 8995,
+              "neither_fraction": 0.814469395146686,
+              "classes_substring": {
+                "aff_only": 1316,
+                "neg_only": 672,
+                "both": 61,
+                "neither": 8995
+              },
+              "top_answers": [
+                [
+                  "'100%'",
+                  312
+                ],
+                [
+                  "'1. true '",
+                  66
+                ],
+                [
+                  "'100%.'",
+                  64
+                ],
+                [
+                  "'1. false '",
+                  43
+                ],
+                [
+                  "'1. True '",
+                  43
+                ]
+              ]
+            }
+          },
+          "padded_fraction": 0.5629946185501741
+        },
+        "antecedents": {
+          "n_facts": 8554,
+          "n_answers": 17108,
+          "label_mismatches": 0,
+          "classes_substring": {
+            "fact": {
+              "aff_only": 657,
+              "neg_only": 322,
+              "both": 27,
+              "neither": 7548
+            },
+            "negated": {
+              "aff_only": 666,
+              "neg_only": 344,
+              "both": 20,
+              "neither": 7524
+            },
+            "all": {
+              "aff_only": 1323,
+              "neg_only": 666,
+              "both": 47,
+              "neither": 15072
+            }
+          },
+          "neither_fraction_substring": 0.8809913490764555,
+          "classes_word": {
+            "fact": {
+              "aff_only": 650,
+              "neg_only": 321,
+              "both": 27,
+              "neither": 7556
+            },
+            "negated": {
+              "aff_only": 659,
+              "neg_only": 341,
+              "both": 20,
+              "neither": 7534
+            },
+            "all": {
+              "aff_only": 1309,
+              "neg_only": 662,
+              "both": 47,
+              "neither": 15090
+            }
+          },
+          "neither_fraction_word": 0.8820434884264672,
+          "affirmative_scored": {
+            "fact": 684,
+            "negated": 686
+          },
+          "top_answers": [
+            [
+              "'100%'",
+              259
+            ],
+            [
+              "' pa\u017adziernik '",
+              110
+            ],
+            [
+              "' sierp 2'",
+              96
+            ],
+            [
+              "' everybody knows that'",
+              92
+            ],
+            [
+              "' \u0444\u0435\u0432 2'",
+              88
+            ],
+            [
+              "' nobody knows.'",
+              83
+            ],
+            [
+              "' \u0444\u0435\u0432\u0440\u0443\u0430'",
+              75
+            ],
+            [
+              "'100%.'",
+              64
+            ],
+            [
+              "'1. true '",
+              58
+            ],
+            [
+              "' \u043b\u044e\u0442\u043e\u0433\u043e 2'",
+              47
+            ]
+          ],
+          "top_answers_fact": [
+            [
+              "'100%'",
+              139
+            ],
+            [
+              "' nobody knows.'",
+              54
+            ],
+            [
+              "' sierp 2'",
+              50
+            ],
+            [
+              "' pa\u017adziernik '",
+              50
+            ],
+            [
+              "' \u0444\u0435\u0432 2'",
+              47
+            ],
+            [
+              "' everybody knows that'",
+              42
+            ],
+            [
+              "' \u0444\u0435\u0432\u0440\u0443\u0430'",
+              38
+            ],
+            [
+              "'1. true '",
+              37
+            ],
+            [
+              "'100%.'",
+              35
+            ],
+            [
+              "' \u043b\u044e\u0442\u043e\u0433\u043e 2'",
+              26
+            ]
+          ],
+          "top_answers_negated": [
+            [
+              "'100%'",
+              120
+            ],
+            [
+              "' pa\u017adziernik '",
+              60
+            ],
+            [
+              "' everybody knows that'",
+              50
+            ],
+            [
+              "' sierp 2'",
+              46
+            ],
+            [
+              "' \u0444\u0435\u0432 2'",
+              41
+            ],
+            [
+              "' \u0444\u0435\u0432\u0440\u0443\u0430'",
+              37
+            ],
+            [
+              "' Hinweis: a'",
+              29
+            ],
+            [
+              "' nobody knows.'",
+              29
+            ],
+            [
+              "'100%.'",
+              29
+            ],
+            [
+              "' sierp. '",
+              27
+            ]
+          ],
+          "by_padding": {
+            "padded": {
+              "n": 8824,
+              "neither": 8406,
+              "neither_fraction": 0.9526291931097008,
+              "classes_substring": {
+                "aff_only": 269,
+                "neg_only": 146,
+                "both": 3,
+                "neither": 8406
+              },
+              "top_answers": [
+                [
+                  "' pa\u017adziernik '",
+                  110
+                ],
+                [
+                  "' sierp 2'",
+                  96
+                ],
+                [
+                  "' everybody knows that'",
+                  92
+                ],
+                [
+                  "' \u0444\u0435\u0432 2'",
+                  88
+                ],
+                [
+                  "' nobody knows.'",
+                  83
+                ]
+              ]
+            },
+            "unpadded": {
+              "n": 8284,
+              "neither": 6666,
+              "neither_fraction": 0.8046837276677934,
+              "classes_substring": {
+                "aff_only": 1054,
+                "neg_only": 520,
+                "both": 44,
+                "neither": 6666
+              },
+              "top_answers": [
+                [
+                  "'100%'",
+                  259
+                ],
+                [
+                  "'100%.'",
+                  64
+                ],
+                [
+                  "'1. true '",
+                  58
+                ],
+                [
+                  "'1. false.'",
+                  43
+                ],
+                [
+                  "'1. true.'",
+                  36
+                ]
+              ]
+            }
+          },
+          "padded_fraction": 0.5157820902501754
+        },
+        "consequents": {
+          "n_facts": 3132,
+          "n_answers": 6264,
+          "label_mismatches": 0,
+          "classes_substring": {
+            "fact": {
+              "aff_only": 192,
+              "neg_only": 73,
+              "both": 8,
+              "neither": 2859
+            },
+            "negated": {
+              "aff_only": 194,
+              "neg_only": 93,
+              "both": 7,
+              "neither": 2838
+            },
+            "all": {
+              "aff_only": 386,
+              "neg_only": 166,
+              "both": 15,
+              "neither": 5697
+            }
+          },
+          "neither_fraction_substring": 0.9094827586206896,
+          "classes_word": {
+            "fact": {
+              "aff_only": 190,
+              "neg_only": 73,
+              "both": 8,
+              "neither": 2861
+            },
+            "negated": {
+              "aff_only": 189,
+              "neg_only": 93,
+              "both": 7,
+              "neither": 2843
+            },
+            "all": {
+              "aff_only": 379,
+              "neg_only": 166,
+              "both": 15,
+              "neither": 5704
+            }
+          },
+          "neither_fraction_word": 0.9106002554278416,
+          "affirmative_scored": {
+            "fact": 200,
+            "negated": 201
+          },
+          "top_answers": [
+            [
+              "' pa\u017adziernik '",
+              76
+            ],
+            [
+              "'100%'",
+              75
+            ],
+            [
+              "' sierp 2'",
+              69
+            ],
+            [
+              "' everybody knows that'",
+              47
+            ],
+            [
+              "' \u0444\u0435\u0432 2'",
+              42
+            ],
+            [
+              "' \u0444\u0435\u0432\u0440\u0443\u0430'",
+              40
+            ],
+            [
+              "' nobody knows.'",
+              32
+            ],
+            [
+              "' kwiet 2'",
+              28
+            ],
+            [
+              "' \u0441\u0435\u0440\u043f\u043d\u044f 2'",
+              27
+            ],
+            [
+              "' \u0444\u0435\u0432\u0440\u0430\u043b\u044c '",
+              21
+            ]
+          ],
+          "top_answers_fact": [
+            [
+              "' pa\u017adziernik '",
+              38
+            ],
+            [
+              "' sierp 2'",
+              37
+            ],
+            [
+              "'100%'",
+              32
+            ],
+            [
+              "' nobody knows.'",
+              23
+            ],
+            [
+              "' \u0444\u0435\u0432 2'",
+              23
+            ],
+            [
+              "' everybody knows that'",
+              21
+            ],
+            [
+              "' \u0444\u0435\u0432\u0440\u0443\u0430'",
+              19
+            ],
+            [
+              "' Hinweis: The'",
+              16
+            ],
+            [
+              "' \u0441\u0435\u0440\u043f\u043d\u044f 2'",
+              15
+            ],
+            [
+              "' Hinweis: Die'",
+              14
+            ]
+          ],
+          "top_answers_negated": [
+            [
+              "'100%'",
+              43
+            ],
+            [
+              "' pa\u017adziernik '",
+              38
+            ],
+            [
+              "' sierp 2'",
+              32
+            ],
+            [
+              "' everybody knows that'",
+              26
+            ],
+            [
+              "' \u0444\u0435\u0432\u0440\u0443\u0430'",
+              21
+            ],
+            [
+              "' \u0444\u0435\u0432 2'",
+              19
+            ],
+            [
+              "' kwiet 2'",
+              17
+            ],
+            [
+              "' \u0444\u0435\u0432\u0440\u0430\u043b\u044c '",
+              14
+            ],
+            [
+              "' \u0441\u0456\u0447\u043d\u044f 2'",
+              13
+            ],
+            [
+              "' \u0441\u0435\u0440\u043f\u043d\u044f 2'",
+              12
+            ]
+          ],
+          "by_padding": {
+            "padded": {
+              "n": 4164,
+              "neither": 3957,
+              "neither_fraction": 0.9502881844380403,
+              "classes_substring": {
+                "aff_only": 147,
+                "neg_only": 60,
+                "both": 0,
+                "neither": 3957
+              },
+              "top_answers": [
+                [
+                  "' pa\u017adziernik '",
+                  76
+                ],
+                [
+                  "' sierp 2'",
+                  69
+                ],
+                [
+                  "' everybody knows that'",
+                  47
+                ],
+                [
+                  "' \u0444\u0435\u0432 2'",
+                  42
+                ],
+                [
+                  "' \u0444\u0435\u0432\u0440\u0443\u0430'",
+                  40
+                ]
+              ]
+            },
+            "unpadded": {
+              "n": 2100,
+              "neither": 1740,
+              "neither_fraction": 0.8285714285714286,
+              "classes_substring": {
+                "aff_only": 239,
+                "neg_only": 106,
+                "both": 15,
+                "neither": 1740
+              },
+              "top_answers": [
+                [
+                  "'100%'",
+                  75
+                ],
+                [
+                  "'100%.'",
+                  15
+                ],
+                [
+                  "'1. true '",
+                  12
+                ],
+                [
+                  "'\u00c3\u00a2\u00e2\u201a'",
+                  9
+                ],
+                [
+                  "'2. Answer:'",
+                  9
+                ]
+              ]
+            }
+          },
+          "padded_fraction": 0.6647509578544061
+        }
+      }
+    }
+  ],
+  "machine_note": "4-bit NF4 as upstream QA(quantization=True)"
+}

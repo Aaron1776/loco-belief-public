@@ -1,0 +1,20 @@
+Shim S-eb-ckpt (V9, verification V9). Documentation of the single edit that
+scripts/v9/run_eval_entailmentbank_base.py applies in memory to upstream
+scripts/experiments/eval_entailmentbank.py at e3fe102 before executing it.
+The submodule itself is never modified. Removes the load of the unreleased
+F-IMP checkpoint so the script evaluates the base model.
+
+--- a/scripts/experiments/eval_entailmentbank.py
++++ b/scripts/experiments/eval_entailmentbank.py
+@@ -69,10 +69,7 @@
+ print_trainable_parameters(model)
+ print("[-] Model loaded")
+ 
+-chkp_path = "checkpoints/implication_20240517-135825_Llama-2-7b-hf.pth.tar"
+-checkpoint = torch.load(chkp_path, map_location="cpu")
+-model.load_state_dict(checkpoint['state_dict'])
+-print(f"[-] Model checkpoint loaded: {chkp_path}")
++print("[v9 shim S-eb-ckpt] checkpoint load (upstream L72 to 75) skipped: base model")
+ 
+ X = get_facts_entailmentbank(os.path.join("data", "entailmentbank", "test.jsonl"))
+ Y = [1] * len(X)

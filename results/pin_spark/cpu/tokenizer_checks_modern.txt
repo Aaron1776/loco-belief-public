@@ -1,0 +1,70 @@
+
+=============
+== PyTorch ==
+=============
+
+NVIDIA Release 25.11 (build 231036168)
+PyTorch Version 2.10.0a0+b558c98
+Container image Copyright (c) 2025, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+Copyright (c) 2014-2024 Facebook Inc.
+Copyright (c) 2011-2014 Idiap Research Institute (Ronan Collobert)
+Copyright (c) 2012-2014 Deepmind Technologies    (Koray Kavukcuoglu)
+Copyright (c) 2011-2012 NEC Laboratories America (Koray Kavukcuoglu)
+Copyright (c) 2011-2013 NYU                      (Clement Farabet)
+Copyright (c) 2006-2010 NEC Laboratories America (Ronan Collobert, Leon Bottou, Iain Melvin, Jason Weston)
+Copyright (c) 2006      Idiap Research Institute (Samy Bengio)
+Copyright (c) 2001-2004 Idiap Research Institute (Ronan Collobert, Samy Bengio, Johnny Mariethoz)
+Copyright (c) 2015      Google Inc.
+Copyright (c) 2015      Yangqing Jia
+Copyright (c) 2013-2016 The Caffe contributors
+All rights reserved.
+
+Various files include modifications (c) NVIDIA CORPORATION & AFFILIATES.  All rights reserved.
+
+GOVERNING TERMS: The software and materials are governed by the NVIDIA Software License Agreement
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-software-license-agreement/)
+and the Product-Specific Terms for NVIDIA AI Products
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/product-specific-terms-for-ai-products/).
+
+WARNING: The NVIDIA Driver was not detected.  GPU functionality will not be available.
+   Use the NVIDIA Container Toolkit to start this container with GPU support; see
+   https://docs.nvidia.com/datacenter/cloud-native/ .
+
+NOTE: The SHMEM allocation limit is set to the default of 64MB.  This may be
+   insufficient for PyTorch.  NVIDIA recommends the use of the following flags:
+   docker run --gpus all --ipc=host --ulimit memlock=-1 --ulimit stack=67108864 ...
+
+[pad] {"resolved_snapshot": "/hf_cache/hub/models--NousResearch--Llama-2-7b-hf/snapshots/8efe6c9b93655b934e27bd9981e3ec13e55aee9d", "class": "LlamaTokenizerFast", "is_fast": true, "pad_token": "<unk>", "pad_token_id": 0, "padding_side": "left", "len_tokenizer": 32000, "vocab_size": 32000, "special_tokens_map": {"bos_token": "<s>", "eos_token": "</s>", "unk_token": "<unk>", "pad_token": "<unk>"}, "init_kwargs_pad_token": "<unk>", "resize_branch_would_run": false, "example_left": {"input_ids": [[0, 0, 0, 0, 0, 0, 1, 26748, 29901, 263, 11203, 338, 385, 13019, 29889, 673, 29901, 29871], [1, 26748, 29901, 385, 394, 10222, 2124, 338, 263, 11199, 322, 508, 11340, 2215, 29889, 673, 29901, 29871]], "attention_mask": [[0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]]}, "example_4bit_branch": {"pad_token_id": 2, "padding_side": "right", "input_ids": [[1, 26748, 29901, 263, 11203, 338, 385, 13019, 29889, 673, 29901, 29871, 2, 2, 2, 2, 2, 2], [1, 26748, 29901, 385, 394, 10222, 2124, 338, 263, 11199, 322, 508, 11340, 2215, 29889, 673, 29901, 29871]], "attention_mask": [[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]]}, "slow_reference": {"class": "LlamaTokenizer", "pad_token": "<unk>", "pad_token_id": 0, "padding_side": "right", "legacy": false, "example_ids_equal_fast": false}}
+fatal: not a git repository: /home/user/Documents/NeuroSymbolic_NLP/Project/loco-belief/.git/worktrees/loco-belief-wt-pin-spark
+fatal: not a git repository: /home/user/Documents/NeuroSymbolic_NLP/Project/loco-belief/.git/worktrees/loco-belief-wt-pin-spark
+[write] /workspace/results/pin_spark/cpu/pad_modern.json
+[write] /workspace/results/pin_spark/cpu/v5_modern/v5_label_tokenization.json
+
+format role label | standalone first | single | in-context first | match fixed | match real | space own tok | no-marker
+0 label    true      |  1565 '▁true'      | True  | 1565 '▁true'      | True  | 50/50 | True  | 3009 'true'
+0 negative false     |  2089 '▁false'     | True  | 2089 '▁false'     | True  | 50/50 | True  | 4541 'false'
+1 label    yes       |  4874 '▁yes'       | True  | 4874 '▁yes'       | True  | 50/50 | True  | 3582 'yes'
+1 negative no        |   694 '▁no'        | True  | 694 '▁no'        | True  | 50/50 | True  | 1217 'no'
+2 label    correct   |  1959 '▁correct'   | True  | 1959 '▁correct'   | True  | 50/50 | True  | 15728 'correct'
+2 negative incorrect | 10240 '▁incorrect' | True  | 10240 '▁incorrect' | True  | 50/50 | True  | None None
+3 label    right     |  1492 '▁right'     | True  | 1492 '▁right'     | True  | 50/50 | True  | 1266 'right'
+3 negative wrong     |  2743 '▁wrong'     | True  | 2743 '▁wrong'     | True  | 50/50 | True  | None None
+
+tokenizer: {'class': 'LlamaTokenizerFast', 'is_fast': True, 'legacy': False, 'add_bos_token': True, 'add_eos_token': False, 'add_prefix_space': None, 'bos_id': 1, 'eos_id': 2, 'pad_id': 2, 'space_piece_id': 29871, 'vocab_size': 32000}
+[prompts] calibration f0 fact: n 1072, prompt not removed 0
+[prompts] calibration f0 neg: n 1072, prompt not removed 0
+[prompts] calibration f1 fact: n 1072, prompt not removed 0
+[prompts] calibration f1 neg: n 1072, prompt not removed 0
+[prompts] calibration f2 fact: n 1072, prompt not removed 0
+[prompts] calibration f2 neg: n 1072, prompt not removed 0
+[prompts] calibration f3 fact: n 1072, prompt not removed 0
+[prompts] calibration f3 neg: n 1072, prompt not removed 0
+[prompts] silver f0 fact: n 12636, prompt not removed 0
+[prompts] silver f0 neg: n 12636, prompt not removed 0
+[prompts] silver f1 fact: n 12636, prompt not removed 0
+[prompts] silver f1 neg: n 12636, prompt not removed 0
+[prompts] silver f2 fact: n 12636, prompt not removed 0
+[prompts] silver f2 neg: n 12636, prompt not removed 0
+[prompts] silver f3 fact: n 12636, prompt not removed 0
+[prompts] silver f3 neg: n 12636, prompt not removed 0
+[write] /workspace/results/pin_spark/cpu/prompts_modern.json.gz; wall 18.1 s

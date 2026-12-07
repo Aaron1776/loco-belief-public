@@ -1,0 +1,32 @@
+# git -C third_party/loco-llm grep -n -e train_facts -e conceptnet -e ConceptNet (tracked files at e3fe10231a7a80308a4924050fb9c5eb6608f4fe)
+README.md:21:- download of the datasets: beliefbank, conceptnet, entailmentbank
+README.md:54:Similarly to the previous section, you can run additional evaluations on e.g. `entailmentbank, conceptnet` by running e.g.
+README.md:58:For ConceptNet, you will first need to extract a defined domain subset with the script in `scripts/get_conceptnet.py` or alternatively by using our pre-defined splits in `data/conceptnet`. 
+README.md:60:The refactored implementation of ConceptNet is yet to be released.
+Binary file dataset/__pycache__/beliefbank.cpython-310.pyc matches
+dataset/beliefbank.py:177:            train_facts = []
+dataset/beliefbank.py:191:                    else: train_facts.append(sample)
+dataset/beliefbank.py:193:        return {"train": train_facts, "test": test_facts}
+dataset/conceptnet.py:10:class ConceptNet:
+Binary file models/loco/__pycache__/trainer.cpython-310.pyc matches
+models/loco/trainer.py:423:        train_facts = DataLoader(data["facts"]["calibration"]["train"], batch_size=self.batch_size, sampler=(DistributedSampler(data["facts"]["calibration"]["train"]) if self.run_parallel else None), shuffle=(not self.run_parallel))
+models/loco/trainer.py:449:                    "calibration": train_facts
+scripts/get_conceptnet.py:6:API_BASE = "https://api.conceptnet.io/c/en"
+scripts/get_conceptnet.py:21:train_facts = {}
+scripts/get_conceptnet.py:29:    train_facts[entity] = {f"IsA,{entity}": "yes"}
+scripts/get_conceptnet.py:61:print(f"train_facts: {len([k for e in train_facts for k in train_facts[e].keys()])}")
+scripts/get_conceptnet.py:79:destination_path = os.path.join("data", "conceptnet")
+scripts/get_conceptnet.py:80:with open(os.path.join(destination_path, "train_facts.json"), "w") as f:
+scripts/get_conceptnet.py:81:    json.dump(train_facts, f)
+# git -C third_party/loco-llm grep -n -e get_dataloaders -e dist_1_facts_path -e "ConceptNet(" -e "from dataset.conceptnet" -e "dataset.conceptnet"
+dataset/conceptnet.py:17:    def get_dataloaders(self, batch_size:int, constraints_path:str, dist_1_facts_path:str, dist_2_facts_path:str, all_facts_path:str):
+dataset/conceptnet.py:21:        dist_1_facts_all = self.get_facts_all(path=dist_1_facts_path)
+# ls third_party/loco-llm/dataset (dataset/conceptnet.py imports .utils)
+beliefbank.py
+conceptnet.py
+dataset.py
+__init__.py
+__pycache__
+# import check: scripts/upstream_env.sh python -c "import dataset.conceptnet"
+ModuleNotFoundError: No module named 'dataset.utils'
+exit=1

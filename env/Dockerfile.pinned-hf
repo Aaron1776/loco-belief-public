@@ -1,0 +1,51 @@
+# Image loco-belief:pinned-hf for the pinned-stack check on the DGX Spark (D23 track a).
+#
+# The authors' environment (C21, upstream environment.yml) is x86-64 conda with CUDA 11.8 and
+# torch 2.2.1, which cannot target the GB10 (aarch64, sm_121, driver 580). This image pins the
+# Hugging Face libraries at C21 (transformers 4.32.0, tokenizers 0.13.3, peft 0.9.0, accelerate
+# 0.28.0, huggingface_hub 0.21.4, safetensors 0.4.2) on Python 3.10.13 with pysdd 0.2.11, and keeps
+# torch and bitsandbytes on versions that run on GB10. Every substitution is listed in
+# env/requirements-pinned-hf.txt and in the decision record for this image.
+#
+# Base: the image built from the unchanged env/Dockerfile.pysdd-0211 (python:3.10.13-slim-bookworm,
+# pysdd 0.2.11 compiled from its bundled SDD 2.0 sources), the same layering as
+# env/Dockerfile.pysdd-0211-torch. Build on the Spark from the repo root:
+#   docker build -t pysdd-0211 - < env/Dockerfile.pysdd-0211        (already present on the Spark)
+#   docker build -t loco-belief:pinned-hf -f env/Dockerfile.pinned-hf env
+#
+# CUDA: torch 2.10.0+cu130 from download.pytorch.org brings the CUDA 13 runtime libraries as
+# nvidia-* pip packages; the host driver (580, CUDA 13.0) is injected by --gpus all.
+# TF32: unlike the NGC image used for V10 (which sets TORCH_ALLOW_TF32_CUBLAS_OVERRIDE=1), this
+# image leaves torch's default (no TF32 for float32 matmul), as in the authors' conda torch.
+# Lock: env/lock-pinned-hf.txt (pip freeze of this image).
+
+ARG BASE=pysdd-0211
+FROM ${BASE}
+
+COPY constraints-pinned-hf.txt requirements-pinned-hf.txt /opt/loco/
+
+# Step 0: pip 24.2. The base image's pip (23.x) rejects the typing_extensions wheel on the PyTorch
+# index ("inconsistent Name: expected 'typing-extensions', but metadata has 'typing_extensions'"),
+# falls back to the sdist and fails (results/pin_spark/build/build_attempt1.txt). Build tool only.
+RUN pip install --no-cache-dir pip==24.2
+
+# Step 1: torch from the PyTorch cu130 index (aarch64 cp310 wheel). --no-cache-dir keeps pip's
+# download cache out of the image.
+RUN pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cu130 torch==2.10.0+cu130
+
+# Step 2: everything else from PyPI; -c keeps torch and pysdd fixed.
+RUN pip install --no-cache-dir -c /opt/loco/constraints-pinned-hf.txt -r /opt/loco/requirements-pinned-hf.txt
+
+ENV HF_HOME=/hf_cache
+
+# Jobs run as `docker exec -u 1000:1000` (D6). The slim base has no passwd entry for uid 1000, and
+# torch's inductor cache path calls getpass.getuser(), which then raises KeyError on the first
+# `import torch._dynamo` (bitsandbytes ops and nn.init reach it; results/pin_spark/smoke/smoke_gpu.txt).
+RUN groupadd -g 1000 loco && useradd -u 1000 -g 1000 -m -s /bin/bash loco
+
+WORKDIR /
+RUN python -c "import sys, torch, transformers, tokenizers, peft, accelerate, bitsandbytes, pysdd.sdd; \
+from importlib.metadata import version as v; \
+print('python', sys.version.split()[0], 'torch', torch.__version__, 'cuda', torch.version.cuda, \
+'transformers', transformers.__version__, 'tokenizers', tokenizers.__version__, 'peft', peft.__version__, \
+'accelerate', accelerate.__version__, 'bitsandbytes', v('bitsandbytes'), 'pysdd', v('pysdd'))"

@@ -1,0 +1,460 @@
+
+=============
+== PyTorch ==
+=============
+
+NVIDIA Release 25.11 (build 231036168)
+PyTorch Version 2.10.0a0+b558c98
+Container image Copyright (c) 2025, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+Copyright (c) 2014-2024 Facebook Inc.
+Copyright (c) 2011-2014 Idiap Research Institute (Ronan Collobert)
+Copyright (c) 2012-2014 Deepmind Technologies    (Koray Kavukcuoglu)
+Copyright (c) 2011-2012 NEC Laboratories America (Koray Kavukcuoglu)
+Copyright (c) 2011-2013 NYU                      (Clement Farabet)
+Copyright (c) 2006-2010 NEC Laboratories America (Ronan Collobert, Leon Bottou, Iain Melvin, Jason Weston)
+Copyright (c) 2006      Idiap Research Institute (Samy Bengio)
+Copyright (c) 2001-2004 Idiap Research Institute (Ronan Collobert, Samy Bengio, Johnny Mariethoz)
+Copyright (c) 2015      Google Inc.
+Copyright (c) 2015      Yangqing Jia
+Copyright (c) 2013-2016 The Caffe contributors
+All rights reserved.
+
+Various files include modifications (c) NVIDIA CORPORATION & AFFILIATES.  All rights reserved.
+
+GOVERNING TERMS: The software and materials are governed by the NVIDIA Software License Agreement
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-software-license-agreement/)
+and the Product-Specific Terms for NVIDIA AI Products
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/product-specific-terms-for-ai-products/).
+
+WARNING: The NVIDIA Driver was not detected.  GPU functionality will not be available.
+   Use the NVIDIA Container Toolkit to start this container with GPU support; see
+   https://docs.nvidia.com/datacenter/cloud-native/ .
+
+NOTE: The SHMEM allocation limit is set to the default of 64MB.  This may be
+   insufficient for PyTorch.  NVIDIA recommends the use of the following flags:
+   docker run --gpus all --ipc=host --ulimit memlock=-1 --ulimit stack=67108864 ...
+
++ python --version
+Python 3.12.3
++ pip --version
+pip 25.3 from /usr/local/lib/python3.12/dist-packages/pip (python 3.12)
++ grep -i -E '^(cython|setuptools|wheel|numpy) '
++ pip list
+Cython                     3.2.0
+numpy                      2.1.0
+setuptools                 80.9.0
+wheel                      0.45.1
++ pip install -q 'cython<3'
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
++ pip list
++ grep -i -E '^(cython|setuptools|wheel|numpy) '
+Cython                     0.29.37
+numpy                      2.1.0
+setuptools                 80.9.0
+wheel                      0.45.1
++ pip install --no-build-isolation pysdd==0.2.11
+Collecting pysdd==0.2.11
+  Downloading PySDD-0.2.11.tar.gz (1.1 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.1/1.1 MB 9.4 MB/s  0:00:00
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Requirement already satisfied: cython>=0.29.6 in /usr/local/lib/python3.12/dist-packages (from pysdd==0.2.11) (0.29.37)
+Building wheels for collected packages: pysdd
+  Building wheel for pysdd (pyproject.toml): started
+  Building wheel for pysdd (pyproject.toml): finished with status 'error'
+Failed to build pysdd
+  error: subprocess-exited-with-error
+  
+  × Building wheel for pysdd (pyproject.toml) did not run successfully.
+  │ exit code: 1
+  ╰─> [362 lines of output]
+      cysignals not found
+      No module named 'cysignals'
+      /usr/local/lib/python3.12/dist-packages/setuptools/_distutils/dist.py:289: UserWarning: Unknown distribution option: 'tests_require'
+        warnings.warn(msg)
+      /usr/local/lib/python3.12/dist-packages/setuptools/dist.py:759: SetuptoolsDeprecationWarning: License classifiers are deprecated.
+      !!
+      
+              ********************************************************************************
+              Please consider removing the following classifiers in favor of a SPDX license expression:
+      
+              License :: OSI Approved :: Apache Software License
+      
+              See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+              ********************************************************************************
+      
+      !!
+        self._finalize_license_expression()
+      running bdist_wheel
+      running build
+      running build_py
+      creating build/lib.linux-aarch64-cpython-312/pysdd
+      copying pysdd/wmcstochastic.py -> build/lib.linux-aarch64-cpython-312/pysdd
+      copying pysdd/util.py -> build/lib.linux-aarch64-cpython-312/pysdd
+      copying pysdd/__init__.py -> build/lib.linux-aarch64-cpython-312/pysdd
+      copying pysdd/__main__.py -> build/lib.linux-aarch64-cpython-312/pysdd
+      copying pysdd/cli.py -> build/lib.linux-aarch64-cpython-312/pysdd
+      copying pysdd/iterator.py -> build/lib.linux-aarch64-cpython-312/pysdd
+      running egg_info
+      writing PySDD.egg-info/PKG-INFO
+      writing dependency_links to PySDD.egg-info/dependency_links.txt
+      writing entry points to PySDD.egg-info/entry_points.txt
+      writing requirements to PySDD.egg-info/requires.txt
+      writing top-level names to PySDD.egg-info/top_level.txt
+      reading manifest file 'PySDD.egg-info/SOURCES.txt'
+      reading manifest template 'MANIFEST.in'
+      adding license file 'LICENSE'
+      writing manifest file 'PySDD.egg-info/SOURCES.txt'
+      /usr/local/lib/python3.12/dist-packages/setuptools/command/build_py.py:212: _Warning: Package 'pysdd.lib' is absent from the `packages` configuration.
+      !!
+      
+              ********************************************************************************
+              ############################
+              # Package would be ignored #
+              ############################
+              Python recognizes 'pysdd.lib' as an importable package[^1],
+              but it is absent from setuptools' `packages` configuration.
+      
+              This leads to an ambiguous overall configuration. If you want to distribute this
+              package, please make sure that 'pysdd.lib' is explicitly added
+              to the `packages` configuration field.
+      
+              Alternatively, you can also rely on setuptools' discovery methods
+              (for example by using `find_namespace_packages(...)`/`find_namespace:`
+              instead of `find_packages(...)`/`find:`).
+      
+              You can read more about "package discovery" on setuptools documentation page:
+      
+              - https://setuptools.pypa.io/en/latest/userguide/package_discovery.html
+      
+              If you don't want 'pysdd.lib' to be distributed and are
+              already explicitly excluding 'pysdd.lib' via
+              `find_namespace_packages(...)/find_namespace` or `find_packages(...)/find`,
+              you can try to use `exclude_package_data`, or `include-package-data=False` in
+              combination with a more fine grained `package-data` configuration.
+      
+              You can read more about "package data files" on setuptools documentation page:
+      
+              - https://setuptools.pypa.io/en/latest/userguide/datafiles.html
+      
+      
+              [^1]: For Python, any directory (with suitable naming) can be imported,
+                    even if it does not contain any `.py` files.
+                    On the other hand, currently there is no concept of package data
+                    directory, all directories are treated like packages.
+              ********************************************************************************
+      
+      !!
+        check.warn(importable)
+      /usr/local/lib/python3.12/dist-packages/setuptools/command/build_py.py:212: _Warning: Package 'pysdd.lib.sdd_extra.include' is absent from the `packages` configuration.
+      !!
+      
+              ********************************************************************************
+              ############################
+              # Package would be ignored #
+              ############################
+              Python recognizes 'pysdd.lib.sdd_extra.include' as an importable package[^1],
+              but it is absent from setuptools' `packages` configuration.
+      
+              This leads to an ambiguous overall configuration. If you want to distribute this
+              package, please make sure that 'pysdd.lib.sdd_extra.include' is explicitly added
+              to the `packages` configuration field.
+      
+              Alternatively, you can also rely on setuptools' discovery methods
+              (for example by using `find_namespace_packages(...)`/`find_namespace:`
+              instead of `find_packages(...)`/`find:`).
+      
+              You can read more about "package discovery" on setuptools documentation page:
+      
+              - https://setuptools.pypa.io/en/latest/userguide/package_discovery.html
+      
+              If you don't want 'pysdd.lib.sdd_extra.include' to be distributed and are
+              already explicitly excluding 'pysdd.lib.sdd_extra.include' via
+              `find_namespace_packages(...)/find_namespace` or `find_packages(...)/find`,
+              you can try to use `exclude_package_data`, or `include-package-data=False` in
+              combination with a more fine grained `package-data` configuration.
+      
+              You can read more about "package data files" on setuptools documentation page:
+      
+              - https://setuptools.pypa.io/en/latest/userguide/datafiles.html
+      
+      
+              [^1]: For Python, any directory (with suitable naming) can be imported,
+                    even if it does not contain any `.py` files.
+                    On the other hand, currently there is no concept of package data
+                    directory, all directories are treated like packages.
+              ********************************************************************************
+      
+      !!
+        check.warn(importable)
+      /usr/local/lib/python3.12/dist-packages/setuptools/command/build_py.py:212: _Warning: Package 'pysdd.lib.weight_optimization.include' is absent from the `packages` configuration.
+      !!
+      
+              ********************************************************************************
+              ############################
+              # Package would be ignored #
+              ############################
+              Python recognizes 'pysdd.lib.weight_optimization.include' as an importable package[^1],
+              but it is absent from setuptools' `packages` configuration.
+      
+              This leads to an ambiguous overall configuration. If you want to distribute this
+              package, please make sure that 'pysdd.lib.weight_optimization.include' is explicitly added
+              to the `packages` configuration field.
+      
+              Alternatively, you can also rely on setuptools' discovery methods
+              (for example by using `find_namespace_packages(...)`/`find_namespace:`
+              instead of `find_packages(...)`/`find:`).
+      
+              You can read more about "package discovery" on setuptools documentation page:
+      
+              - https://setuptools.pypa.io/en/latest/userguide/package_discovery.html
+      
+              If you don't want 'pysdd.lib.weight_optimization.include' to be distributed and are
+              already explicitly excluding 'pysdd.lib.weight_optimization.include' via
+              `find_namespace_packages(...)/find_namespace` or `find_packages(...)/find`,
+              you can try to use `exclude_package_data`, or `include-package-data=False` in
+              combination with a more fine grained `package-data` configuration.
+      
+              You can read more about "package data files" on setuptools documentation page:
+      
+              - https://setuptools.pypa.io/en/latest/userguide/datafiles.html
+      
+      
+              [^1]: For Python, any directory (with suitable naming) can be imported,
+                    even if it does not contain any `.py` files.
+                    On the other hand, currently there is no concept of package data
+                    directory, all directories are treated like packages.
+              ********************************************************************************
+      
+      !!
+        check.warn(importable)
+      /usr/local/lib/python3.12/dist-packages/setuptools/command/build_py.py:212: _Warning: Package 'pysdd.lib.weight_optimization.src' is absent from the `packages` configuration.
+      !!
+      
+              ********************************************************************************
+              ############################
+              # Package would be ignored #
+              ############################
+              Python recognizes 'pysdd.lib.weight_optimization.src' as an importable package[^1],
+              but it is absent from setuptools' `packages` configuration.
+      
+              This leads to an ambiguous overall configuration. If you want to distribute this
+              package, please make sure that 'pysdd.lib.weight_optimization.src' is explicitly added
+              to the `packages` configuration field.
+      
+              Alternatively, you can also rely on setuptools' discovery methods
+              (for example by using `find_namespace_packages(...)`/`find_namespace:`
+              instead of `find_packages(...)`/`find:`).
+      
+              You can read more about "package discovery" on setuptools documentation page:
+      
+              - https://setuptools.pypa.io/en/latest/userguide/package_discovery.html
+      
+              If you don't want 'pysdd.lib.weight_optimization.src' to be distributed and are
+              already explicitly excluding 'pysdd.lib.weight_optimization.src' via
+              `find_namespace_packages(...)/find_namespace` or `find_packages(...)/find`,
+              you can try to use `exclude_package_data`, or `include-package-data=False` in
+              combination with a more fine grained `package-data` configuration.
+      
+              You can read more about "package data files" on setuptools documentation page:
+      
+              - https://setuptools.pypa.io/en/latest/userguide/datafiles.html
+      
+      
+              [^1]: For Python, any directory (with suitable naming) can be imported,
+                    even if it does not contain any `.py` files.
+                    On the other hand, currently there is no concept of package data
+                    directory, all directories are treated like packages.
+              ********************************************************************************
+      
+      !!
+        check.warn(importable)
+      copying pysdd/compiler_c.pxd -> build/lib.linux-aarch64-cpython-312/pysdd
+      copying pysdd/fnf_c.pxd -> build/lib.linux-aarch64-cpython-312/pysdd
+      copying pysdd/io_c.pxd -> build/lib.linux-aarch64-cpython-312/pysdd
+      copying pysdd/sdd.c -> build/lib.linux-aarch64-cpython-312/pysdd
+      copying pysdd/sdd.dll -> build/lib.linux-aarch64-cpython-312/pysdd
+      copying pysdd/sdd.pyx -> build/lib.linux-aarch64-cpython-312/pysdd
+      copying pysdd/sddapi_c.pxd -> build/lib.linux-aarch64-cpython-312/pysdd
+      copying pysdd/weight_optimization_c.pxd -> build/lib.linux-aarch64-cpython-312/pysdd
+      creating build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0
+      copying pysdd/lib/libsdd-2.0/sddapi.h -> build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0
+      creating build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/include
+      copying pysdd/lib/libsdd-2.0/include/iterators.h -> build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/include
+      copying pysdd/lib/libsdd-2.0/include/macros.h -> build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/include
+      copying pysdd/lib/libsdd-2.0/include/parameters.h -> build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/include
+      copying pysdd/lib/libsdd-2.0/include/sdd.h -> build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/include
+      copying pysdd/lib/libsdd-2.0/include/stacks.h -> build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/include
+      creating build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/src
+      copying pysdd/lib/libsdd-2.0/src/util.c -> build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/src
+      copying pysdd/lib/libsdd-2.0/src/verify.c -> build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/src
+      copying pysdd/lib/libsdd-2.0/src/version.c -> build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/src
+      creating build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/src/basic
+      copying pysdd/lib/libsdd-2.0/src/basic/computed.c -> build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/src/basic
+      copying pysdd/lib/libsdd-2.0/src/basic/count_and_size.c -> build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/src/basic
+      copying pysdd/lib/libsdd-2.0/src/basic/gc.c -> build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/src/basic
+      copying pysdd/lib/libsdd-2.0/src/basic/hash.c -> build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/src/basic
+      copying pysdd/lib/libsdd-2.0/src/basic/memory.c -> build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/src/basic
+      copying pysdd/lib/libsdd-2.0/src/basic/multiply.c -> build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/src/basic
+      copying pysdd/lib/libsdd-2.0/src/basic/nodes.c -> build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/src/basic
+      copying pysdd/lib/libsdd-2.0/src/basic/partitions.c -> build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/src/basic
+      copying pysdd/lib/libsdd-2.0/src/basic/references.c -> build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/src/basic
+      copying pysdd/lib/libsdd-2.0/src/basic/replace.c -> build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/src/basic
+      copying pysdd/lib/libsdd-2.0/src/basic/shadows.c -> build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/src/basic
+      copying pysdd/lib/libsdd-2.0/src/basic/sort.c -> build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/src/basic
+      creating build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/src/fnf
+      copying pysdd/lib/libsdd-2.0/src/fnf/io.c -> build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/src/fnf
+      creating build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/src/manager
+      copying pysdd/lib/libsdd-2.0/src/manager/copy.c -> build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/src/manager
+      copying pysdd/lib/libsdd-2.0/src/manager/interface.c -> build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/src/manager
+      copying pysdd/lib/libsdd-2.0/src/manager/manager.c -> build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/src/manager
+      copying pysdd/lib/libsdd-2.0/src/manager/stats.c -> build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/src/manager
+      copying pysdd/lib/libsdd-2.0/src/manager/variables.c -> build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/src/manager
+      creating build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/src/sdds
+      copying pysdd/lib/libsdd-2.0/src/sdds/apply.c -> build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/src/sdds
+      copying pysdd/lib/libsdd-2.0/src/sdds/bits.c -> build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/src/sdds
+      copying pysdd/lib/libsdd-2.0/src/sdds/cardinality.c -> build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/src/sdds
+      copying pysdd/lib/liinstall exit=1
+s3 copy identical
+s3 exit=1
+bsdd-2.0/src/sdds/condition.c -> build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/src/sdds
+      copying pysdd/lib/libsdd-2.0/src/sdds/copy.c -> build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/src/sdds
+      copying pysdd/lib/libsdd-2.0/src/sdds/count.c -> build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/src/sdds
+      copying pysdd/lib/libsdd-2.0/src/sdds/essential_vars.c -> build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/src/sdds
+      copying pysdd/lib/libsdd-2.0/src/sdds/exists.c -> build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/src/sdds
+      copying pysdd/lib/libsdd-2.0/src/sdds/exists_multiple.c -> build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/src/sdds
+      copying pysdd/lib/libsdd-2.0/src/sdds/exists_multiple_static.c -> build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/src/sdds
+      copying pysdd/lib/libsdd-2.0/src/sdds/forall.c -> build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/src/sdds
+      copying pysdd/lib/libsdd-2.0/src/sdds/io.c -> build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/src/sdds
+      copying pysdd/lib/libsdd-2.0/src/sdds/model_count.c -> build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/src/sdds
+      copying pysdd/lib/libsdd-2.0/src/sdds/rename_vars.c -> build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/src/sdds
+      copying pysdd/lib/libsdd-2.0/src/sdds/size.c -> build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/src/sdds
+      copying pysdd/lib/libsdd-2.0/src/sdds/wmc.c -> build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/src/sdds
+      creating build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/src/vtree_fragments
+      copying pysdd/lib/libsdd-2.0/src/vtree_fragments/construction.c -> build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/src/vtree_fragments
+      copying pysdd/lib/libsdd-2.0/src/vtree_fragments/moves.c -> build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/src/vtree_fragments
+      copying pysdd/lib/libsdd-2.0/src/vtree_fragments/operations.c -> build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/src/vtree_fragments
+      creating build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/src/vtree_operations
+      copying pysdd/lib/libsdd-2.0/src/vtree_operations/cartesian_product.c -> build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/src/vtree_operations
+      copying pysdd/lib/libsdd-2.0/src/vtree_operations/dissect.c -> build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/src/vtree_operations
+      copying pysdd/lib/libsdd-2.0/src/vtree_operations/limits.c -> build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/src/vtree_operations
+      copying pysdd/lib/libsdd-2.0/src/vtree_operations/op_left_rotate.c -> build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/src/vtree_operations
+      copying pysdd/lib/libsdd-2.0/src/vtree_operations/op_right_rotate.c -> build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/src/vtree_operations
+      copying pysdd/lib/libsdd-2.0/src/vtree_operations/op_swap.c -> build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/src/vtree_operations
+      copying pysdd/lib/libsdd-2.0/src/vtree_operations/rollback.c -> build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/src/vtree_operations
+      copying pysdd/lib/libsdd-2.0/src/vtree_operations/split.c -> build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/src/vtree_operations
+      copying pysdd/lib/libsdd-2.0/src/vtree_operations/vtree_ops.h -> build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/src/vtree_operations
+      creating build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/src/vtree_search
+      copying pysdd/lib/libsdd-2.0/src/vtree_search/auto.c -> build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/src/vtree_search
+      copying pysdd/lib/libsdd-2.0/src/vtree_search/search.c -> build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/src/vtree_search
+      copying pysdd/lib/libsdd-2.0/src/vtree_search/state.c -> build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/src/vtree_search
+      creating build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/src/vtrees
+      copying pysdd/lib/libsdd-2.0/src/vtrees/compare.c -> build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/src/vtrees
+      copying pysdd/lib/libsdd-2.0/src/vtrees/edit.c -> build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/src/vtrees
+      copying pysdd/lib/libsdd-2.0/src/vtrees/io.c -> build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/src/vtrees
+      copying pysdd/lib/libsdd-2.0/src/vtrees/maps.c -> build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/src/vtrees
+      copying pysdd/lib/libsdd-2.0/src/vtrees/moves.c -> build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/src/vtrees
+      copying pysdd/lib/libsdd-2.0/src/vtrees/static.c -> build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/src/vtrees
+      copying pysdd/lib/libsdd-2.0/src/vtrees/vtree.c -> build/lib.linux-aarch64-cpython-312/pysdd/lib/libsdd-2.0/src/vtrees
+      creating build/lib.linux-aarch64-cpython-312/pysdd/lib/sdd-2.0/include
+      copying pysdd/lib/sdd-2.0/include/compiler.h -> build/lib.linux-aarch64-cpython-312/pysdd/lib/sdd-2.0/include
+      copying pysdd/lib/sdd-2.0/include/fnf.h -> build/lib.linux-aarch64-cpython-312/pysdd/lib/sdd-2.0/include
+      copying pysdd/lib/sdd-2.0/include/io.h -> build/lib.linux-aarch64-cpython-312/pysdd/lib/sdd-2.0/include
+      copying pysdd/lib/sdd-2.0/include/sddapi.h -> build/lib.linux-aarch64-cpython-312/pysdd/lib/sdd-2.0/include
+      creating build/lib.linux-aarch64-cpython-312/pysdd/lib/sdd-2.0/lib/Darwin
+      copying pysdd/lib/sdd-2.0/lib/Darwin/libsdd.a -> build/lib.linux-aarch64-cpython-312/pysdd/lib/sdd-2.0/lib/Darwin
+      creating build/lib.linux-aarch64-cpython-312/pysdd/lib/sdd-2.0/lib/Darwin-arm
+      copying pysdd/lib/sdd-2.0/lib/Darwin-arm/libsdd.a -> build/lib.linux-aarch64-cpython-312/pysdd/lib/sdd-2.0/lib/Darwin-arm
+      creating build/lib.linux-aarch64-cpython-312/pysdd/lib/sdd-2.0/lib/Linux
+      copying pysdd/lib/sdd-2.0/lib/Linux/libsdd.a -> build/lib.linux-aarch64-cpython-312/pysdd/lib/sdd-2.0/lib/Linux
+      copying pysdd/lib/sdd-2.0/lib/Linux/libsdd.so -> build/lib.linux-aarch64-cpython-312/pysdd/lib/sdd-2.0/lib/Linux
+      creating build/lib.linux-aarch64-cpython-312/pysdd/lib/sdd-2.0/lib/Windows
+      copying pysdd/lib/sdd-2.0/lib/Windows/sdd.dll -> build/lib.linux-aarch64-cpython-312/pysdd/lib/sdd-2.0/lib/Windows
+      copying pysdd/lib/sdd-2.0/lib/Windows/sdd.lib -> build/lib.linux-aarch64-cpython-312/pysdd/lib/sdd-2.0/lib/Windows
+      creating build/lib.linux-aarch64-cpython-312/pysdd/lib/sdd-2.0/src
+      copying pysdd/lib/sdd-2.0/src/getopt.c -> build/lib.linux-aarch64-cpython-312/pysdd/lib/sdd-2.0/src
+      copying pysdd/lib/sdd-2.0/src/main.c -> build/lib.linux-aarch64-cpython-312/pysdd/lib/sdd-2.0/src
+      creating build/lib.linux-aarch64-cpython-312/pysdd/lib/sdd-2.0/src/fnf
+      copying pysdd/lib/sdd-2.0/src/fnf/compiler.c -> build/lib.linux-aarch64-cpython-312/pysdd/lib/sdd-2.0/src/fnf
+      copying pysdd/lib/sdd-2.0/src/fnf/fnf.c -> build/lib.linux-aarch64-cpython-312/pysdd/lib/sdd-2.0/src/fnf
+      copying pysdd/lib/sdd-2.0/src/fnf/io.c -> build/lib.linux-aarch64-cpython-312/pysdd/lib/sdd-2.0/src/fnf
+      copying pysdd/lib/sdd-2.0/src/fnf/utils.c -> build/lib.linux-aarch64-cpython-312/pysdd/lib/sdd-2.0/src/fnf
+      creating build/lib.linux-aarch64-cpython-312/pysdd/lib/sdd_extra/include
+      copying pysdd/lib/sdd_extra/include/sddapi_extra.h -> build/lib.linux-aarch64-cpython-312/pysdd/lib/sdd_extra/include
+      creating build/lib.linux-aarch64-cpython-312/pysdd/lib/weight_optimization/include
+      copying pysdd/lib/weight_optimization/include/arithmetic_ansi.h -> build/lib.linux-aarch64-cpython-312/pysdd/lib/weight_optimization/include
+      copying pysdd/lib/weight_optimization/include/lbfgs.h -> build/lib.linux-aarch64-cpython-312/pysdd/lib/weight_optimization/include
+      copying pysdd/lib/weight_optimization/include/weight_optimizer.h -> build/lib.linux-aarch64-cpython-312/pysdd/lib/weight_optimization/include
+      creating build/lib.linux-aarch64-cpython-312/pysdd/lib/weight_optimization/src
+      copying pysdd/lib/weight_optimization/src/lbfgs.c -> build/lib.linux-aarch64-cpython-312/pysdd/lib/weight_optimization/src
+      copying pysdd/lib/weight_optimization/src/weight_optimizer.c -> build/lib.linux-aarch64-cpython-312/pysdd/lib/weight_optimization/src
+      running build_ext
+      Compiler type: unix
+      Compiler name: aarch64-linux-gnu-gcc
+      --debug: 0
+      --usecysignals: 0
+      building 'pysdd.sdd' extension
+      creating build/temp.linux-aarch64-cpython-312/pysdd/lib/sdd-2.0/src/fnf
+      creating build/temp.linux-aarch64-cpython-312/pysdd/lib/weight_optimization/src
+      aarch64-linux-gnu-gcc -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O2 -Wall -Ipysdd/lib/sdd-2.0/include -Ipysdd/lib/weight_optimization/include -Ipysdd/lib/sdd_extra/include -Ipysdd/src -Ipysdd/lib/sdd-2.0/src -Ipysdd/lib/sdd-2.0/src/fnf -Ipysdd/lib/weight_optimization/src -fPIC -Ipysdd/lib/sdd-2.0/include -Ipysdd/lib/weight_optimization/include -Ipysdd/lib/sdd_extra/include -Ipysdd/src -Ipysdd/lib/sdd-2.0/src -Ipysdd/lib/sdd-2.0/src/fnf -Ipysdd/lib/weight_optimization/src -I/usr/include/python3.12 -c pysdd/lib/sdd-2.0/src/fnf/compiler.c -o build/temp.linux-aarch64-cpython-312/pysdd/lib/sdd-2.0/src/fnf/compiler.o -O3 -std=c99
+      pysdd/lib/sdd-2.0/src/fnf/compiler.c: In function ‘degenerate_fnf_test’:
+      pysdd/lib/sdd-2.0/src/fnf/compiler.c:28:17: warning: comparison of integer expressions of different signedness: ‘int’ and ‘SddSize’ {aka ‘long unsigned int’} [-Wsign-compare]
+         28 |   for(int i=0; i<count; i++) {
+            |                 ^
+      pysdd/lib/sdd-2.0/src/fnf/compiler.c: In function ‘fnf_to_sdd_auto’:
+      pysdd/lib/sdd-2.0/src/fnf/compiler.c:46:17: warning: comparison of integer expressions of different signedness: ‘int’ and ‘SddSize’ {aka ‘long unsigned int’} [-Wsign-compare]
+         46 |   for(int i=0; i<count; i++) {
+            |                 ^
+      pysdd/lib/sdd-2.0/src/fnf/compiler.c: In function ‘fnf_to_sdd_manual’:
+      pysdd/lib/sdd-2.0/src/fnf/compiler.c:70:17: warning: comparison of integer expressions of different signedness: ‘int’ and ‘SddSize’ {aka ‘long unsigned int’} [-Wsign-compare]
+         70 |   for(int i=0; i<count; i++) {
+            |                 ^
+      aarch64-linux-gnu-gcc -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O2 -Wall -Ipysdd/lib/sdd-2.0/include -Ipysdd/lib/weight_optimization/include -Ipysdd/lib/sdd_extra/include -Ipysdd/src -Ipysdd/lib/sdd-2.0/src -Ipysdd/lib/sdd-2.0/src/fnf -Ipysdd/lib/weight_optimization/src -fPIC -Ipysdd/lib/sdd-2.0/include -Ipysdd/lib/weight_optimization/include -Ipysdd/lib/sdd_extra/include -Ipysdd/src -Ipysdd/lib/sdd-2.0/src -Ipysdd/lib/sdd-2.0/src/fnf -Ipysdd/lib/weight_optimization/src -I/usr/include/python3.12 -c pysdd/lib/sdd-2.0/src/fnf/fnf.c -o build/temp.linux-aarch64-cpython-312/pysdd/lib/sdd-2.0/src/fnf/fnf.o -O3 -std=c99
+      aarch64-linux-gnu-gcc -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O2 -Wall -Ipysdd/lib/sdd-2.0/include -Ipysdd/lib/weight_optimization/include -Ipysdd/lib/sdd_extra/include -Ipysdd/src -Ipysdd/lib/sdd-2.0/src -Ipysdd/lib/sdd-2.0/src/fnf -Ipysdd/lib/weight_optimization/src -fPIC -Ipysdd/lib/sdd-2.0/include -Ipysdd/lib/weight_optimization/include -Ipysdd/lib/sdd_extra/include -Ipysdd/src -Ipysdd/lib/sdd-2.0/src -Ipysdd/lib/sdd-2.0/src/fnf -Ipysdd/lib/weight_optimization/src -I/usr/include/python3.12 -c pysdd/lib/sdd-2.0/src/fnf/io.c -o build/temp.linux-aarch64-cpython-312/pysdd/lib/sdd-2.0/src/fnf/io.o -O3 -std=c99
+      aarch64-linux-gnu-gcc -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O2 -Wall -Ipysdd/lib/sdd-2.0/include -Ipysdd/lib/weight_optimization/include -Ipysdd/lib/sdd_extra/include -Ipysdd/src -Ipysdd/lib/sdd-2.0/src -Ipysdd/lib/sdd-2.0/src/fnf -Ipysdd/lib/weight_optimization/src -fPIC -Ipysdd/lib/sdd-2.0/include -Ipysdd/lib/weight_optimization/include -Ipysdd/lib/sdd_extra/include -Ipysdd/src -Ipysdd/lib/sdd-2.0/src -Ipysdd/lib/sdd-2.0/src/fnf -Ipysdd/lib/weight_optimization/src -I/usr/include/python3.12 -c pysdd/lib/sdd-2.0/src/fnf/utils.c -o build/temp.linux-aarch64-cpython-312/pysdd/lib/sdd-2.0/src/fnf/utils.o -O3 -std=c99
+      pysdd/lib/sdd-2.0/src/fnf/utils.c: In function ‘sort_litsets_by_lca’:
+      pysdd/lib/sdd-2.0/src/fnf/utils.c:60:24: warning: comparison of integer expressions of different signedness: ‘SddLiteral’ {aka ‘long int’} and ‘SddSize’ {aka ‘long unsigned int’} [-Wsign-compare]
+         60 |   for(SddLiteral i=0; i<size; i++) {
+            |                        ^
+      aarch64-linux-gnu-gcc -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O2 -Wall -Ipysdd/lib/sdd-2.0/include -Ipysdd/lib/weight_optimization/include -Ipysdd/lib/sdd_extra/include -Ipysdd/src -Ipysdd/lib/sdd-2.0/src -Ipysdd/lib/sdd-2.0/src/fnf -Ipysdd/lib/weight_optimization/src -fPIC -Ipysdd/lib/sdd-2.0/include -Ipysdd/lib/weight_optimization/include -Ipysdd/lib/sdd_extra/include -Ipysdd/src -Ipysdd/lib/sdd-2.0/src -Ipysdd/lib/sdd-2.0/src/fnf -Ipysdd/lib/weight_optimization/src -I/usr/include/python3.12 -c pysdd/lib/weight_optimization/src/lbfgs.c -o build/temp.linux-aarch64-cpython-312/pysdd/lib/weight_optimization/src/lbfgs.o -O3 -std=c99
+      aarch64-linux-gnu-gcc -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O2 -Wall -Ipysdd/lib/sdd-2.0/include -Ipysdd/lib/weight_optimization/include -Ipysdd/lib/sdd_extra/include -Ipysdd/src -Ipysdd/lib/sdd-2.0/src -Ipysdd/lib/sdd-2.0/src/fnf -Ipysdd/lib/weight_optimization/src -fPIC -Ipysdd/lib/sdd-2.0/include -Ipysdd/lib/weight_optimization/include -Ipysdd/lib/sdd_extra/include -Ipysdd/src -Ipysdd/lib/sdd-2.0/src -Ipysdd/lib/sdd-2.0/src/fnf -Ipysdd/lib/weight_optimization/src -I/usr/include/python3.12 -c pysdd/lib/weight_optimization/src/weight_optimizer.c -o build/temp.linux-aarch64-cpython-312/pysdd/lib/weight_optimization/src/weight_optimizer.o -O3 -std=c99
+      aarch64-linux-gnu-gcc -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O2 -Wall -Ipysdd/lib/sdd-2.0/include -Ipysdd/lib/weight_optimization/include -Ipysdd/lib/sdd_extra/include -Ipysdd/src -Ipysdd/lib/sdd-2.0/src -Ipysdd/lib/sdd-2.0/src/fnf -Ipysdd/lib/weight_optimization/src -fPIC -Ipysdd/lib/sdd-2.0/include -Ipysdd/lib/weight_optimization/include -Ipysdd/lib/sdd_extra/include -Ipysdd/src -Ipysdd/lib/sdd-2.0/src -Ipysdd/lib/sdd-2.0/src/fnf -Ipysdd/lib/weight_optimization/src -I/usr/include/python3.12 -c pysdd/sdd.c -o build/temp.linux-aarch64-cpython-312/pysdd/sdd.o -O3 -std=c99
+      pysdd/sdd.c: In function ‘__pyx_pf_5pysdd_3sdd_7SddNode_73print_ptr’:
+      pysdd/sdd.c:9847:46: warning: cast from pointer to integer of different size [-Wpointer-to-int-cast]
+       9847 |   __pyx_t_3 = __Pyx_PyInt_From_unsigned_int(((unsigned int)(&__pyx_v_self->_sddnode))); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 327, __pyx_L1_error)
+            |                                              ^
+      aarch64-linux-gnu-gcc -shared -Wl,-O1 -Wl,-Bsymbolic-functions -Wl,-Bsymbolic-functions -Wl,-z,relro -g -fwrapv -O2 -Lpysdd/lib/sdd-2.0/lib -Ipysdd/lib/sdd-2.0/include -Ipysdd/lib/weight_optimization/include -Ipysdd/lib/sdd_extra/include -Ipysdd/src -Ipysdd/lib/sdd-2.0/src -Ipysdd/lib/sdd-2.0/src/fnf -Ipysdd/lib/weight_optimization/src build/temp.linux-aarch64-cpython-312/pysdd/lib/sdd-2.0/src/fnf/compiler.o build/temp.linux-aarch64-cpython-312/pysdd/lib/sdd-2.0/src/fnf/fnf.o build/temp.linux-aarch64-cpython-312/pysdd/lib/sdd-2.0/src/fnf/io.o build/temp.linux-aarch64-cpython-312/pysdd/lib/sdd-2.0/src/fnf/utils.o build/temp.linux-aarch64-cpython-312/pysdd/lib/weight_optimization/src/lbfgs.o build/temp.linux-aarch64-cpython-312/pysdd/lib/weight_optimization/src/weight_optimizer.o build/temp.linux-aarch64-cpython-312/pysdd/sdd.o pysdd/lib/sdd-2.0/lib/Linux/libsdd.a -Lpysdd/lib/sdd-2.0/lib -L/usr/lib/aarch64-linux-gnu -o build/lib.linux-aarch64-cpython-312/pysdd/sdd.cpython-312-aarch64-linux-gnu.so
+      /usr/bin/ld: pysdd/lib/sdd-2.0/lib/Linux/libsdd.a(copy.o): Relocations in generic ELF (EM: 62)
+      /usr/bin/ld: pysdd/lib/sdd-2.0/lib/Linux/libsdd.a(copy.o): Relocations in generic ELF (EM: 62)
+      /usr/bin/ld: pysdd/lib/sdd-2.0/lib/Linux/libsdd.a: error adding symbols: file in wrong format
+      collect2: error: ld returned 1 exit status
+      ********************************************
+      ERROR: The C extension could not be compiled
+      ********************************************
+      error: command '/usr/bin/aarch64-linux-gnu-gcc' failed with exit code 1
+      error: command '/usr/bin/aarch64-linux-gnu-gcc' failed with exit code 1
+      [end of output]
+  
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+  ERROR: Failed building wheel for pysdd
+error: failed-wheel-build-for-install
+
+× Failed to build installable wheels for some pyproject.toml based projects
+╰─> pysdd
++ echo 'install exit=1'
++ python -c 'import pysdd, pysdd.sdd; from importlib.metadata import version; print('\''import OK, pysdd'\'', version('\''pysdd'\''), pysdd.__file__)'
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'pysdd'
++ mkdir -p /tmp/s3
++ cp /workspace/scripts/smoke/s3_pysdd.py /tmp/s3/
++ cat
++ cmp /workspace/scripts/smoke/s3_pysdd.py /tmp/s3/s3_pysdd.py
++ echo 's3 copy identical'
++ cd /tmp/s3
++ python s3_pysdd.py
+Traceback (most recent call last):
+  File "/tmp/s3/s3_pysdd.py", line 13, in <module>
+    from pysdd.sdd import SddManager, Vtree
+ModuleNotFoundError: No module named 'pysdd'
++ echo 's3 exit=1'

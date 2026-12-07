@@ -1,0 +1,66 @@
+{
+ "candidates": {
+  "disjoint_axioms_with_two_own_operands": 75,
+  "has_location": 827,
+  "in_taxon": 2231,
+  "subclass": 46732
+ },
+ "code_git_hash": "feb6b24a23aab898b6ef7e1949867caab8fb8ccf",
+ "input_sha256": "cbf3e02cc0aefed4fa6925162a5b1d1a48fbf0418586341967d5fd68fd7185d1",
+ "ontology": "mondo",
+ "pilot_axioms_used": 20,
+ "pilot_max_items_per_axiom": 1,
+ "probe_results": {
+  "ELK": {
+   "listed": 20,
+   "other_unsatisfiable": [],
+   "probes_unsatisfiable": 20
+  }
+ },
+ "review_plan": [
+  [
+   "subclass",
+   20
+  ],
+  [
+   "disjoint",
+   10
+  ],
+  [
+   "has_location",
+   10
+  ],
+  [
+   "in_taxon",
+   10
+  ]
+ ],
+ "robot_calls": [
+  {
+   "cmd": "java -Xmx24G -jar /opt/robot/robot.jar merge --input /workspace/data/raw/ontologies/mondo.owl --input /workspace/data/work/p6/mondo/pilot_probes.owl explain --reasoner ELK --mode unsatisfiability --unsatisfiable list --explanation /workspace/data/work/p6/mondo/pilot_unsat_ELK.txt",
+   "exit": 0,
+   "peak_rss_gb": 4.837,
+   "wall_s": 16.726
+  }
+ ],
+ "seed": 1337,
+ "survey_code_hash": "ba7499a3e3cc711a981e2290b954fd69fb1c704a",
+ "task": "6.3",
+ "templates": {
+  "disjoint": "nothing is both {x} and {y}.",
+  "has_location": "{x} is located in {y}.",
+  "has_symptom": "a symptom of {x} is {y}.",
+  "in_taxon": "{x} occurs in {y}.",
+  "subclass": "{x} is a kind of {y}."
+ },
+ "trace_sha256": {
+  "elk_equivalent": "196ff739d177ac07d13ca6ab397c89e5870630d64637161dd09b41cae397e5ca",
+  "elk_subclass_named": "1953d9ef3fa06b54deffd82ffe86d26ba59d91bbdd44c261932e935fa7311faf",
+  "released_classes": "676b00583becb58b415fb4f38a036d4cad546db2add129965d0419cf1c22ce29",
+  "released_disjoint_all": "92130a0a643db226850d65b43f9982f5ed8e34fd325f558bbecce2d3d9b0c646",
+  "released_disjoint_pairwise": "9418ef4131fbd73326678f5f356ff7ec04391edbf60d049a7973db82e405c0d6",
+  "released_disjoint_union": "5a2ce93485d726d04df32608646971eacf74218c4ee407fad82a6a7235e52187",
+  "released_object_properties": "2754c85a5f06c2e957a772adab9bf58b4a5f9b0653cfe7bbeb5c944d454a1905",
+  "released_subclass_some": "704a7724e46031bea162dc99f748de79c9a37ee58d53b7d5635b7ae3cd37df0e"
+ }
+}

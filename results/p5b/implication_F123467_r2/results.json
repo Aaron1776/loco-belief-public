@@ -1,0 +1,217 @@
+{
+  "run_id": "implication_F123467_r2",
+  "phase": "5b",
+  "check": "5b.2",
+  "variant": null,
+  "readout": "published",
+  "fixes": [],
+  "train_format": null,
+  "seed": {
+    "torch": 1337,
+    "python": 1337
+  },
+  "config_path": "configs/p4/eval_llama2_7b_implication_F123467_r2_ep4_4bit.json",
+  "code_git_hash": "4882a7eb356112dd30f6197872eeba51426d474c",
+  "upstream_commit": "e3fe10231a7a80308a4924050fb9c5eb6608f4fe",
+  "env_lock": "env/lock-spark.txt",
+  "machine": "dgx-spark",
+  "slurm": null,
+  "model": "NousResearch/Llama-2-7b-hf",
+  "model_revision": "8efe6c9b93655b934e27bd9981e3ec13e55aee9d",
+  "versions": {
+    "python": "3.12.3",
+    "torch": "2.10.0a0+b558c986e8.nv25.11",
+    "transformers": "4.57.6",
+    "tokenizers": "0.22.1",
+    "bitsandbytes": "0.50.2",
+    "peft": "0.21.0",
+    "accelerate": "1.15.0",
+    "huggingface_hub": "0.36.2",
+    "pysdd": "1.0.6"
+  },
+  "wall_time_s": 370.1,
+  "peak_mem_gb": 6.154,
+  "eval": {},
+  "tag": "implication_F123467_r2",
+  "config": {
+    "model": "NousResearch/Llama-2-7b-hf",
+    "epochs": 1,
+    "val_interval": 1,
+    "lr": 0.0003,
+    "batch_size": 64,
+    "accumulation_steps": 16,
+    "wandb": false,
+    "task": "eval",
+    "training": "combined",
+    "verbose": true,
+    "parallel": false,
+    "quantization": true,
+    "random_split": -1,
+    "checkpoint": "checkpoints/4_implication_published_f01_1337_F123467_r2/epoch-4-implication_Llama-2-7b-hf"
+  },
+  "checkpoint": {
+    "path": "checkpoints/4_implication_published_f01_1337_F123467_r2/epoch-4-implication_Llama-2-7b-hf",
+    "resolved": "/workspace/checkpoints/4_implication_published_f01_1337_F123467_r2/epoch-4-implication_Llama-2-7b-hf",
+    "method": "peft-state-dict",
+    "adapter_config": {
+      "alora_invocation_tokens": null,
+      "alpha_pattern": {},
+      "arrow_config": null,
+      "auto_mapping": null,
+      "base_model_name_or_path": "NousResearch/Llama-2-7b-hf",
+      "bias": "none",
+      "corda_config": null,
+      "ensure_weight_tying": false,
+      "eva_config": null,
+      "exclude_modules": null,
+      "fan_in_fan_out": false,
+      "inference_mode": true,
+      "init_lora_weights": true,
+      "kasa_config": null,
+      "layer_replication": null,
+      "layers_pattern": null,
+      "layers_to_transform": null,
+      "loftq_config": {},
+      "lora_alpha": 16,
+      "lora_bias": false,
+      "lora_dropout": 0.05,
+      "lora_ga_config": null,
+      "megatron_config": null,
+      "megatron_core": "megatron.core",
+      "modules_to_save": null,
+      "monteclora_config": null,
+      "peft_type": "LORA",
+      "peft_version": "0.21.0",
+      "qalora_group_size": 16,
+      "r": 128,
+      "rank_pattern": {},
+      "revision": null,
+      "target_modules": [
+        "k_proj",
+        "up_proj",
+        "o_proj",
+        "v_proj",
+        "q_proj",
+        "gate_proj",
+        "down_proj"
+      ],
+      "target_parameters": null,
+      "task_type": "CAUSAL_LM",
+      "trainable_token_indices": null,
+      "use_bdlora": null,
+      "use_dora": false,
+      "use_qalora": false,
+      "use_rslora": false,
+      "velora_config": null
+    },
+    "adapter_config_sha256": "0f91790fabe9bcf500d58d5a3b231e3502aefd9ea624a84953e4d6260caef475",
+    "adapter_model_sha256": "f6227f94db01c441aa75352862ebf6a66016356ea144be1182557bb3d76e7897",
+    "adapter_model_bytes": 1279323952,
+    "model_class_before_load": "PeftModelForCausalLM",
+    "lora_config_check": {},
+    "missing_adapter_keys": 0,
+    "unexpected_keys": 0,
+    "n_tensors_compared": 448,
+    "n_lora_params": 319815680,
+    "max_abs_diff_file_vs_model": 0.0,
+    "file_dtypes": [
+      "torch.float32"
+    ],
+    "model_lora_dtypes": [
+      "torch.float32"
+    ],
+    "model_class_after_load": "PeftModelForCausalLM",
+    "active_adapters": "n/a (TypeError)"
+  },
+  "gen_run": "results/p4/implication_F123467_r2",
+  "split_check": {
+    "calibration_train_equal": true,
+    "calibration_test_equal": true,
+    "calibration_val_equal": true,
+    "silver_train_size_equal": true,
+    "silver_test_size_equal": true,
+    "silver_val_set_equal": true,
+    "all_equal": true
+  },
+  "shims": {
+    "S-wandb": true
+  },
+  "runtime": {
+    "model_class": "PeftModelForCausalLM",
+    "first_param_dtype": "torch.float32",
+    "param_dtypes": [
+      "torch.float32",
+      "torch.uint8"
+    ],
+    "device": "cuda:0",
+    "is_loaded_in_4bit": true,
+    "config_use_cache": false,
+    "tokenizer_class": "LlamaTokenizerFast",
+    "padding_side": "right",
+    "pad_token": "</s>",
+    "pad_token_id": 2,
+    "eos_token_id": 2,
+    "len_tokenizer": 32000,
+    "embedding_rows": 32000,
+    "generation_config": {
+      "do_sample": true,
+      "temperature": 0.9,
+      "top_p": 0.6,
+      "top_k": 50,
+      "pad_token_id": 32000,
+      "eos_token_id": 2,
+      "use_cache": true,
+      "max_length": 20
+    },
+    "max_gen_tokens": 4,
+    "torch_default_dtype": "torch.float32",
+    "attn_implementation": "sdpa",
+    "tf32": {
+      "TORCH_ALLOW_TF32_CUBLAS_OVERRIDE": "1",
+      "matmul.allow_tf32": true,
+      "cudnn.allow_tf32": true,
+      "float32_matmul_precision": "high"
+    }
+  },
+  "load_s": 122.4,
+  "layout": "right (D32 c)",
+  "padding_side": "right",
+  "batch_size": 4,
+  "formats": {
+    "0": {
+      "forward_s": 122.6,
+      "n_prompts": 4130,
+      "avg6": {
+        "published": 0.8177963756120201,
+        "renormalized": 0.8185369558851846
+      }
+    },
+    "1": {
+      "forward_s": 121.9,
+      "n_prompts": 4130,
+      "avg6": {
+        "published": 0.8176409029752042,
+        "renormalized": 0.8183188314791021
+      }
+    }
+  },
+  "checkpoint_training": {
+    "results_json": "results/p4/4_implication_published_f01_1337_F123467_r2/results.json",
+    "run_id": "4_implication_published_f01_1337_F123467_r2",
+    "phase": "4",
+    "variant": "implication",
+    "fixes": [
+      "F1",
+      "F2",
+      "F3",
+      "F4",
+      "F6",
+      "F7"
+    ],
+    "code_git_hash": "136125018f1bdc6c8be1840868f8b2d7c78df34b",
+    "final_checkpoint_adapter_sha256": {
+      "adapter_config.json": "0f91790fabe9bcf500d58d5a3b231e3502aefd9ea624a84953e4d6260caef475",
+      "adapter_model.safetensors": "f6227f94db01c441aa75352862ebf6a66016356ea144be1182557bb3d76e7897"
+    }
+  }
+}

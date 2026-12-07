@@ -1,0 +1,23 @@
+Shims S-eb-ckpt and S-gen-pad (V9 with --gen-pad-from-tokenizer, verification V9, V10).
+Documentation of the two edits scripts/v9/run_eval_entailmentbank_base.py applies in memory
+to upstream scripts/experiments/eval_entailmentbank.py at e3fe102 when run with
+--gen-pad-from-tokenizer. The submodule itself is never modified. S-gen-pad sets the
+generation pad id to the tokenizer's pad id (eos, 2) instead of 32000 from the
+NousResearch generation_config.json, which is outside the 32,000-row embedding.
+
+--- a/scripts/experiments/eval_entailmentbank.py
++++ b/scripts/experiments/eval_entailmentbank.py
+@@ -68,11 +68,9 @@
+ model = get_peft_model(model, peft_config)
+ print_trainable_parameters(model)
+ print("[-] Model loaded")
++model.get_base_model().generation_config.pad_token_id = tokenizer.pad_token_id; print(f"[v9 shim S-gen-pad] generation_config.pad_token_id -> {tokenizer.pad_token_id}")
+ 
+-chkp_path = "checkpoints/implication_20240517-135825_Llama-2-7b-hf.pth.tar"
+-checkpoint = torch.load(chkp_path, map_location="cpu")
+-model.load_state_dict(checkpoint['state_dict'])
+-print(f"[-] Model checkpoint loaded: {chkp_path}")
++print("[v9 shim S-eb-ckpt] checkpoint load (upstream L72 to 75) skipped: base model")
+ 
+ X = get_facts_entailmentbank(os.path.join("data", "entailmentbank", "test.jsonl"))
+ Y = [1] * len(X)

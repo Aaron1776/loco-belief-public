@@ -1,0 +1,18 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s][-] Loading decoder only model with quantization
+Loading checkpoint shards:  50%|█████     | 1/2 [01:30<01:30, 90.28s/it]Loading checkpoint shards: 100%|██████████| 2/2 [01:59<00:00, 59.59s/it]
+/usr/local/lib/python3.12/dist-packages/torch/backends/cuda/__init__.py:131: UserWarning: Please use the new API settings to control TF32 behavior, such as torch.backends.cudnn.conv.fp32_precision = 'tf32' or torch.backends.cuda.matmul.fp32_precision = 'ieee'. Old settings, e.g, torch.backends.cuda.matmul.allow_tf32 = True, torch.backends.cudnn.allow_tf32 = True, allowTF32CuDNN() and allowTF32CuBLAS() will be deprecated after Pytorch 2.9. Please see https://pytorch.org/docs/main/notes/cuda.html#tensorfloat-32-tf32-on-ampere-and-later-devices (Triggered internally at /opt/pytorch/pytorch/aten/src/ATen/Context.cpp:45.)
+  return torch._C._get_cublas_allow_tf32()
+trainable params: 319815680 || all params: 3820228608 || trainables%: 8.371637219046761
+[6.6] p3_negation: loaded in 129.3 s, condition corrected, checkpoint checkpoints/3_negation_published_f01_1337/epoch-4-negation_Llama-2-7b-hf
+[6.6] p3_negation format 0: generation 365.5 s, 1162 calls
+[6.6] p3_negation format 1: generation 364.6 s, 1162 calls
+[6.6] p3_negation format 0: readings 195.2 s
+[6.6] p3_negation format 1: readings 195.1 s
+[write] /workspace/results/p6/eval/p3_negation/metrics_f0.json
+[6.6] p3_negation format 0: statement accuracy {"substring": 0.0125, "first_word": 0.006, "label_prefix": 0.006, "first_token_piece": 0.006, "first_token_id": 0.006, "published": 0.1995, "renormalized": 0.8063, "argmax_first_token": 0.0058}
+[write] /workspace/results/p6/eval/p3_negation/metrics_f1.json
+[6.6] p3_negation format 1: statement accuracy {"substring": 0.8063, "first_word": 0.8057, "label_prefix": 0.8057, "first_token_piece": 0.8057, "first_token_id": 0.8057, "published": 0.8059, "renormalized": 0.8063, "argmax_first_token": 0.8059}
+[write] /workspace/results/p6/eval/p3_negation/results.json
+[6.6] p3_negation: done, wall 1250.0 s, peak 6.154 GiB
+exit=0

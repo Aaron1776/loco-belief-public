@@ -1,0 +1,71 @@
+{
+  "check": "6.6.1-dry-run",
+  "tag": "p4_all_F123467",
+  "config": "configs/p4/eval_llama2_7b_all_F123467_ep4_4bit.json",
+  "condition": "corrected",
+  "eval_seed": 1337,
+  "generation_only": false,
+  "data": {
+    "statements": 4647,
+    "chains": 1800,
+    "all_true_chains": 831,
+    "all_true_statements": 2633,
+    "sha256": {
+      "statements": "0cebf3c4bffab717a34f66b750c78398adeda3d81923b5a89a93e87919147ff0",
+      "chains": "1b8a556f239ac431024f11b52642fe964bacad27c85e130f4ff1998842db800b"
+    }
+  },
+  "batch_size": 4,
+  "code_git_hash": "11d37a6e439a1d29e5eb0bff2508c255e0025d5f",
+  "checkpoint": {
+    "path": "checkpoints/4_all_published_f01_1337_F123467/epoch-4-all_Llama-2-7b-hf",
+    "files": {
+      "adapter_config.json": true,
+      "adapter_model.safetensors": true
+    },
+    "r": 128,
+    "lora_alpha": 16,
+    "target_modules": [
+      "down_proj",
+      "gate_proj",
+      "k_proj",
+      "o_proj",
+      "q_proj",
+      "up_proj",
+      "v_proj"
+    ]
+  },
+  "formats": {
+    "0": {
+      "prompts": 4647,
+      "batches": 1162,
+      "first_prompt_sha256": "7045664c30517d5a431b3a3e10926fc595f2cadbb6d9f56b8bf9784325370e68",
+      "label_ids": [
+        1565,
+        2089
+      ],
+      "argmax_piece_of_label_ids": [
+        "affirmative",
+        "negative"
+      ],
+      "all_negative_statement_accuracy": 0.19367333763718528,
+      "all_negative_pooled_balanced": null
+    },
+    "1": {
+      "prompts": 4647,
+      "batches": 1162,
+      "first_prompt_sha256": "8c449eab0cda9bf68137fa7adfcb69cee0ed9ca54e16c6f73952da9d5b3668a6",
+      "label_ids": [
+        4874,
+        694
+      ],
+      "argmax_piece_of_label_ids": [
+        "affirmative",
+        "negative"
+      ],
+      "all_negative_statement_accuracy": 0.19367333763718528,
+      "all_negative_pooled_balanced": null
+    }
+  },
+  "wall_time_s": 2.0
+}

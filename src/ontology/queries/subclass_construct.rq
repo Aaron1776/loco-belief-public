@@ -1,0 +1,13 @@
+# Anonymous superclass expressions under a named class, by OWL construct.
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?construct (COUNT(*) AS ?n) WHERE {
+  ?c rdfs:subClassOf ?x .
+  FILTER(isIRI(?c) && isBlank(?x))
+  ?x ?construct ?o .
+  FILTER(?construct IN (owl:someValuesFrom, owl:allValuesFrom, owl:hasValue, owl:intersectionOf,
+                        owl:unionOf, owl:complementOf, owl:qualifiedCardinality,
+                        owl:minQualifiedCardinality, owl:maxQualifiedCardinality, owl:cardinality,
+                        owl:minCardinality, owl:maxCardinality, owl:hasSelf, owl:oneOf))
+} GROUP BY ?construct

@@ -1,0 +1,64 @@
+# Packages for loco-belief:pinned-hf (D23 track a), installed on top of torch 2.10.0+cu130.
+# Pins are the pip section of upstream environment.yml (C21) except where noted.
+# Install with: pip install -c constraints-pinned-hf.txt -r requirements-pinned-hf.txt
+#
+# Substitutions (C21 version -> version used, reason):
+#   bitsandbytes 0.43.0 -> 0.50.2: 0.43.0 has no aarch64 wheel and no CUDA 13 build; 0.50.2 is the
+#     version in env/lock-spark.txt, known to run on GB10.
+#   wandb 0.16.4 -> not installed: D8; the V10 driver's S-wandb shim stays as in V10.
+#   cython 3.0.9 -> not installed: build-only; the base image keeps cython 0.29.37 used to build pysdd.
+#   pysdd 0.2.11 -> same version, from the base image (source build, env/Dockerfile.pysdd-0211).
+#   filelock, jinja2, markupsafe, typing_extensions (conda section of environment.yml): left to
+#     torch 2.10.0, which needs typing_extensions>=4.10 (C21 had 4.9.0); versions in the lock.
+transformers==4.32.0
+tokenizers==0.13.3
+peft==0.9.0
+accelerate==0.28.0
+bitsandbytes==0.50.2
+huggingface-hub==0.21.4
+safetensors==0.4.2
+sentencepiece==0.2.0
+numpy==1.26.4
+regex==2023.12.25
+scikit-learn==1.4.1.post1
+scipy==1.12.0
+datasets==2.18.0
+evaluate==0.4.1
+torcheval==0.0.7
+tqdm==4.66.2
+pandas==2.2.1
+pyarrow==15.0.1
+pyarrow-hotfix==0.6
+dill==0.3.8
+multiprocess==0.70.16
+xxhash==3.4.1
+fsspec==2024.2.0
+aiohttp==3.9.3
+aiosignal==1.3.1
+async-timeout==4.0.3
+attrs==23.2.0
+frozenlist==1.4.1
+multidict==6.0.5
+yarl==1.9.4
+responses==0.18.0
+packaging==24.0
+protobuf==4.25.3
+psutil==5.9.8
+python-dateutil==2.9.0.post0
+pytz==2024.1
+tzdata==2024.1
+six==1.16.0
+joblib==1.3.2
+threadpoolctl==3.3.0
+gdown==5.1.0
+beautifulsoup4==4.12.3
+soupsieve==2.5
+click==8.1.7
+pyyaml==6.0.1
+requests==2.31.0
+urllib3==2.1.0
+idna==3.4
+certifi==2024.2.2
+charset-normalizer==2.0.4
+pysocks==1.7.1
+pytest==8.3.3

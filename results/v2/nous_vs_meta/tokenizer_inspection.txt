@@ -1,0 +1,20 @@
+# tokenizer.json added_tokens
+nous {"content": "<unk>", "id": 0, "lstrip": false, "normalized": true, "rstrip": false, "single_word": false, "special": true}
+nous {"content": "<s>", "id": 1, "lstrip": false, "normalized": true, "rstrip": false, "single_word": false, "special": true}
+nous {"content": "</s>", "id": 2, "lstrip": false, "normalized": true, "rstrip": false, "single_word": false, "special": true}
+meta {"content": "<unk>", "id": 0, "lstrip": false, "normalized": false, "rstrip": false, "single_word": false, "special": true}
+meta {"content": "<s>", "id": 1, "lstrip": false, "normalized": false, "rstrip": false, "single_word": false, "special": true}
+meta {"content": "</s>", "id": 2, "lstrip": false, "normalized": false, "rstrip": false, "single_word": false, "special": true}
+# tokenizer.json other top-level keys equal: {'version': True, 'truncation': True, 'padding': True, 'normalizer': True, 'pre_tokenizer': True, 'post_processor': True, 'decoder': True, 'model': True}
+# AutoTokenizer with default arguments
+nous LlamaTokenizerFast padding_side=left pad_token='<unk>' pad_token_id=0 bos='<s>' eos='</s>' unk='<unk>' len=32000
+meta LlamaTokenizerFast padding_side=right pad_token=None pad_token_id=None bos='<s>' eos='</s>' unk='<unk>' len=32000
+ids_equal=True 'Is a dog a mammal? Answer: ' nous=[1, 1317, 263, 11203, 263, 286, 4850, 284, 29973, 673, 29901, 29871] meta=[1, 1317, 263, 11203, 263, 286, 4850, 284, 29973, 673, 29901, 29871]
+ids_equal=True 'Answer: yes' nous=[1, 673, 29901, 4874] meta=[1, 673, 29901, 4874]
+ids_equal=True 'Answer: no' nous=[1, 673, 29901, 694] meta=[1, 673, 29901, 694]
+ids_equal=True ' yes' nous=[1, 29871, 4874] meta=[1, 29871, 4874]
+ids_equal=True ' no' nous=[1, 29871, 694] meta=[1, 29871, 694]
+ids_equal=True 'true' nous=[1, 1565] meta=[1, 1565]
+ids_equal=True 'false' nous=[1, 2089] meta=[1, 2089]
+ids_equal=False 'A poodle is a dog. </s> <s> <unk> text' nous=[1, 319, 772, 397, 280, 338, 263, 11203, 29889, 2, 1, 0, 1426] meta=[1, 319, 772, 397, 280, 338, 263, 11203, 29889, 29871, 2, 259, 1, 259, 0, 29871, 1426]
+ids_equal=True '' nous=[1] meta=[1]

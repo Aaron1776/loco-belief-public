@@ -1,0 +1,172 @@
+{
+  "run_id": "base_4bit_s1338",
+  "phase": "6",
+  "check": "6.6.2",
+  "variant": null,
+  "readout": "published",
+  "fixes": [],
+  "train_format": null,
+  "seed": {
+    "torch_setup": 1337,
+    "python": 1337,
+    "torch_per_format": 1338
+  },
+  "config_path": "configs/p5b/eval_llama2_7b_base_4bit.json",
+  "code_git_hash": "c3d04103a0623643eed61ac24e3758351d27c30d",
+  "upstream_commit": "e3fe10231a7a80308a4924050fb9c5eb6608f4fe",
+  "env_lock": "env/lock-spark.txt",
+  "machine": "dgx-spark",
+  "slurm": null,
+  "model": "NousResearch/Llama-2-7b-hf",
+  "model_revision": "8efe6c9b93655b934e27bd9981e3ec13e55aee9d",
+  "versions": {
+    "python": "3.12.3",
+    "torch": "2.10.0a0+b558c986e8.nv25.11",
+    "transformers": "4.57.6",
+    "tokenizers": "0.22.1",
+    "bitsandbytes": "0.50.2",
+    "peft": "0.21.0",
+    "accelerate": "1.15.0",
+    "huggingface_hub": "0.36.2",
+    "pysdd": "1.0.6"
+  },
+  "wall_time_s": 831.6,
+  "peak_mem_gb": 6.154,
+  "eval": {},
+  "tag": "base_4bit_s1338",
+  "config": {
+    "model": "NousResearch/Llama-2-7b-hf",
+    "epochs": 1,
+    "val_interval": 1,
+    "lr": 0.0003,
+    "batch_size": 64,
+    "accumulation_steps": 16,
+    "wandb": false,
+    "task": "eval",
+    "training": "combined",
+    "verbose": true,
+    "parallel": false,
+    "quantization": true,
+    "random_split": -1
+  },
+  "condition": "corrected",
+  "eval_seed": 1338,
+  "generation_only": true,
+  "checkpoint": null,
+  "data": {
+    "statements": 4647,
+    "chains": 1800,
+    "all_true_chains": 831,
+    "all_true_statements": 2633,
+    "sha256": {
+      "statements": "0cebf3c4bffab717a34f66b750c78398adeda3d81923b5a89a93e87919147ff0",
+      "chains": "1b8a556f239ac431024f11b52642fe964bacad27c85e130f4ff1998842db800b"
+    }
+  },
+  "batch_size": 4,
+  "setup": {
+    "S-wandb": true,
+    "fixes": [
+      "F3",
+      "F4",
+      "F7"
+    ],
+    "fixes_info": {
+      "F3": {
+        "patched": "QA.infer_fact (instance attribute)",
+        "padding_side_during_generate": "left",
+        "padding_side_otherwise": "right"
+      },
+      "F7": {
+        "generation_config.pad_token_id_old_new": [
+          32000,
+          2
+        ],
+        "tokenizer_pad_token_id": 2
+      }
+    },
+    "recorder": {
+      "patched": "QA.model.generate (instance attribute)",
+      "model_class": "PeftModelForCausalLM",
+      "records": "new token ids per row, one JSON line per generate call"
+    }
+  },
+  "runtime": {
+    "model_class": "PeftModelForCausalLM",
+    "first_param_dtype": "torch.float32",
+    "param_dtypes": [
+      "torch.float32",
+      "torch.uint8"
+    ],
+    "device": "cuda:0",
+    "is_loaded_in_4bit": true,
+    "config_use_cache": false,
+    "tokenizer_class": "LlamaTokenizerFast",
+    "padding_side": "right",
+    "pad_token": "</s>",
+    "pad_token_id": 2,
+    "eos_token_id": 2,
+    "len_tokenizer": 32000,
+    "embedding_rows": 32000,
+    "generation_config": {
+      "do_sample": true,
+      "temperature": 0.9,
+      "top_p": 0.6,
+      "top_k": 50,
+      "pad_token_id": 2,
+      "eos_token_id": 2,
+      "use_cache": true,
+      "max_length": 20
+    },
+    "max_gen_tokens": 4,
+    "torch_default_dtype": "torch.float32",
+    "attn_implementation": "sdpa",
+    "tf32": {
+      "TORCH_ALLOW_TF32_CUBLAS_OVERRIDE": "1",
+      "matmul.allow_tf32": true,
+      "cudnn.allow_tf32": true,
+      "float32_matmul_precision": "high"
+    }
+  },
+  "load_s": 99.5,
+  "formats": {
+    "0": {
+      "generation": {
+        "cuda_rng_sha256_before": "8763e36a6a11aaedc9dc32899692635becc440c1128cc164042eb79e6088be54",
+        "generate_calls": 1162,
+        "generation_s": 365.0,
+        "recorder_errors": [],
+        "rows": 4647,
+        "substring_identity": true,
+        "sidecar_rows_equal": true,
+        "prompts_equal": true
+      },
+      "statement_accuracy": {
+        "substring": 0.1125,
+        "first_word": 0.0041,
+        "label_prefix": 0.0041,
+        "first_token_piece": 0.0011,
+        "first_token_id": 0.0011
+      }
+    },
+    "1": {
+      "generation": {
+        "cuda_rng_sha256_before": "8763e36a6a11aaedc9dc32899692635becc440c1128cc164042eb79e6088be54",
+        "generate_calls": 1162,
+        "generation_s": 366.8,
+        "recorder_errors": [],
+        "rows": 4647,
+        "substring_identity": true,
+        "sidecar_rows_equal": true,
+        "prompts_equal": true
+      },
+      "statement_accuracy": {
+        "substring": 0.1274,
+        "first_word": 0.0011,
+        "label_prefix": 0.0011,
+        "first_token_piece": 0.0006,
+        "first_token_id": 0.0004
+      }
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "run_id": "p2-readout-v11-rng-probe",
+  "phase": "2",
+  "check": "V11-probe",
+  "variant": null,
+  "readout": null,
+  "fixes": [],
+  "train_format": null,
+  "seed": 1337,
+  "config_path": "",
+  "code_git_hash": "39c80e168e85f4dcb487d543cc26a2ecae6e043a",
+  "upstream_commit": "e3fe10231a7a80308a4924050fb9c5eb6608f4fe",
+  "env_lock": "env/lock-spark.txt",
+  "machine": "dgx-spark",
+  "model": "NousResearch/Llama-2-7b-hf",
+  "model_revision": "8efe6c9b93655b934e27bd9981e3ec13e55aee9d",
+  "versions": {
+    "python": "3.12.3",
+    "torch": "2.10.0a0+b558c986e8.nv25.11",
+    "transformers": "4.57.6",
+    "tokenizers": "0.22.1",
+    "bitsandbytes": "0.50.2",
+    "peft": "0.21.0",
+    "accelerate": "1.15.0",
+    "huggingface_hub": "0.36.2"
+  },
+  "wall_time_s": 90.8,
+  "peak_mem_gb": 6.154,
+  "eval": {},
+  "steps": [
+    {
+      "after": "seed (torch.manual_seed then random.seed, as run.py main)",
+      "python_random_sha256": "595d8c5e1e9756ec0c703ca1b2fa19a40071930aa233433e856b9a5b312e2149",
+      "torch_cpu_rng_sha256": "9d3cffaa39e847c67b0d6fe058bd13535ee0548a149b010b0e2b8bc92505c724"
+    },
+    {
+      "after": "QA() (tokenizer, 4-bit from_pretrained, prepare_model_for_kbit_training, get_peft_model)",
+      "python_random_sha256": "595d8c5e1e9756ec0c703ca1b2fa19a40071930aa233433e856b9a5b312e2149",
+      "torch_cpu_rng_sha256": "0a5852aef8074c1ec5ecb22d6df538d68088021fb6c43c534d1a228b001f08f2"
+    },
+    {
+      "after": "ConstraintManager() and AdamW(model.parameters())",
+      "python_random_sha256": "595d8c5e1e9756ec0c703ca1b2fa19a40071930aa233433e856b9a5b312e2149",
+      "torch_cpu_rng_sha256": "0a5852aef8074c1ec5ecb22d6df538d68088021fb6c43c534d1a228b001f08f2"
+    },
+    {
+      "after": "model.to(0)",
+      "python_random_sha256": "595d8c5e1e9756ec0c703ca1b2fa19a40071930aa233433e856b9a5b312e2149",
+      "torch_cpu_rng_sha256": "0a5852aef8074c1ec5ecb22d6df538d68088021fb6c43c534d1a228b001f08f2"
+    }
+  ],
+  "python_random_unchanged_by_QA": true,
+  "python_random_unchanged_through_model_to": true,
+  "torch_rng_unchanged_by_QA": false,
+  "first_random_random_after": 0.6177528569514706,
+  "first_random_random_fresh_seed_1337": 0.6177528569514706,
+  "resolved_snapshot": "/hf_cache/hub/models--NousResearch--Llama-2-7b-hf/snapshots/8efe6c9b93655b934e27bd9981e3ec13e55aee9d",
+  "upstream_model_name_or_path": "NousResearch/Llama-2-7b-hf",
+  "model_to_error": null,
+  "hf_hub_offline": "1",
+  "wrapped_model_class": "PeftModelForCausalLM",
+  "wrapped_logits_dtype": "torch.float32",
+  "load_s": 87.1,
+  "wrapper_batch": {
+    "path": "results/v11_probe/wrapper_batch.csv",
+    "batch": "batch 0, format 0, antecedent",
+    "n": 64,
+    "readout": "V6(b): true last token with attention mask"
+  }
+}

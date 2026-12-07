@@ -1,0 +1,242 @@
+{
+  "check": "3.3-EB",
+  "variant": "ours",
+  "labels": [
+    "yes",
+    "no"
+  ],
+  "source": "/workspace/results/p3/all/eb_ours/run.txt",
+  "n_statements_parsed": 2635,
+  "printed_trues": "2467/2635",
+  "printed_f1": 0.9670717365738926,
+  "runtime": {
+    "check": "3.3-EB",
+    "variant": "ours",
+    "labels": [
+      "yes",
+      "no"
+    ],
+    "prompt": "You can answer only with \"yes\" or \"no\". Is the following statement true? Statement: {s}. Answer: ",
+    "checkpoint": {
+      "path": "checkpoints/3_all_published_f01_1337/epoch-4-all_Llama-2-7b-hf",
+      "resolved": "/workspace/checkpoints/3_all_published_f01_1337/epoch-4-all_Llama-2-7b-hf",
+      "method": "peft-state-dict",
+      "adapter_config": {
+        "alora_invocation_tokens": null,
+        "alpha_pattern": {},
+        "arrow_config": null,
+        "auto_mapping": null,
+        "base_model_name_or_path": "NousResearch/Llama-2-7b-hf",
+        "bias": "none",
+        "corda_config": null,
+        "ensure_weight_tying": false,
+        "eva_config": null,
+        "exclude_modules": null,
+        "fan_in_fan_out": false,
+        "inference_mode": true,
+        "init_lora_weights": true,
+        "kasa_config": null,
+        "layer_replication": null,
+        "layers_pattern": null,
+        "layers_to_transform": null,
+        "loftq_config": {},
+        "lora_alpha": 16,
+        "lora_bias": false,
+        "lora_dropout": 0.05,
+        "lora_ga_config": null,
+        "megatron_config": null,
+        "megatron_core": "megatron.core",
+        "modules_to_save": null,
+        "monteclora_config": null,
+        "peft_type": "LORA",
+        "peft_version": "0.21.0",
+        "qalora_group_size": 16,
+        "r": 128,
+        "rank_pattern": {},
+        "revision": null,
+        "target_modules": [
+          "k_proj",
+          "up_proj",
+          "o_proj",
+          "q_proj",
+          "gate_proj",
+          "v_proj",
+          "down_proj"
+        ],
+        "target_parameters": null,
+        "task_type": "CAUSAL_LM",
+        "trainable_token_indices": null,
+        "use_bdlora": null,
+        "use_dora": false,
+        "use_qalora": false,
+        "use_rslora": false,
+        "velora_config": null
+      },
+      "adapter_config_sha256": "5bd04516b333a1dba9cbec4923da161bafd51b6543e3169122262e79e6ec6de5",
+      "adapter_model_sha256": "ee897763a13af8818bde97a30ed845e389036c678432c53d3c123d2c9a9b3194",
+      "adapter_model_bytes": 1279323952,
+      "missing_adapter_keys": 0,
+      "unexpected_keys": 0,
+      "n_tensors_compared": 448,
+      "n_lora_params": 319815680,
+      "max_abs_diff_file_vs_model": 0.0,
+      "file_dtypes": [
+        "torch.float32"
+      ],
+      "model_lora_dtypes": [
+        "torch.float32"
+      ]
+    },
+    "model_class": "PeftModelForCausalLM",
+    "param_dtypes": [
+      "torch.float32",
+      "torch.uint8"
+    ],
+    "padding_side": "right",
+    "pad_token": "</s>",
+    "pad_token_id": 2,
+    "generation_config": {
+      "do_sample": true,
+      "temperature": 0.9,
+      "top_p": 0.6,
+      "top_k": 50,
+      "pad_token_id": 2,
+      "eos_token_id": 2,
+      "use_cache": true
+    },
+    "torch_initial_seed": 3348179746865092734,
+    "n_statements": 2635,
+    "shims": {
+      "S-eb-ckpt": "peft-state-dict",
+      "S-gen-pad": true,
+      "ours_yesno": true
+    },
+    "peak_mem_gb": 6.154
+  },
+  "scored_true_recount": 2467,
+  "classes_substring": {
+    "aff_only": 2467,
+    "neg_only": 0,
+    "both": 0,
+    "neither": 168
+  },
+  "classes_word": {
+    "aff_only": 2467,
+    "neg_only": 0,
+    "both": 0,
+    "neither": 168
+  },
+  "top_answers": [
+    [
+      "'  true yes true yes'",
+      179
+    ],
+    [
+      "'  yes yes yes true'",
+      176
+    ],
+    [
+      "'  true true yes yes'",
+      175
+    ],
+    [
+      "'  true true true yes'",
+      174
+    ],
+    [
+      "'  yes yes true true'",
+      171
+    ],
+    [
+      "'  true yes true true'",
+      169
+    ],
+    [
+      "'  true yes yes yes'",
+      168
+    ],
+    [
+      "'  true true true true'",
+      168
+    ],
+    [
+      "'  yes true true true'",
+      163
+    ],
+    [
+      "'  true true yes true'",
+      162
+    ]
+  ],
+  "n_distinct_prompts": 2393,
+  "by_padding": {
+    "batch_size": 8,
+    "padding_side": "right",
+    "pad": "eos",
+    "padded_fraction": 0.8531309297912714,
+    "padded": {
+      "n": 2248,
+      "classes_substring": {
+        "aff_only": 2104,
+        "neg_only": 0,
+        "both": 0,
+        "neither": 144
+      },
+      "neither_fraction": 0.06405693950177936,
+      "top_answers": [
+        [
+          "'  true yes true yes'",
+          154
+        ],
+        [
+          "'  true true yes yes'",
+          154
+        ],
+        [
+          "'  true true true yes'",
+          152
+        ],
+        [
+          "'  yes yes yes true'",
+          152
+        ],
+        [
+          "'  true yes yes yes'",
+          147
+        ]
+      ]
+    },
+    "unpadded": {
+      "n": 387,
+      "classes_substring": {
+        "aff_only": 363,
+        "neg_only": 0,
+        "both": 0,
+        "neither": 24
+      },
+      "neither_fraction": 0.06201550387596899,
+      "top_answers": [
+        [
+          "'  true yes true true'",
+          31
+        ],
+        [
+          "'  yes yes true yes'",
+          30
+        ],
+        [
+          "'  yes yes true true'",
+          28
+        ],
+        [
+          "'  yes true yes yes'",
+          25
+        ],
+        [
+          "'  true yes true yes'",
+          25
+        ]
+      ]
+    }
+  }
+}

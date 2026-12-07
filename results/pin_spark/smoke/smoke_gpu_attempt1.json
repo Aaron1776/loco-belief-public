@@ -1,0 +1,107 @@
+{
+  "cpu_only": false,
+  "argv": [
+    "scripts/pin_spark/smoke.py",
+    "--out",
+    "results/pin_spark/smoke/smoke_gpu.json"
+  ],
+  "versions": {
+    "python": "3.10.13",
+    "machine": "aarch64",
+    "torch": "2.10.0+cu130",
+    "transformers": "4.32.0",
+    "tokenizers": "0.13.3",
+    "peft": "0.9.0",
+    "accelerate": "0.28.0",
+    "bitsandbytes": "0.50.2",
+    "huggingface-hub": "0.21.4",
+    "safetensors": "0.4.2",
+    "sentencepiece": "0.2.0",
+    "numpy": "1.26.4",
+    "regex": "2023.12.25",
+    "scikit-learn": "1.4.1.post1",
+    "scipy": "1.12.0",
+    "datasets": "2.18.0",
+    "pysdd": "0.2.11",
+    "triton": "3.6.0",
+    "typing_extensions": "4.16.0",
+    "torch.version.cuda": "13.0",
+    "TORCH_ALLOW_TF32_CUBLAS_OVERRIDE": null,
+    "matmul.allow_tf32": false,
+    "cudnn.allow_tf32": true,
+    "float32_matmul_precision": "highest",
+    "s": 0.71
+  },
+  "compile": {
+    "files": 38,
+    "syntax_errors": [],
+    "ok": true,
+    "s": 0.02
+  },
+  "tokenizer": {
+    "class": "LlamaTokenizerFast",
+    "len": 32000,
+    "pad_token": "<unk>",
+    "pad_token_id": 0,
+    "padding_side": "left",
+    "example_ids": [
+      1,
+      1317,
+      372,
+      1565,
+      393,
+      385,
+      394,
+      10222,
+      2124,
+      338,
+      263,
+      11199,
+      29973,
+      673,
+      29901,
+      29871
+    ],
+    "ok": true,
+    "s": 0.18
+  },
+  "cuda": {
+    "arch_list": [
+      "sm_80",
+      "sm_90",
+      "sm_100",
+      "sm_110",
+      "sm_120",
+      "compute_120"
+    ],
+    "device": "NVIDIA GB10",
+    "capability": [
+      12,
+      1
+    ],
+    "torch.float32": {
+      "rel_err_vs_cpu_fp64": 1.1451317882190662e-06,
+      "s": 2.257
+    },
+    "torch.bfloat16": {
+      "rel_err_vs_cpu_fp64": 0.0028778592362282045,
+      "s": 2.047
+    },
+    "fp32_looks_like_tf32": false,
+    "ok": true,
+    "s": 4.95
+  },
+  "bnb": {
+    "ok": false,
+    "error": "AssertionError: Artifact of type=precompile already registered in mega-cache artifact factory",
+    "traceback": "Traceback (most recent call last):\n  File \"/workspace/scripts/pin_spark/smoke.py\", line 158, in main\n    r = fn()\n  File \"/workspace/scripts/pin_spark/smoke.py\", line 107, in check_bnb\n    q, state = F.quantize_4bit(x, quant_type=\"nf4\", compress_statistics=True)\n  File \"/usr/local/lib/python3.10/site-packages/bitsandbytes/functional.py\", line 929, in quantize_4bit\n    _out, _absmax = torch.ops.bitsandbytes.quantize_4bit.default(\n  File \"/usr/local/lib/python3.10/site-packages/torch/_ops.py\", line 819, in __call__\n    return self._op(*args, **kwargs)\n  File \"/usr/local/lib/python3.10/site-packages/torch/_compile.py\", line 47, in inner\n    import torch._dynamo\n  File \"/usr/local/lib/python3.10/site-packages/torch/_dynamo/__init__.py\", line 13, in <module>\n    from . import (\n  File \"/usr/local/lib/python3.10/site-packages/torch/_dynamo/aot_compile.py\", line 16, in <module>\n    from torch._dynamo.package import SystemInfo\n  File \"/usr/local/lib/python3.10/site-packages/torch/_dynamo/package.py\", line 444, in <module>\n    class PrecompileCacheArtifact(CacheArtifact):\n  File \"/usr/local/lib/python3.10/site-packages/torch/compiler/_cache.py\", line 72, in register\n    assert artifact_cls.type() not in cls._artifact_types, (\nAssertionError: Artifact of type=precompile already registered in mega-cache artifact factory\n",
+    "s": 0.52
+  },
+  "tiny4bit": {
+    "ok": false,
+    "error": "AssertionError: Artifact of type=precompile already registered in mega-cache artifact factory",
+    "traceback": "Traceback (most recent call last):\n  File \"/workspace/scripts/pin_spark/smoke.py\", line 158, in main\n    r = fn()\n  File \"/workspace/scripts/pin_spark/smoke.py\", line 123, in check_tiny4bit\n    model = AutoModelForCausalLM.from_pretrained(\n  File \"/usr/local/lib/python3.10/site-packages/transformers/models/auto/auto_factory.py\", line 516, in from_pretrained\n    return model_class.from_pretrained(\n  File \"/usr/local/lib/python3.10/site-packages/transformers/modeling_utils.py\", line 2876, in from_pretrained\n    model = cls(config, *model_args, **model_kwargs)\n  File \"/usr/local/lib/python3.10/site-packages/transformers/models/llama/modeling_llama.py\", line 736, in __init__\n    self.model = LlamaModel(config)\n  File \"/usr/local/lib/python3.10/site-packages/transformers/models/llama/modeling_llama.py\", line 565, in __init__\n    self.embed_tokens = nn.Embedding(config.vocab_size, config.hidden_size, self.padding_idx)\n  File \"/usr/local/lib/python3.10/site-packages/torch/nn/modules/sparse.py\", line 171, in __init__\n    self.reset_parameters()\n  File \"/usr/local/lib/python3.10/site-packages/torch/nn/modules/sparse.py\", line 182, in reset_parameters\n    init.normal_(self.weight)\n  File \"/usr/local/lib/python3.10/site-packages/torch/nn/init.py\", line 265, in normal_\n    return _no_grad_normal_(tensor, mean, std, generator)\n  File \"/usr/local/lib/python3.10/site-packages/torch/nn/init.py\", line 83, in _no_grad_normal_\n    return tensor.normal_(mean, std, generator=generator)\n  File \"/usr/local/lib/python3.10/site-packages/torch/_refs/__init__.py\", line 6437, in normal_\n    return normal(mean, std, self.shape, out=self, generator=generator)\n  File \"/usr/local/lib/python3.10/site-packages/torch/_prims_common/wrappers.py\", line 315, in _fn\n    result = fn(*args, **kwargs)\n  File \"/usr/local/lib/python3.10/site-packages/torch/_compile.py\", line 47, in inner\n    import torch._dynamo\n  File \"/usr/local/lib/python3.10/site-packages/torch/_dynamo/__init__.py\", line 13, in <module>\n    from . import (\n  File \"/usr/local/lib/python3.10/site-packages/torch/_dynamo/aot_compile.py\", line 16, in <module>\n    from torch._dynamo.package import SystemInfo\n  File \"/usr/local/lib/python3.10/site-packages/torch/_dynamo/package.py\", line 444, in <module>\n    class PrecompileCacheArtifact(CacheArtifact):\n  File \"/usr/local/lib/python3.10/site-packages/torch/compiler/_cache.py\", line 72, in register\n    assert artifact_cls.type() not in cls._artifact_types, (\nAssertionError: Artifact of type=precompile already registered in mega-cache artifact factory\n",
+    "s": 0.37
+  },
+  "all_ok": false
+}

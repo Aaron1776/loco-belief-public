@@ -1,0 +1,42 @@
+trainable params: 278528 || all params: 4456768 || trainables%: 6.249551244309778
+{
+ "transformers": "4.57.6",
+ "peft": "0.21.0",
+ "torch": "2.10.0a0+b558c986e8.nv25.11",
+ "tiny_model_config": {
+  "vocab_size": 32000,
+  "hidden_size": 64,
+  "intermediate_size": 128,
+  "num_hidden_layers": 2,
+  "num_attention_heads": 4,
+  "num_key_value_heads": 4
+ },
+ "tokenizer": "NousResearch/Llama-2-7b-hf (local HF cache)",
+ "upstream_find_all_linear_names_result": [],
+ "lora_target_modules_used": [
+  "down_proj",
+  "gate_proj",
+  "k_proj",
+  "o_proj",
+  "q_proj",
+  "up_proj",
+  "v_proj"
+ ],
+ "python_random_state_unchanged": true,
+ "numpy_random_state_unchanged": true,
+ "torch_cpu_rng_state_unchanged": false,
+ "split_after_replay_equals_direct": true,
+ "calibration_val_sha256_after_replay": "b0c31d45d726fbd0c4b1dda10075f954a168066a8e735f511003aae2a8d8634e",
+ "calibration_val_sha256_direct": "b0c31d45d726fbd0c4b1dda10075f954a168066a8e735f511003aae2a8d8634e",
+ "silver_val_sha256_after_replay": "67dd987b9216c5efff18e081f110c7cc5fe4574ef23116c34e6e4f00bf9e5b99",
+ "silver_val_sha256_direct": "67dd987b9216c5efff18e081f110c7cc5fe4574ef23116c34e6e4f00bf9e5b99",
+ "notes": [
+  "Replay omits 4-bit quantization (BitsAndBytesConfig) because it needs CUDA; the 4-bit path is checked by P2-readout on the real model.",
+  "Upstream find_all_linear_names matches only bnb Linear4bit layers and returns [] here; LoRA targets are the leaf names of nn.Linear layers other than lm_head, the set the 4-bit path yields (verification 0.4, S2).",
+  "peft.tuners.lora.torchao.is_torchao_available is replaced by a function returning False (before seeding): peft 0.21.0 raises ImportError for torchao 0.14.0 when wrapping a plain nn.Linear; the 4-bit path does not use that dispatcher.",
+  "Holds for this stack only; the authors' pinned stack (transformers 4.32.0, peft 0.9.0) is [UNVERIFIED]."
+ ]
+}
+python random calls logged in window: 0
+[meta] wrote results/v11/v11_split_determinism_rngcheck_20261014T062935Z.json
+[meta] wrote results/v11/v11_split_determinism_rngcheck_20261014T062935Z.txt

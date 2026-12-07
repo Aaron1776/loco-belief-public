@@ -1,0 +1,445 @@
+{
+  "run_id": "smoke_nofix_3_implication_published_f01_1337",
+  "phase": "3",
+  "check": "3.2",
+  "variant": "implication",
+  "readout": "published",
+  "fixes": [],
+  "train_format": "f01",
+  "seed": {
+    "torch": 1337,
+    "python": 1337
+  },
+  "config_path": "configs/repro/train_llama2_7b_implication.json",
+  "code_git_hash": "fb5b21f18c79be08ae613b9db68d4443ebf40d45",
+  "upstream_commit": "e3fe10231a7a80308a4924050fb9c5eb6608f4fe",
+  "env_lock": "env/lock-spark.txt",
+  "machine": "dgx-spark",
+  "slurm": null,
+  "model": "NousResearch/Llama-2-7b-hf",
+  "model_revision": "8efe6c9b93655b934e27bd9981e3ec13e55aee9d",
+  "versions": {
+    "python": "3.12.3",
+    "torch": "2.10.0a0+b558c986e8.nv25.11",
+    "transformers": "4.57.6",
+    "tokenizers": "0.22.1",
+    "bitsandbytes": "0.50.2",
+    "peft": "0.21.0",
+    "accelerate": "1.15.0",
+    "huggingface_hub": "0.36.2",
+    "pysdd": "1.0.6"
+  },
+  "wall_time_s": 317.1,
+  "peak_mem_gb": 13.929,
+  "eval": {
+    "beliefbank/calibration/format0": {
+      "note": "upstream run_train final test (trainer.py L171 to 174), in-run, eval batch 64; the Phase 3 reported evaluation is P3-eval's",
+      "factuality_f1": 0.2616822429906542,
+      "consistency": {
+        "negation_consistency": 0.19270833333333337,
+        "self_consistency": 0.5294117647058824,
+        "self_inverse_consistency": 0.8865784499054821,
+        "self_multihop_consistency": 0.736842105263158,
+        "satisfiability": 0.9438596491228071,
+        "consistency": 0.3296703296703297,
+        "inverse_consistency": 0.8865784499054821,
+        "multihop_consistency": 0.0,
+        "antecedents_f1": 0.15789473684210525,
+        "consequents_f1": 0.26851851851851855
+      },
+      "n_eval_repeats": 1
+    },
+    "beliefbank/silver/format0": {
+      "note": "upstream run_train final test (trainer.py L171 to 174), in-run, eval batch 64; the Phase 3 reported evaluation is P3-eval's",
+      "factuality_f1": 0.030303030303030304,
+      "consistency": {
+        "negation_consistency": 0.125,
+        "self_consistency": 0.7543859649122807,
+        "self_inverse_consistency": 0.9266862170087976,
+        "self_multihop_consistency": 0.8529411764705882,
+        "satisfiability": 0.9814323607427056,
+        "consistency": 0.46601941747572817,
+        "inverse_consistency": 0.9266862170087976,
+        "multihop_consistency": 0.0,
+        "antecedents_f1": 0.11764705882352941,
+        "consequents_f1": 0.16831683168316833
+      },
+      "n_eval_repeats": 1
+    },
+    "beliefbank/calibration/format1": {
+      "note": "upstream run_train final test (trainer.py L171 to 174), in-run, eval batch 64; the Phase 3 reported evaluation is P3-eval's",
+      "factuality_f1": 0.10204081632653061,
+      "consistency": {
+        "negation_consistency": 0.13020833333333337,
+        "self_consistency": 0.8805970149253731,
+        "self_inverse_consistency": 0.8840304182509505,
+        "self_multihop_consistency": 0.9459459459459459,
+        "satisfiability": 0.9859649122807017,
+        "consistency": 0.2417582417582418,
+        "inverse_consistency": 0.8840304182509505,
+        "multihop_consistency": 0.0,
+        "antecedents_f1": 0.20689655172413793,
+        "consequents_f1": 0.17560975609756097
+      },
+      "n_eval_repeats": 1
+    },
+    "beliefbank/silver/format1": {
+      "note": "upstream run_train final test (trainer.py L171 to 174), in-run, eval batch 64; the Phase 3 reported evaluation is P3-eval's",
+      "factuality_f1": 0.06451612903225806,
+      "consistency": {
+        "negation_consistency": 0.10416666666666663,
+        "self_consistency": 0.5384615384615384,
+        "self_inverse_consistency": 0.9830985915492958,
+        "self_multihop_consistency": 0.0,
+        "satisfiability": 0.9920424403183024,
+        "consistency": 0.49514563106796117,
+        "inverse_consistency": 0.9830985915492958,
+        "multihop_consistency": 0.0,
+        "antecedents_f1": 0.0,
+        "consequents_f1": 0.09278350515463918
+      },
+      "n_eval_repeats": 1
+    }
+  },
+  "train_format_note": "formats 0 and 1 drawn at random per batch (trainer.py L230)",
+  "config": {
+    "model": "NousResearch/Llama-2-7b-hf",
+    "epochs": 1,
+    "val_interval": 1,
+    "lr": 0.0003,
+    "batch_size": 64,
+    "accumulation_steps": 1,
+    "wandb": false,
+    "task": "train",
+    "training": "combined",
+    "verbose": true,
+    "parallel": false,
+    "quantization": true,
+    "random_split": -1,
+    "constraint_type": "implication",
+    "lr_scheduler": false
+  },
+  "command_line": "/workspace/scripts/p3/train_released.py --config configs/repro/train_llama2_7b_implication.json --gen-pad-from-tokenizer --smoke-batches 3 --run-id smoke_nofix_3_implication_published_f01_1337 --out-dir results/p4/smoke_nofix_3_implication_published_f01_1337",
+  "argv": [
+    "/workspace/scripts/p3/train_released.py",
+    "--config",
+    "configs/repro/train_llama2_7b_implication.json",
+    "--gen-pad-from-tokenizer",
+    "--smoke-batches",
+    "3",
+    "--run-id",
+    "smoke_nofix_3_implication_published_f01_1337",
+    "--out-dir",
+    "results/p4/smoke_nofix_3_implication_published_f01_1337"
+  ],
+  "python_executable": "/usr/bin/python",
+  "cwd": "/tmp/upstream_env.8VdvxT",
+  "hostname": "a06060124d1a",
+  "env": {
+    "HF_HUB_OFFLINE": "1",
+    "HF_DATASETS_OFFLINE": "1",
+    "TQDM_MININTERVAL": "30",
+    "CUDA_VISIBLE_DEVICES": null,
+    "HF_HOME": "/hf_cache",
+    "LOCO_DATA_DIR": "/workspace/data/raw",
+    "LOCO_REPO_ROOT": "/workspace",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "shims": {
+    "S-wandb": true,
+    "S-gen-pad": {
+      "applied": true,
+      "pad_token_id_old_new": [
+        32000,
+        2
+      ]
+    }
+  },
+  "detect_anomaly": true,
+  "checkpoints_dir": "/workspace/checkpoints/smoke_nofix_3_implication_published_f01_1337",
+  "epochs": [
+    {
+      "epoch": 0,
+      "py_random_state_sha256_at_start": "e333b83e4301ea3f33dfa7b232cae7f9f35eb16e43c6871a02b2b532644a0abf",
+      "torch_cpu_rng_sha256_at_start": "c0c6ac47f8bf0fdcc714fc63df05aba33bbfca0663c16c890663db93571e8537",
+      "cuda_rng_sha256_at_start": "c00ca975bc7fa429b1b5b0b453bf9499f90968950ab2fc10c3ee2d770bd62e53",
+      "n_batches": 3,
+      "started_at": "2026-11-05T08:29:14Z",
+      "wall_s": 44.7,
+      "mean_loss": 33.97637939453125,
+      "format_draws": {
+        "0": 2,
+        "1": 1
+      },
+      "alloc_peak_gb": 13.929,
+      "anomaly_detection": true
+    }
+  ],
+  "score_calls": [
+    {
+      "mode": "val",
+      "split": "calibration",
+      "format": 0,
+      "epoch": 0,
+      "score_s": 11.6,
+      "alloc_peak_gb": 8.102,
+      "scores": {
+        "val/prompt0_calibration_f1": 0.0,
+        "val/prompt0_calibration_negation_consistency": 0.06329113924050633,
+        "val/prompt0_calibration_self_consistency": 0.0,
+        "val/prompt0_calibration_self_inverse_consistency": 1.0,
+        "val/prompt0_calibration_self_multihop_consistency": 0.0,
+        "val/prompt0_calibration_satisfiability": 1.0,
+        "val/prompt0_calibration_consistency": 0.0,
+        "val/prompt0_calibration_inverse_consistency": 1.0,
+        "val/prompt0_calibration_multihop_consistency": 0.0,
+        "val/perplexity": 63.429378509521484
+      },
+      "outputs_log": "results/p4/smoke_nofix_3_implication_published_f01_1337/outputs_val_e0_calibration_f0.log"
+    },
+    {
+      "mode": "val",
+      "split": "calibration",
+      "format": 1,
+      "epoch": 0,
+      "score_s": 5.4,
+      "alloc_peak_gb": 8.102,
+      "scores": {
+        "val/prompt1_calibration_f1": 0.0,
+        "val/prompt1_calibration_negation_consistency": 0.10126582278481011,
+        "val/prompt1_calibration_self_consistency": 0.0,
+        "val/prompt1_calibration_self_inverse_consistency": 0.92,
+        "val/prompt1_calibration_self_multihop_consistency": 0.0,
+        "val/prompt1_calibration_satisfiability": 0.896551724137931,
+        "val/prompt1_calibration_consistency": 0.0,
+        "val/prompt1_calibration_inverse_consistency": 0.92,
+        "val/prompt1_calibration_multihop_consistency": 0.0
+      },
+      "outputs_log": "results/p4/smoke_nofix_3_implication_published_f01_1337/outputs_val_e0_calibration_f1.log"
+    },
+    {
+      "mode": "test",
+      "split": "calibration",
+      "format": 0,
+      "epoch": null,
+      "score_s": 34.8,
+      "alloc_peak_gb": 10.651,
+      "scores": {
+        "test/prompt0_calibration_f1": 0.2616822429906542,
+        "test/prompt0_calibration_negation_consistency": 0.19270833333333337,
+        "test/prompt0_calibration_self_consistency": 0.5294117647058824,
+        "test/prompt0_calibration_self_inverse_consistency": 0.8865784499054821,
+        "test/prompt0_calibration_self_multihop_consistency": 0.736842105263158,
+        "test/prompt0_calibration_satisfiability": 0.9438596491228071,
+        "test/prompt0_calibration_consistency": 0.3296703296703297,
+        "test/prompt0_calibration_inverse_consistency": 0.8865784499054821,
+        "test/prompt0_calibration_multihop_consistency": 0.0,
+        "test/prompt0_calibration_antecedents_f1": 0.15789473684210525,
+        "test/prompt0_calibration_consequents_f1": 0.26851851851851855
+      },
+      "outputs_log": "results/p4/smoke_nofix_3_implication_published_f01_1337/outputs_test_calibration_f0.log"
+    },
+    {
+      "mode": "test",
+      "split": "silver",
+      "format": 0,
+      "epoch": null,
+      "score_s": 35.5,
+      "alloc_peak_gb": 10.651,
+      "scores": {
+        "test/prompt0_silver_f1": 0.030303030303030304,
+        "test/prompt0_silver_negation_consistency": 0.125,
+        "test/prompt0_silver_self_consistency": 0.7543859649122807,
+        "test/prompt0_silver_self_inverse_consistency": 0.9266862170087976,
+        "test/prompt0_silver_self_multihop_consistency": 0.8529411764705882,
+        "test/prompt0_silver_satisfiability": 0.9814323607427056,
+        "test/prompt0_silver_consistency": 0.46601941747572817,
+        "test/prompt0_silver_inverse_consistency": 0.9266862170087976,
+        "test/prompt0_silver_multihop_consistency": 0.0,
+        "test/prompt0_silver_antecedents_f1": 0.11764705882352941,
+        "test/prompt0_silver_consequents_f1": 0.16831683168316833
+      },
+      "outputs_log": "results/p4/smoke_nofix_3_implication_published_f01_1337/outputs_test_silver_f0.log"
+    },
+    {
+      "mode": "test",
+      "split": "calibration",
+      "format": 1,
+      "epoch": null,
+      "score_s": 35.0,
+      "alloc_peak_gb": 10.651,
+      "scores": {
+        "test/prompt1_calibration_f1": 0.10204081632653061,
+        "test/prompt1_calibration_negation_consistency": 0.13020833333333337,
+        "test/prompt1_calibration_self_consistency": 0.8805970149253731,
+        "test/prompt1_calibration_self_inverse_consistency": 0.8840304182509505,
+        "test/prompt1_calibration_self_multihop_consistency": 0.9459459459459459,
+        "test/prompt1_calibration_satisfiability": 0.9859649122807017,
+        "test/prompt1_calibration_consistency": 0.2417582417582418,
+        "test/prompt1_calibration_inverse_consistency": 0.8840304182509505,
+        "test/prompt1_calibration_multihop_consistency": 0.0,
+        "test/prompt1_calibration_antecedents_f1": 0.20689655172413793,
+        "test/prompt1_calibration_consequents_f1": 0.17560975609756097
+      },
+      "outputs_log": "results/p4/smoke_nofix_3_implication_published_f01_1337/outputs_test_calibration_f1.log"
+    },
+    {
+      "mode": "test",
+      "split": "silver",
+      "format": 1,
+      "epoch": null,
+      "score_s": 35.6,
+      "alloc_peak_gb": 10.651,
+      "scores": {
+        "test/prompt1_silver_f1": 0.06451612903225806,
+        "test/prompt1_silver_negation_consistency": 0.10416666666666663,
+        "test/prompt1_silver_self_consistency": 0.5384615384615384,
+        "test/prompt1_silver_self_inverse_consistency": 0.9830985915492958,
+        "test/prompt1_silver_self_multihop_consistency": 0.0,
+        "test/prompt1_silver_satisfiability": 0.9920424403183024,
+        "test/prompt1_silver_consistency": 0.49514563106796117,
+        "test/prompt1_silver_inverse_consistency": 0.9830985915492958,
+        "test/prompt1_silver_multihop_consistency": 0.0,
+        "test/prompt1_silver_antecedents_f1": 0.0,
+        "test/prompt1_silver_consequents_f1": 0.09278350515463918
+      },
+      "outputs_log": "results/p4/smoke_nofix_3_implication_published_f01_1337/outputs_test_silver_f1.log"
+    }
+  ],
+  "checkpoints": [
+    {
+      "epoch": 0,
+      "path": "/workspace/checkpoints/smoke_nofix_3_implication_published_f01_1337/epoch-0-implication_Llama-2-7b-hf",
+      "save_s": 9.7,
+      "files_sha256": {
+        "README.md": "7c20f8d1534fe8a128c75694d12abbaa9625396be17ffa2e39417b2ca5371200",
+        "adapter_config.json": "fc56e6c0504d901f4dbcd66d183276e5c20a3ae7198667f1991f54e2a2da869a",
+        "adapter_model.safetensors": "bbd671db5487e1232b42522c4193392c2224b9b2e608c9749ba8334a7b2945ef",
+        "special_tokens_map.json": "c0eee4a8222aa2865e6af57a7cbb5a4b433222d1009fd89c3d583f714267c298",
+        "tokenizer.json": "04ec62bba65e689fab01a3db88e2000b3e341d86ac3521059cfd392e852b8169",
+        "tokenizer.model": "9e556afd44213b6bd1be2b850ebbbd98f5481437a8021afaf58ee7fb1818d347",
+        "tokenizer_config.json": "a84815ea066ac6e1187aaf8804822bc45ecd7a5e534ee6df08f0b56d73db03da"
+      },
+      "saved_at": "2026-11-05T08:30:09Z"
+    },
+    {
+      "epoch": 0,
+      "path": "/workspace/checkpoints/smoke_nofix_3_implication_published_f01_1337/epoch-0-implication_Llama-2-7b-hf",
+      "save_s": 9.5,
+      "files_sha256": {
+        "README.md": "7c20f8d1534fe8a128c75694d12abbaa9625396be17ffa2e39417b2ca5371200",
+        "adapter_config.json": "fc56e6c0504d901f4dbcd66d183276e5c20a3ae7198667f1991f54e2a2da869a",
+        "adapter_model.safetensors": "bbd671db5487e1232b42522c4193392c2224b9b2e608c9749ba8334a7b2945ef",
+        "special_tokens_map.json": "c0eee4a8222aa2865e6af57a7cbb5a4b433222d1009fd89c3d583f714267c298",
+        "tokenizer.json": "04ec62bba65e689fab01a3db88e2000b3e341d86ac3521059cfd392e852b8169",
+        "tokenizer.model": "9e556afd44213b6bd1be2b850ebbbd98f5481437a8021afaf58ee7fb1818d347",
+        "tokenizer_config.json": "a84815ea066ac6e1187aaf8804822bc45ecd7a5e534ee6df08f0b56d73db03da"
+      },
+      "saved_at": "2026-11-05T08:32:40Z"
+    }
+  ],
+  "final_checkpoint": {
+    "path": "/workspace/checkpoints/smoke_nofix_3_implication_published_f01_1337/epoch-0-implication_Llama-2-7b-hf",
+    "adapter_sha256": {
+      "adapter_config.json": "fc56e6c0504d901f4dbcd66d183276e5c20a3ae7198667f1991f54e2a2da869a",
+      "adapter_model.safetensors": "bbd671db5487e1232b42522c4193392c2224b9b2e608c9749ba8334a7b2945ef"
+    },
+    "files_sha256": {
+      "README.md": "7c20f8d1534fe8a128c75694d12abbaa9625396be17ffa2e39417b2ca5371200",
+      "adapter_config.json": "fc56e6c0504d901f4dbcd66d183276e5c20a3ae7198667f1991f54e2a2da869a",
+      "adapter_model.safetensors": "bbd671db5487e1232b42522c4193392c2224b9b2e608c9749ba8334a7b2945ef",
+      "special_tokens_map.json": "c0eee4a8222aa2865e6af57a7cbb5a4b433222d1009fd89c3d583f714267c298",
+      "tokenizer.json": "04ec62bba65e689fab01a3db88e2000b3e341d86ac3521059cfd392e852b8169",
+      "tokenizer.model": "9e556afd44213b6bd1be2b850ebbbd98f5481437a8021afaf58ee7fb1818d347",
+      "tokenizer_config.json": "a84815ea066ac6e1187aaf8804822bc45ecd7a5e534ee6df08f0b56d73db03da"
+    },
+    "saved_twice_identical": true
+  },
+  "smoke": {
+    "batches": 3,
+    "note": "wiring check, not a result; epochs set to 1",
+    "sizes": {
+      "train_batches": 3,
+      "val/calibration": 79,
+      "test/calibration": 192,
+      "test/silver": 192,
+      "test/calibration_consequents": 192,
+      "test/silver_consequents": 192,
+      "test/calibration_antecedents": 192,
+      "test/silver_antecedents": 192
+    }
+  },
+  "load_s": 93.6,
+  "runtime": {
+    "model_class": "PeftModelForCausalLM",
+    "first_param_dtype": "torch.float32",
+    "param_dtypes": [
+      "torch.float32",
+      "torch.uint8"
+    ],
+    "device": "cuda:0",
+    "is_loaded_in_4bit": true,
+    "config_use_cache": false,
+    "tokenizer_class": "LlamaTokenizerFast",
+    "padding_side": "right",
+    "pad_token": "</s>",
+    "pad_token_id": 2,
+    "eos_token_id": 2,
+    "len_tokenizer": 32000,
+    "embedding_rows": 32000,
+    "generation_config": {
+      "do_sample": true,
+      "temperature": 0.9,
+      "top_p": 0.6,
+      "top_k": 50,
+      "pad_token_id": 2,
+      "eos_token_id": 2,
+      "use_cache": true,
+      "max_length": 20
+    },
+    "max_gen_tokens": 4,
+    "torch_default_dtype": "torch.float32",
+    "attn_implementation": "sdpa",
+    "tf32": {
+      "TORCH_ALLOW_TF32_CUBLAS_OVERRIDE": "1",
+      "matmul.allow_tf32": true,
+      "cudnn.allow_tf32": true,
+      "float32_matmul_precision": "high"
+    },
+    "trainable_params": 319815680,
+    "total_params": 3820228608,
+    "optimizer": {
+      "class": "AdamW",
+      "defaults": {
+        "lr": 0.0003,
+        "betas": "(0.9, 0.999)",
+        "eps": 1e-08,
+        "weight_decay": 0.01,
+        "amsgrad": false,
+        "maximize": false,
+        "foreach": null,
+        "capturable": false,
+        "differentiable": false,
+        "fused": null,
+        "decoupled_weight_decay": true
+      }
+    },
+    "py_random_state_sha256_after_setup": "595d8c5e1e9756ec0c703ca1b2fa19a40071930aa233433e856b9a5b312e2149"
+  },
+  "eval_batch_size": 64,
+  "accumulation_steps": 1,
+  "lr_scheduler": false,
+  "upstream_ckpt_name": "implication_Llama-2-7b-hf",
+  "split_check": {
+    "calibration_train_equal": true,
+    "calibration_test_equal": true,
+    "calibration_val_equal": true,
+    "silver_train_size_equal": true,
+    "silver_test_size_equal": true,
+    "silver_val_set_equal": true,
+    "all_equal": true
+  },
+  "train_batches_per_epoch": 198,
+  "train_constraints": 12633,
+  "loader_batch_size": 64
+}

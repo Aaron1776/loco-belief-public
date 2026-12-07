@@ -1,0 +1,365 @@
+{
+  "run_id": "v1_dataset_stats_20261014T062512Z",
+  "phase": "2",
+  "check": "v1_dataset_stats",
+  "variant": null,
+  "readout": null,
+  "fixes": [],
+  "train_format": null,
+  "seed": 1337,
+  "config_path": null,
+  "code_git_hash": "536f5c91b087c1e739b18f681adbc0231fd53dfa",
+  "code_git_dirty": false,
+  "upstream_commit": "e3fe10231a7a80308a4924050fb9c5eb6608f4fe",
+  "upstream_commit_expected": "e3fe10231a7a80308a4924050fb9c5eb6608f4fe",
+  "env_lock": "env/lock-spark.txt",
+  "machine": "dgx-spark",
+  "host": "a06060124d1a",
+  "arch": "aarch64",
+  "python": "3.12.3",
+  "argv": [
+    "/workspace/scripts/verify/v1_dataset_stats.py"
+  ],
+  "cwd": "/tmp/upstream_env.LO5RvH",
+  "data_dir": "/workspace/data/raw",
+  "env": {
+    "PYTHONHASHSEED": null,
+    "CUDA_VISIBLE_DEVICES": "",
+    "HF_HUB_OFFLINE": null
+  },
+  "not_applicable": [
+    "variant",
+    "readout",
+    "fixes",
+    "train_format",
+    "config_path",
+    "eval"
+  ],
+  "wall_time_s": 3.795,
+  "peak_mem_gb": 0.589,
+  "peak_mem_note": "process max RSS (ru_maxrss), CPU only",
+  "beliefbank": {
+    "raw": {
+      "calibration": {
+        "facts": 1072,
+        "entities": 7,
+        "yes": 322,
+        "true_fraction": 0.300373,
+        "belief_values": {
+          "yes": 322,
+          "no": 750
+        }
+      },
+      "silver": {
+        "facts": 12636,
+        "entities": 85,
+        "yes": 3539,
+        "true_fraction": 0.280073,
+        "belief_values": {
+          "yes": 3539,
+          "no": 9097
+        }
+      }
+    },
+    "links": {
+      "top_level_keys": [
+        "directed",
+        "multigraph",
+        "graph",
+        "nodes",
+        "links"
+      ],
+      "nodes": 1846,
+      "links_total": 4060,
+      "links_by_direction_and_weight": {
+        "forward:yes_yes": 1836,
+        "back:yes_yes": 1836,
+        "forward:yes_no": 388
+      },
+      "forward_links": 2224,
+      "forward_unique_source_target_pairs": 2224,
+      "forward_duplicate_pairs": 0,
+      "forward_negated_antecedent": 0,
+      "forward_negated_consequent": 388,
+      "forward_distinct_antecedent_predicates": 147,
+      "forward_distinct_consequent_predicates": 1662
+    },
+    "calibration": {
+      "facts_complete": 1072,
+      "entities": 7,
+      "T1_antecedent_facts": 796,
+      "T2_consequent_only_facts": 276,
+      "train_split": 717,
+      "val_split": 79,
+      "val_split_note": null,
+      "true_fraction": {
+        "complete": 0.300373,
+        "T1": 0.066583,
+        "T2": 0.974638
+      },
+      "train_subset_of_T1": true,
+      "train_plus_val_equals_T1": true,
+      "grounded_constraints": {
+        "whole_set": 14039,
+        "T1": 14005,
+        "train_split": 12633
+      },
+      "get_dataset_train_constraints": 12633
+    },
+    "silver": {
+      "facts_complete": 12636,
+      "entities": 85,
+      "T1_antecedent_facts": 9504,
+      "T2_consequent_only_facts": 3132,
+      "train_split": 8554,
+      "val_split": null,
+      "val_split_note": "get_dataset does not return a silver val split",
+      "true_fraction": {
+        "complete": 0.280073,
+        "T1": 0.051768,
+        "T2": 0.972861
+      },
+      "train_subset_of_T1": true,
+      "grounded_constraints": {
+        "whole_set": 170457,
+        "T1": 169913,
+        "train_split": 152832
+      }
+    }
+  },
+  "entailmentbank_test": {
+    "lines": 340,
+    "depth_of_proof_histogram": {
+      "0": 1,
+      "1": 86,
+      "2": 90,
+      "3": 72,
+      "4": 53,
+      "5": 22,
+      "6": 14,
+      "7": 2
+    },
+    "all": {
+      "trees": 340,
+      "unique_ids": 339,
+      "sum_length_of_proof": 1109,
+      "sum_proof_steps_arrows": 1109,
+      "length_of_proof_equals_arrow_count_all": true,
+      "sum_triples": 1526,
+      "sum_intermediate_conclusions": 1109,
+      "sum_sent_ids_used_in_proof": 1526,
+      "upstream_statements": 2635,
+      "upstream_statements_unique_strings": 2393,
+      "mean_nodes_per_tree_triples_plus_intermediates": 7.75,
+      "mean_nodes_per_tree_used_sents_plus_intermediates": 7.75,
+      "mean_steps_per_tree": 3.2618
+    },
+    "depth_le_5": {
+      "trees": 324,
+      "unique_ids": 323,
+      "sum_length_of_proof": 964,
+      "sum_proof_steps_arrows": 964,
+      "length_of_proof_equals_arrow_count_all": true,
+      "sum_triples": 1364,
+      "sum_intermediate_conclusions": 964,
+      "sum_sent_ids_used_in_proof": 1364,
+      "upstream_statements": 2328,
+      "upstream_statements_unique_strings": 2125,
+      "mean_nodes_per_tree_triples_plus_intermediates": 7.1852,
+      "mean_nodes_per_tree_used_sents_plus_intermediates": 7.1852,
+      "mean_steps_per_tree": 2.9753
+    }
+  },
+  "conceptnet": {
+    "constraints.json": {
+      "bytes": 42236,
+      "links": 416,
+      "links_by_direction_and_weight": {
+        "forward:yes_yes": 416
+      }
+    },
+    "test_facts.json": {
+      "bytes": 16222,
+      "entities": 464,
+      "facts": 464
+    },
+    "train_facts.json": {
+      "bytes": 267,
+      "entities": 9,
+      "facts": 9,
+      "content": {
+        "human": {
+          "IsA,human": "yes"
+        },
+        "boat": {
+          "IsA,boat": "yes"
+        },
+        "animal": {
+          "IsA,animal": "yes"
+        },
+        "city": {
+          "IsA,city": "yes"
+        },
+        "car": {
+          "IsA,car": "yes"
+        },
+        "phone": {
+          "IsA,phone": "yes"
+        },
+        "rock": {
+          "IsA,rock": "yes"
+        },
+        "earth": {
+          "IsA,earth": "yes"
+        },
+        "sky": {
+          "IsA,sky": "yes"
+        }
+      }
+    }
+  },
+  "paper_comparison": {
+    "calibration.facts": {
+      "paper": 1072,
+      "measured": 1072,
+      "equal": true,
+      "difference": 0
+    },
+    "calibration.entities": {
+      "paper": 7,
+      "measured": 7,
+      "equal": true,
+      "difference": 0
+    },
+    "calibration.antecedents": {
+      "paper": 796,
+      "measured": 796,
+      "equal": true,
+      "difference": 0
+    },
+    "calibration.consequents": {
+      "paper": 276,
+      "measured": 276,
+      "equal": true,
+      "difference": 0
+    },
+    "calibration.grounded_constraints": {
+      "paper": 14005,
+      "measured": {
+        "whole_set": 14039,
+        "T1": 14005,
+        "train_split": 12633
+      },
+      "candidates_equal_to_paper": [
+        "T1"
+      ]
+    },
+    "silver.facts": {
+      "paper": 12636,
+      "measured": 12636,
+      "equal": true,
+      "difference": 0
+    },
+    "silver.entities": {
+      "paper": 85,
+      "measured": 85,
+      "equal": true,
+      "difference": 0
+    },
+    "silver.antecedents": {
+      "paper": 9504,
+      "measured": 9504,
+      "equal": true,
+      "difference": 0
+    },
+    "silver.consequents": {
+      "paper": 3132,
+      "measured": 3132,
+      "equal": true,
+      "difference": 0
+    },
+    "silver.grounded_constraints": {
+      "paper": 169913,
+      "measured": {
+        "whole_set": 170457,
+        "T1": 169913,
+        "train_split": 152832
+      },
+      "candidates_equal_to_paper": [
+        "T1"
+      ]
+    },
+    "abstract_implications": {
+      "paper": 2224,
+      "measured": {
+        "forward_links": 2224,
+        "forward_unique_pairs": 2224,
+        "links_total": 4060
+      },
+      "candidates_equal_to_paper": [
+        "forward_links",
+        "forward_unique_pairs"
+      ]
+    },
+    "entailmentbank.trees": {
+      "paper": 302,
+      "measured": {
+        "lines_all": 340,
+        "unique_ids_all": 339,
+        "lines_depth_le_5": 324
+      },
+      "candidates_equal_to_paper": []
+    },
+    "entailmentbank.constraints": {
+      "paper": 805,
+      "measured": {
+        "sum_length_of_proof_all": 1109,
+        "sum_length_of_proof_depth_le_5": 964
+      },
+      "candidates_equal_to_paper": []
+    },
+    "entailmentbank.statement_nodes_per_tree": {
+      "paper": 6.57,
+      "measured": {
+        "triples_plus_intermediates_all": 7.75,
+        "triples_plus_intermediates_depth_le_5": 7.1852,
+        "used_sents_plus_intermediates_all": 7.75,
+        "used_sents_plus_intermediates_depth_le_5": 7.1852
+      },
+      "candidates_equal_to_paper": []
+    },
+    "entailmentbank.constraints_per_tree": {
+      "paper": 2.66,
+      "measured": {
+        "mean_steps_all": 3.2618,
+        "mean_steps_depth_le_5": 2.9753
+      },
+      "candidates_equal_to_paper": []
+    },
+    "entailmentbank.table17_total_statements": {
+      "paper": 2635,
+      "measured": {
+        "upstream_statements_all": 2635,
+        "upstream_statements_depth_le_5": 2328,
+        "unique_strings_all": 2393
+      },
+      "candidates_equal_to_paper": [
+        "upstream_statements_all"
+      ]
+    },
+    "class_balance.true_fraction_approx": {
+      "paper": 0.1,
+      "measured": {
+        "calibration": 0.300373,
+        "silver": 0.280073
+      },
+      "candidates_equal_to_paper": []
+    }
+  },
+  "notes": [
+    "T1/T2 follow upstream Facts.get_splits: T2 = predicate is a consequent and not an antecedent of any forward link; T1 = all other facts.",
+    "Grounded constraints use upstream Constraints.get_grounded_constraints over three fact sets; the paper does not state which set its count uses.",
+    "EntailmentBank statements follow upstream eval_entailmentbank.get_facts_entailmentbank (L34 to 39), reimplemented because importing that script loads a model.",
+    "class_balance paper value is 'roughly 10%' (Section 5.1); equality is not expected."
+  ]
+}

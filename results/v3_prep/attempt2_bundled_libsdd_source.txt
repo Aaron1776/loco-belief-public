@@ -1,0 +1,94 @@
+
+=============
+== PyTorch ==
+=============
+
+NVIDIA Release 25.11 (build 231036168)
+PyTorch Version 2.10.0a0+b558c98
+Container image Copyright (c) 2025, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+Copyright (c) 2014-2024 Facebook Inc.
+Copyright (c) 2011-2014 Idiap Research Institute (Ronan Collobert)
+Copyright (c) 2012-2014 Deepmind Technologies    (Koray Kavukcuoglu)
+Copyright (c) 2011-2012 NEC Laboratories America (Koray Kavukcuoglu)
+Copyright (c) 2011-2013 NYU                      (Clement Farabet)
+Copyright (c) 2006-2010 NEC Laboratories America (Ronan Collobert, Leon Bottou, Iain Melvin, Jason Weston)
+Copyright (c) 2006      Idiap Research Institute (Samy Bengio)
+Copyright (c) 2001-2004 Idiap Research Institute (Ronan Collobert, Samy Bengio, Johnny Mariethoz)
+Copyright (c) 2015      Google Inc.
+Copyright (c) 2015      Yangqing Jia
+Copyright (c) 2013-2016 The Caffe contributors
+All rights reserved.
+
+Various files include modifications (c) NVIDIA CORPORATION & AFFILIATES.  All rights reserved.
+
+GOVERNING TERMS: The software and materials are governed by the NVIDIA Software License Agreement
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-software-license-agreement/)
+and the Product-Specific Terms for NVIDIA AI Products
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/product-specific-terms-for-ai-products/).
+
+WARNING: The NVIDIA Driver was not detected.  GPU functionality will not be available.
+   Use the NVIDIA Container Toolkit to start this container with GPU support; see
+   https://docs.nvidia.com/datacenter/cloud-native/ .
+
+NOTE: The SHMEM allocation limit is set to the default of 64MB.  This may be
+   insufficient for PyTorch.  NVIDIA recommends the use of the following flags:
+   docker run --gpus all --ipc=host --ulimit memlock=-1 --ulimit stack=67108864 ...
+
++ python --version
+Python 3.12.3
++ pip install -q cython==0.29.37
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
++ pip list
++ grep -i -E '^(cython|setuptools|wheel|numpy) '
+Cython                     0.29.37
+numpy                      2.1.0
+setuptools                 80.9.0
+wheel                      0.45.1
++ mkdir /tmp/sd
++ cd /tmp/sd
++ curl -sSLO https://files.pythonhosted.org/packages/e2/eb/26991dfeb4a9e6ffb5f2c51673e492b407a10de066836eb302cedd528d76/PySDD-0.2.11.tar.gz
++ sha256sum PySDD-0.2.11.tar.gz
+c1ab11c8e3ce98fb415bb233a87834bfb57c5c50c12a509e4cbf2e496117363d  PySDD-0.2.11.tar.gz
++ tar xzf PySDD-0.2.11.tar.gz
++ cd PySDD-0.2.11
++ L=pysdd/lib/libsdd-2.0
++ mkdir -p /tmp/obj
++ set +x
+compiled 58 files
++ ar rcs /tmp/libsdd.a /tmp/obj/pysdd_lib_libsdd-2.0_src_basic_computed.c.o /tmp/obj/pysdd_lib_libsdd-2.0_src_basic_count_and_size.c.o /tmp/obj/pysdd_lib_libsdd-2.0_src_basic_gc.c.o /tmp/obj/pysdd_lib_libsdd-2.0_src_basic_hash.c.o /tmp/obj/pysdd_lib_libsdd-2.0_src_basic_memory.c.o /tmp/obj/pysdd_lib_libsdd-2.0_src_basic_multiply.c.o /tmp/obj/pysdd_lib_libsdd-2.0_src_basic_nodes.c.o /tmp/obj/pysdd_lib_libsdd-2.0_src_basic_partitions.c.o /tmp/obj/pysdd_lib_libsdd-2.0_src_basic_references.c.o /tmp/obj/pysdd_lib_libsdd-2.0_src_basic_replace.c.o /tmp/obj/pysdd_lib_libsdd-2.0_src_basic_shadows.c.o /tmp/obj/pysdd_lib_libsdd-2.0_src_basic_sort.c.o /tmp/obj/pysdd_lib_libsdd-2.0_src_fnf_io.c.o /tmp/obj/pysdd_lib_libsdd-2.0_src_manager_copy.c.o /tmp/obj/pysdd_lib_libsdd-2.0_src_manager_interface.c.o /tmp/obj/pysdd_lib_libsdd-2.0_src_manager_manager.c.o /tmp/obj/pysdd_lib_libsdd-2.0_src_manager_stats.c.o /tmp/obj/pysdd_lib_libsdd-2.0_src_manager_variables.c.o /tmp/obj/pysdd_lib_libsdd-2.0_src_sdds_apply.c.o /tmp/obj/pysdd_lib_libsdd-2.0_src_sdds_bits.c.o /tmp/obj/pysdd_lib_libsdd-2.0_src_sdds_cardinality.c.o /tmp/obj/pysdd_lib_libsdd-2.0_src_sdds_condition.c.o /tmp/obj/pysdd_lib_libsdd-2.0_src_sdds_copy.c.o /tmp/obj/pysdd_lib_libsdd-2.0_src_sdds_count.c.o /tmp/obj/pysdd_lib_libsdd-2.0_src_sdds_essential_vars.c.o /tmp/obj/pysdd_lib_libsdd-2.0_src_sdds_exists.c.o /tmp/obj/pysdd_lib_libsdd-2.0_src_sdds_exists_multiple.c.o /tmp/obj/pysdd_lib_libsdd-2.0_src_sdds_exists_multiple_static.c.o /tmp/obj/pysdd_lib_libsdd-2.0_src_sdds_forall.c.o /tmp/obj/pysdd_lib_libsdd-2.0_src_sdds_io.c.o /tmp/obj/pysdd_lib_libsdd-2.0_src_sdds_model_count.c.o /tmp/obj/pysdd_lib_libsdd-2.0_src_sdds_rename_vars.c.o /tmp/obj/pysdd_lib_libsdd-2.0_src_sdds_size.c.o /tmp/obj/pysdd_lib_libsdd-2.0_src_sdds_wmc.c.o /tmp/obj/pysdd_lib_libsdd-2.0_src_util.c.o /tmp/obj/pysdd_lib_libsdd-2.0_src_verify.c.o /tmp/obj/pysdd_lib_libsdd-2.0_src_version.c.o /tmp/obj/pysdd_lib_libsdd-2.0_src_vtree_fragments_construction.c.o /tmp/obj/pysdd_lib_libsdd-2.0_src_vtree_fragments_moves.c.o /tmp/obj/pysdd_lib_libsdd-2.0_src_vtree_fragments_operations.c.o /tmp/obj/pysdd_lib_libsdd-2.0_src_vtree_operations_cartesian_product.c.o /tmp/obj/pysdd_lib_libsdd-2.0_src_vtree_operations_dissect.c.o /tmp/obj/pysdd_lib_libsdd-2.0_src_vtree_operations_limits.c.o /tmp/obj/pysdd_lib_libsdd-2.0_src_vtree_operations_op_left_rotate.c.o /tmp/obj/pysdd_lib_libsdd-2.0_src_vtree_operations_op_right_rotate.c.o /tmp/obj/pysdd_lib_libsdd-2.0_src_vtree_operations_op_swap.c.o /tmp/obj/pysdd_lib_libsdd-2.0_src_vtree_operations_rollback.c.o /tmp/obj/pysdd_lib_libsdd-2.0_src_vtree_operations_split.c.o /tmp/obj/pysdd_lib_libsdd-2.0_src_vtree_search_auto.c.o /tmp/obj/pysdd_lib_libsdd-2.0_src_vtree_search_search.c.o /tmp/obj/pysdd_lib_libsdd-2.0_src_vtree_search_state.c.o /tmp/obj/pysdd_lib_libsdd-2.0_src_vtrees_compare.c.o /tmp/obj/pysdd_lib_libsdd-2.0_src_vtrees_edit.c.o /tmp/obj/pysdd_lib_libsdd-2.0_src_vtrees_io.c.o /tmp/obj/pysdd_lib_libsdd-2.0_src_vtrees_maps.c.o /tmp/obj/pysdd_lib_libsdd-2.0_src_vtrees_moves.c.o /tmp/obj/pysdd_lib_libsdd-2.0_src_vtrees_static.c.o /tmp/obj/pysdd_lib_libsdd-2.0_src_vtrees_vtree.c.o
+pysdd/lib/sdd-2.0/lib/Linux/libsdd.a: current ar archive
+  Machine:                           AArch64
++ cp /tmp/libsdd.a pysdd/lib/sdd-2.0/lib/Linux/libsdd.a
++ file pysdd/lib/sdd-2.0/lib/Linux/libsdd.a
++ grep Machine
+++ ls /tmp/obj
+++ head -1
++ readelf -h /tmp/obj/pysdd_lib_libsdd-2.0_src_basic_computed.c.o
++ pip install --no-build-isolation .
++ tail -25
+Processing /tmp/sd/PySDD-0.2.11
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Requirement already satisfied: cython>=0.29.6 in /usr/local/lib/python3.12/dist-packages (from PySDD==0.2.11) (0.29.37)
+Building wheels for collected packages: PySDD
+  Building wheel for PySDD (pyproject.toml): started
+  Building wheel for PySDD (pyproject.toml): finished with status 'done'
+  Created wheel for PySDD: filename=pysdd-0.2.11-cp312-cp312-linux_aarch64.whl size=2564224 sha256=7f5eb50114b1b5f6b8fcc4177c903a5a00fe3b1a30f6e0c5f6f65ecb42de4cf0
+  Stored in directory: /root/.cache/pip/wheels/06/05/e1/5e65939f7fc3534827bad355d86d2bba601a32ee824d84040f
+Successfully built PySDD
+Installing collected packages: PySDD
+Successfully installed PySDD-0.2.11
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+install exit=0
++ echo 'install exit=0'
++ cd /
++ set +x
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ImportError: /usr/local/lib/python3.12/dist-packages/pysdd/sdd.cpython-312-aarch64-linux-gnu.so: undefined symbol: sdd_vtree_is_sub
+s3 copy identical
+Traceback (most recent call last):
+  File "/tmp/s3/s3_pysdd.py", line 13, in <module>
+    from pysdd.sdd import SddManager, Vtree
+ImportError: /usr/local/lib/python3.12/dist-packages/pysdd/sdd.cpython-312-aarch64-linux-gnu.so: undefined symbol: sdd_vtree_is_sub
+s3 exit=1

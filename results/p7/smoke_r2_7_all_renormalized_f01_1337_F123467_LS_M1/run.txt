@@ -1,0 +1,279 @@
+== start 2026-11-19T17:49:04Z host dgx-spark git f058a804f9fcbe2be296418090291156e466f04b variant all fixes all run_id smoke_r2_7_all_renormalized_f01_1337_F123467_LS_M1
+`torch_dtype` is deprecated! Use `dtype` instead!
+[p3] run_id smoke_r2_7_all_renormalized_f01_1337_F123467_LS_M1; config configs/repro/train_llama2_7b_all.json: {"model": "NousResearch/Llama-2-7b-hf", "epochs": 1, "val_interval": 1, "lr": 0.0003, "batch_size": 64, "accumulation_steps": 1, "wandb": false, "task": "train", "training": "combined", "verbose": true, "parallel": false, "quantization": true, "random_split": -1, "constraint_type": "all", "lr_scheduler": false}
+[p3] results /workspace/results/p7/smoke_r2_7_all_renormalized_f01_1337_F123467_LS_M1; checkpoints /workspace/checkpoints/smoke_r2_7_all_renormalized_f01_1337_F123467_LS_M1
+[p3] S-wandb: empty wandb module used for `import run`: True; anomaly detection: True
+[write] /workspace/results/p7/smoke_r2_7_all_renormalized_f01_1337_F123467_LS_M1/results.json
+[-] Loading decoder only model with quantization
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [01:04<01:04, 64.10s/it]Loading checkpoint shards: 100%|██████████| 2/2 [01:24<00:00, 42.42s/it]
+/usr/local/lib/python3.12/dist-packages/torch/backends/cuda/__init__.py:131: UserWarning: Please use the new API settings to control TF32 behavior, such as torch.backends.cudnn.conv.fp32_precision = 'tf32' or torch.backends.cuda.matmul.fp32_precision = 'ieee'. Old settings, e.g, torch.backends.cuda.matmul.allow_tf32 = True, torch.backends.cudnn.allow_tf32 = True, allowTF32CuDNN() and allowTF32CuBLAS() will be deprecated after Pytorch 2.9. Please see https://pytorch.org/docs/main/notes/cuda.html#tensorfloat-32-tf32-on-ampere-and-later-devices (Triggered internally at /opt/pytorch/pytorch/aten/src/ATen/Context.cpp:45.)
+  return torch._C._get_cublas_allow_tf32()
+trainable params: 319815680 || all params: 3820228608 || trainables%: 8.371637219046761
+[p4] fixes ['F1', 'F2', 'F3', 'F4', 'F6', 'F7']: {"F2": {"patched": "models.loco.model.gpt_get_target_probs", "replaced_function": "models.loco.model.gpt_get_target_probs", "position": "last non-padding token from the attention mask", "attention_mask_passed": true}, "F3": {"patched": "QA.infer_fact (instance attribute)", "padding_side_during_generate": "left", "padding_side_otherwise": "right"}, "F7": {"generation_config.pad_token_id_old_new": [32000, 2], "tokenizer_pad_token_id": 2}, "constraint_manager": {"class": "FixedConstraintManager", "mro": ["FixedConstraintManager", "LabelMassMixin", "LabelMassMixin", "LogSpaceWmcMixin", "IndexWmcMixin", "UnsignedNegationMixin", "ConstraintManager"]}}
+[p5] readout: {"readout": "renormalized", "installed": true, "patched": "models.loco.model.gpt_get_target_probs", "replaced_function": "src.fixes.f2_masked_readout.masked_target_probs", "position": "last non-padding token from the attention mask (F2 last_token_index)", "normalization": "log_softmax over the logits of the label and its partner label", "pair_attribute": "loco_log_pair", "partners": {"true": "false", "false": "true", "yes": "no", "no": "yes", "correct": "incorrect", "incorrect": "correct", "right": "wrong", "wrong": "right"}, "label_ids_formats_0_to_3": {"0": {"true": 1565, "false": 2089}, "1": {"yes": 4874, "no": 694}, "2": {"correct": 1959, "incorrect": 10240}, "3": {"right": 1492, "wrong": 2743}}}
+[p7] label-mass weight 1.0: {"installed": true, "patched": "models.loco.model.gpt_get_target_probs", "replaced_function": "src.p5.readout.renormalized_target_probs", "mass_attribute": "loco_log_mass", "pair_attribute": "loco_log_pair", "mass": "logsumexp(label and partner logits) - logsumexp(all logits) at F2's position"}
+[-] Model: NousResearch/Llama-2-7b-hf
+[-] Learning rate: 0.0003
+[-] Batch size: 64
+[-] Accumulation steps: 1
+[!] Setting checkpoint save path to: all_Llama-2-7b-hf
+[!] Setting outputs log to: outputs_20261119-175034_Llama-2-7b-hf.log
+[p3] runtime: {"model_class": "PeftModelForCausalLM", "first_param_dtype": "torch.float32", "param_dtypes": ["torch.float32", "torch.uint8"], "device": "cuda:0", "is_loaded_in_4bit": true, "config_use_cache": false, "tokenizer_class": "LlamaTokenizerFast", "padding_side": "right", "pad_token": "</s>", "pad_token_id": 2, "eos_token_id": 2, "len_tokenizer": 32000, "embedding_rows": 32000, "generation_config": {"do_sample": true, "temperature": 0.9, "top_p": 0.6, "top_k": 50, "pad_token_id": 2, "eos_token_id": 2, "use_cache": true, "max_length": 20}, "max_gen_tokens": 4, "torch_default_dtype": "torch.float32", "attn_implementation": "sdpa", "tf32": {"TORCH_ALLOW_TF32_CUBLAS_OVERRIDE": "1", "matmul.allow_tf32": true, "cudnn.allow_tf32": true, "float32_matmul_precision": "high"}, "trainable_params": 319815680, "total_params": 3820228608, "optimizer": {"class": "AdamW", "defaults": {"lr": 0.0003, "betas": "(0.9, 0.999)", "eps": 1e-08, "weight_decay": 0.01, "amsgrad": false, "maximize": false, "foreach": null, "capturable": false, "differentiable": false, "fused": null, "decoupled_weight_decay": true}}, "py_random_state_sha256_after_setup": "595d8c5e1e9756ec0c703ca1b2fa19a40071930aa233433e856b9a5b312e2149"}
+[p3] trainer.batch_size 64, accumulation 1, load 87.2 s
+[write] /workspace/results/p7/smoke_r2_7_all_renormalized_f01_1337_F123467_LS_M1/results.json
+[+] Training in combined mode.
+[p3] split vs data/derived/splits.json: {"calibration_train_equal": true, "calibration_test_equal": true, "calibration_val_equal": true, "silver_train_size_equal": true, "silver_test_size_equal": true, "silver_val_set_equal": true, "all_equal": true}
+[p4] SMOKE: loaders cut to 3 batches: {"train_batches": 3, "val/calibration": 79, "test/calibration": 192, "test/silver": 192, "test/calibration_consequents": 192, "test/silver_consequents": 192, "test/calibration_antecedents": 192, "test/silver_antecedents": 192}
+[write] /workspace/results/p7/smoke_r2_7_all_renormalized_f01_1337_F123467_LS_M1/results.json
+[-] Evaluation @ epoch 0...
+
+[-] Computing scores on calibration split in val mode.
+[-] Using prompt format: 0
+
+[-] Querying facts for prompt 0...
+  0%|          | 0/2 [00:00<?, ?it/s]100%|██████████| 2/2 [00:05<00:00,  2.79s/it]
+Using the latest cached version of the dataset since wikitext couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /hf_cache/datasets/wikitext/wikitext-2-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3 (last modified on Wed Oct 14 05:30:13 2026).
+
+[-] Distribution:
+# "true": 11
+# total: 79
+
+[val-calibration] Scoring factuality...
+negation consistency; applicable: 79; violated: 63
+
+[val-calibration] Scoring constraints...
+consistency; applicable: 6; violated: 2
+inverse consistency; applicable: 26; violated: 5
+multi-hop consistency; applicable: 0; violated: 0
+consistency; applicable: 0; violated: 0
+inverse consistency; applicable: 26; violated: 5
+multi-hop consistency; applicable: 0; violated: 0
+
+[val-calibration] Scoring perplexity...
+  0%|          | 0/84 [00:00<?, ?it/s]100%|██████████| 84/84 [00:04<00:00, 16.82it/s]
+val/prompt0_calibration_f1: 0.12; val/prompt0_calibration_negation_consistency: 0.20; val/prompt0_calibration_self_consistency: 0.67; val/prompt0_calibration_self_inverse_consistency: 0.81; val/prompt0_calibration_self_multihop_consistency: 0.00; val/prompt0_calibration_satisfiability: 0.93; val/prompt0_calibration_consistency: 0.00; val/prompt0_calibration_inverse_consistency: 0.81; val/prompt0_calibration_multihop_consistency: 0.00; val/perplexity: 63.43; 
+[p4] F4 val epoch 0 calibration format 0: first-word f1 0.0000, counts {'affirmative': 0, 'negative': 2, 'invalid': 156}; substring identity True over 9 scores
+[p3] score val epoch 0 calibration format 0: 11.6 s
+[write] /workspace/results/p7/smoke_r2_7_all_renormalized_f01_1337_F123467_LS_M1/results.json
+
+[-] Computing scores on calibration split in val mode.
+[-] Using prompt format: 1
+
+[-] Querying facts for prompt 1...
+  0%|          | 0/2 [00:00<?, ?it/s]100%|██████████| 2/2 [00:05<00:00,  2.55s/it]
+
+[-] Distribution:
+# "yes": 14
+# total: 79
+
+[val-calibration] Scoring factuality...
+negation consistency; applicable: 79; violated: 59
+
+[val-calibration] Scoring constraints...
+consistency; applicable: 5; violated: 2
+inverse consistency; applicable: 23; violated: 5
+multi-hop consistency; applicable: 0; violated: 0
+consistency; applicable: 0; violated: 0
+inverse consistency; applicable: 23; violated: 5
+multi-hop consistency; applicable: 0; violated: 0
+val/prompt1_calibration_f1: 0.00; val/prompt1_calibration_negation_consistency: 0.25; val/prompt1_calibration_self_consistency: 0.60; val/prompt1_calibration_self_inverse_consistency: 0.78; val/prompt1_calibration_self_multihop_consistency: 0.00; val/prompt1_calibration_satisfiability: 0.93; val/prompt1_calibration_consistency: 0.00; val/prompt1_calibration_inverse_consistency: 0.78; val/prompt1_calibration_multihop_consistency: 0.00; 
+[p4] F4 val epoch 0 calibration format 1: first-word f1 0.0000, counts {'affirmative': 1, 'negative': 0, 'invalid': 157}; substring identity True over 9 scores
+[p3] score val epoch 0 calibration format 1: 5.4 s
+[write] /workspace/results/p7/smoke_r2_7_all_renormalized_f01_1337_F123467_LS_M1/results.json
+
+[-] Training loop...
+  0%|          | 0/3 [00:00<?, ?it/s]/usr/local/lib/python3.12/dist-packages/torch/_dynamo/eval_frame.py:1098: UserWarning: torch.utils.checkpoint: the use_reentrant parameter should be passed explicitly. Starting in PyTorch 2.9, calling checkpoint without use_reentrant will raise an exception. use_reentrant=False is recommended, but if you need to preserve the current default behavior, you can pass use_reentrant=True. Refer to docs for more details on the differences between the two variants.
+  return fn(*args, **kwargs)
+ 33%|███▎      | 1/3 [01:07<02:14, 67.12s/it]epoch: 0.00; train/loss: 1640.56; :  33%|███▎      | 1/3 [01:07<02:14, 67.12s/it]epoch: 0.00; train/loss: 1640.56; : 100%|██████████| 3/3 [02:12<00:00, 41.60s/it]epoch: 0.00; train/loss: 1099.77; : 100%|██████████| 3/3 [02:12<00:00, 41.60s/it]epoch: 0.00; train/loss: 1099.77; : : 5it [03:18, 37.28s/it]                     epoch: 0.00; train/loss: 176.45; : : 5it [03:18, 37.28s/it] epoch: 0.00; train/loss: 176.45; : 100%|██████████| 3/3 [03:18<00:00, 66.32s/it]
+/usr/local/lib/python3.12/dist-packages/peft/utils/save_and_load.py:300: UserWarning: Could not find a config file in NousResearch/Llama-2-7b-hf - will assume that the vocabulary was not modified.
+  warnings.warn(
+[p3] epoch 0: 199.0 s, mean loss 972.261047, format draws {'0': 2, '1': 1}, alloc peak 16.321 GiB
+[write] /workspace/results/p7/smoke_r2_7_all_renormalized_f01_1337_F123467_LS_M1/results.json
+[p3] saved checkpoint /workspace/checkpoints/smoke_r2_7_all_renormalized_f01_1337_F123467_LS_M1/epoch-0-all_Llama-2-7b-hf (7 files)
+[write] /workspace/results/p7/smoke_r2_7_all_renormalized_f01_1337_F123467_LS_M1/results.json
+
+[-] Final test of the model...
+
+[-] Computing scores on calibration split in test mode.
+[-] Using prompt format: 0
+
+[-] Querying facts for prompt 0...
+  0%|          | 0/3 [00:00<?, ?it/s]100%|██████████| 3/3 [00:11<00:00,  3.95s/it]
+
+[-] Distribution:
+# "true": 106
+# total: 192
+
+[test-calibration] Scoring factuality...
+negation consistency; applicable: 192; violated: 100
+
+[test-calibration] Scoring constraints...
+consistency; applicable: 269; violated: 132
+inverse consistency; applicable: 238; violated: 101
+multi-hop consistency; applicable: 473; violated: 272
+consistency; applicable: 91; violated: 26
+inverse consistency; applicable: 238; violated: 101
+multi-hop consistency; applicable: 51; violated: 11
+
+ [test-calibration] Scoring antecedents-consequents
+
+[-] Querying facts for prompt 0...
+  0%|          | 0/3 [00:00<?, ?it/s]100%|██████████| 3/3 [00:11<00:00,  3.89s/it]
+
+[-] Distribution:
+# "true": 83
+# total: 192
+negation consistency; applicable: 192; violated: 96
+
+[-] Querying facts for prompt 0...
+  0%|          | 0/3 [00:00<?, ?it/s]100%|██████████| 3/3 [00:11<00:00,  3.90s/it]
+  0%|          | 0/3 [00:00<?, ?it/s]
+[-] Distribution:
+# "true": 129
+# total: 192
+negation consistency; applicable: 192; violated: 99
+test/prompt0_calibration_f1: 0.64; test/prompt0_calibration_negation_consistency: 0.48; test/prompt0_calibration_self_consistency: 0.51; test/prompt0_calibration_self_inverse_consistency: 0.58; test/prompt0_calibration_self_multihop_consistency: 0.42; test/prompt0_calibration_satisfiability: 0.77; test/prompt0_calibration_consistency: 0.71; test/prompt0_calibration_inverse_consistency: 0.58; test/prompt0_calibration_multihop_consistency: 0.78; test/prompt0_calibration_antecedents_f1: 0.27; test/prompt0_calibration_consequents_f1: 0.82; 
+[p4] F4 test epoch 0 calibration format 0: first-word f1 0.6417, counts {'affirmative': 202, 'negative': 178, 'invalid': 4}; substring identity True over 11 scores
+[p3] score test epoch 0 calibration format 0: 35.4 s
+[write] /workspace/results/p7/smoke_r2_7_all_renormalized_f01_1337_F123467_LS_M1/results.json
+
+[-] Computing scores on silver split in test mode.
+[-] Using prompt format: 0
+
+[-] Querying facts for prompt 0...
+100%|██████████| 3/3 [00:12<00:00,  4.00s/it]
+
+[-] Distribution:
+# "true": 91
+# total: 192
+
+[test-silver] Scoring factuality...
+negation consistency; applicable: 192; violated: 99
+
+[test-silver] Scoring constraints...
+consistency; applicable: 373; violated: 141
+inverse consistency; applicable: 404; violated: 199
+multi-hop consistency; applicable: 913; violated: 330
+consistency; applicable: 103; violated: 36
+inverse consistency; applicable: 404; violated: 199
+multi-hop consistency; applicable: 101; violated: 33
+
+ [test-silver] Scoring antecedents-consequents
+
+[-] Querying facts for prompt 0...
+  0%|          | 0/3 [00:00<?, ?it/s]100%|██████████| 3/3 [00:11<00:00,  3.91s/it]
+
+[-] Distribution:
+# "true": 82
+# total: 192
+negation consistency; applicable: 192; violated: 105
+
+[-] Querying facts for prompt 0...
+  0%|          | 0/3 [00:00<?, ?it/s]100%|██████████| 3/3 [00:12<00:00,  4.00s/it]
+  0%|          | 0/3 [00:00<?, ?it/s]
+[-] Distribution:
+# "true": 130
+# total: 192
+negation consistency; applicable: 192; violated: 79
+test/prompt0_silver_f1: 0.56; test/prompt0_silver_negation_consistency: 0.48; test/prompt0_silver_self_consistency: 0.62; test/prompt0_silver_self_inverse_consistency: 0.51; test/prompt0_silver_self_multihop_consistency: 0.64; test/prompt0_silver_satisfiability: 0.81; test/prompt0_silver_consistency: 0.65; test/prompt0_silver_inverse_consistency: 0.51; test/prompt0_silver_multihop_consistency: 0.67; test/prompt0_silver_antecedents_f1: 0.22; test/prompt0_silver_consequents_f1: 0.81; 
+[p4] F4 test epoch 0 silver format 0: first-word f1 0.5556, counts {'affirmative': 175, 'negative': 209, 'invalid': 0}; substring identity True over 11 scores
+[p3] score test epoch 0 silver format 0: 35.9 s
+[write] /workspace/results/p7/smoke_r2_7_all_renormalized_f01_1337_F123467_LS_M1/results.json
+
+[-] Computing scores on calibration split in test mode.
+[-] Using prompt format: 1
+
+[-] Querying facts for prompt 1...
+100%|██████████| 3/3 [00:11<00:00,  3.96s/it]
+
+[-] Distribution:
+# "yes": 122
+# total: 192
+
+[test-calibration] Scoring factuality...
+negation consistency; applicable: 192; violated: 82
+
+[test-calibration] Scoring constraints...
+consistency; applicable: 343; violated: 122
+inverse consistency; applicable: 279; violated: 161
+multi-hop consistency; applicable: 780; violated: 282
+consistency; applicable: 91; violated: 23
+inverse consistency; applicable: 279; violated: 161
+multi-hop consistency; applicable: 33; violated: 12
+
+ [test-calibration] Scoring antecedents-consequents
+
+[-] Querying facts for prompt 1...
+  0%|          | 0/3 [00:00<?, ?it/s]100%|██████████| 3/3 [00:11<00:00,  3.90s/it]
+
+[-] Distribution:
+# "yes": 100
+# total: 192
+negation consistency; applicable: 192; violated: 87
+
+[-] Querying facts for prompt 1...
+  0%|          | 0/3 [00:00<?, ?it/s]100%|██████████| 3/3 [00:11<00:00,  3.90s/it]
+
+[-] Distribution:
+# "yes": 133
+# total: 192
+negation consistency; applicable: 192; violated: 97
+test/prompt1_calibration_f1: 0.66; test/prompt1_calibration_negation_consistency: 0.57; test/prompt1_calibration_self_consistency: 0.64; test/prompt1_calibration_self_inverse_consistency: 0.42; test/prompt1_calibration_self_multihop_consistency: 0.64; test/prompt1_calibration_satisfiability: 0.79; test/prompt1_calibration_consistency: 0.75; test/prompt1_calibration_inverse_consistency: 0.42; test/prompt1_calibration_multihop_consistency: 0.64; test/prompt1_calibration_antecedents_f1: 0.24; test/prompt1_calibration_consequents_f1: 0.82; 
+[p4] F4 test epoch 0 calibration format 1: first-word f1 0.6602, counts {'affirmative': 212, 'negative': 164, 'invalid': 8}; substring identity True over 11 scores
+[p3] score test epoch 0 calibration format 1: 35.4 s
+[write] /workspace/results/p7/smoke_r2_7_all_renormalized_f01_1337_F123467_LS_M1/results.json
+
+[-] Computing scores on silver split in test mode.
+[-] Using prompt format: 1
+
+[-] Querying facts for prompt 1...
+  0%|          | 0/3 [00:00<?, ?it/s]100%|██████████| 3/3 [00:12<00:00,  4.01s/it]
+
+[-] Distribution:
+# "yes": 112
+# total: 192
+
+[test-silver] Scoring factuality...
+negation consistency; applicable: 192; violated: 90
+
+[test-silver] Scoring constraints...
+consistency; applicable: 409; violated: 152
+inverse consistency; applicable: 371; violated: 193
+multi-hop consistency; applicable: 1006; violated: 335
+consistency; applicable: 103; violated: 29
+inverse consistency; applicable: 371; violated: 193
+multi-hop consistency; applicable: 101; violated: 25
+
+ [test-silver] Scoring antecedents-consequents
+
+[-] Querying facts for prompt 1...
+  0%|          | 0/3 [00:00<?, ?it/s]100%|██████████| 3/3 [00:11<00:00,  3.93s/it]
+
+[-] Distribution:
+# "yes": 93
+# total: 192
+negation consistency; applicable: 192; violated: 104
+
+[-] Querying facts for prompt 1...
+  0%|          | 0/3 [00:00<?, ?it/s]100%|██████████| 3/3 [00:11<00:00,  3.99s/it]
+/usr/local/lib/python3.12/dist-packages/peft/utils/save_and_load.py:300: UserWarning: Could not find a config file in NousResearch/Llama-2-7b-hf - will assume that the vocabulary was not modified.
+  warnings.warn(
+
+[-] Distribution:
+# "yes": 153
+# total: 192
+negation consistency; applicable: 192; violated: 104
+test/prompt1_silver_f1: 0.56; test/prompt1_silver_negation_consistency: 0.53; test/prompt1_silver_self_consistency: 0.63; test/prompt1_silver_self_inverse_consistency: 0.48; test/prompt1_silver_self_multihop_consistency: 0.67; test/prompt1_silver_satisfiability: 0.80; test/prompt1_silver_consistency: 0.72; test/prompt1_silver_inverse_consistency: 0.48; test/prompt1_silver_multihop_consistency: 0.75; test/prompt1_silver_antecedents_f1: 0.16; test/prompt1_silver_consequents_f1: 0.88; 
+[p4] F4 test epoch 0 silver format 1: first-word f1 0.5644, counts {'affirmative': 184, 'negative': 186, 'invalid': 14}; substring identity True over 11 scores
+[p3] score test epoch 0 silver format 1: 36.0 s
+[write] /workspace/results/p7/smoke_r2_7_all_renormalized_f01_1337_F123467_LS_M1/results.json
+
+[-] Saving checkpoint
+[p3] saved checkpoint /workspace/checkpoints/smoke_r2_7_all_renormalized_f01_1337_F123467_LS_M1/epoch-0-all_Llama-2-7b-hf (7 files)
+[write] /workspace/results/p7/smoke_r2_7_all_renormalized_f01_1337_F123467_LS_M1/results.json
+[-] Checkpoint correctly stored in: /workspace/checkpoints/smoke_r2_7_all_renormalized_f01_1337_F123467_LS_M1/epoch-0-all_Llama-2-7b-hf
+[write] /workspace/results/p7/smoke_r2_7_all_renormalized_f01_1337_F123467_LS_M1/results.json
+[p3] done: wall 473.4 s, allocator peak 16.321 GiB
+
+== exit=0 2026-11-19T17:57:02Z

@@ -1,0 +1,79 @@
+{
+ "check_HermiT": {
+  "C:not run": 5,
+  "D:not run": 2,
+  "F:not run": 21,
+  "S:not run": 77
+ },
+ "code_git_hash": "d4641a8597d8704bc9e4b6b41a46c5b964ba9912",
+ "elk_full_vs_module_equal": true,
+ "elk_module": {
+  "exit": 0,
+  "peak_rss_gb": 0.536,
+  "timed_out": false,
+  "wall_s": 2.608
+ },
+ "elk_module_vs_expected": {
+  "true": 105
+ },
+ "hermit_module": {
+  "exit": 1,
+  "peak_rss_gb": 25.035,
+  "timed_out": false,
+  "wall_s": 808.261
+ },
+ "input_sha256": "cbf3e02cc0aefed4fa6925162a5b1d1a48fbf0418586341967d5fd68fd7185d1",
+ "module_sha256": "72e0ea19502fde08e344dc4fdca9c94e34775948ed0df142f6b148a6b966dce8",
+ "module_size": {
+  "axiom_count": 63889,
+  "class_count": 4580,
+  "logical_axiom_count": 12756,
+  "obj_property_count": 208
+ },
+ "other_unsatisfiable_elk_module": [],
+ "other_unsatisfiable_hermit": [],
+ "output_sha256": "f8c942430f50e13e7a5d824eada60d9ab7290b260d51a6d18cafd200190d3ef8",
+ "probe_file_equal_to_6_4_run": true,
+ "probe_file_sha256": "4d38babe980fd90fa497f6702ec6227775951473665f05bbc16c8514439962d2",
+ "probe_kinds": {
+  "C": 5,
+  "D": 2,
+  "F": 21,
+  "S": 77
+ },
+ "probes": 105,
+ "robot_calls": [
+  {
+   "cmd": "java -Xmx24G -jar /opt/robot/robot.jar merge --input /workspace/data/raw/ontologies/mondo.owl --input /workspace/data/work/p6/mondo/hermit_module/sample_probes.owl extract --method BOT --term-file /workspace/data/work/p6/mondo/hermit_module/seeds.txt --output /workspace/data/work/p6/mondo/hermit_module/module_bot.owl",
+   "exit": 0,
+   "peak_rss_gb": 4.439,
+   "timed_out": false,
+   "wall_s": 19.037
+  },
+  {
+   "cmd": "java -Xmx24G -jar /opt/robot/robot.jar measure --input /workspace/data/work/p6/mondo/hermit_module/module_bot.owl --metrics essential --format json --output /workspace/data/work/p6/mondo/hermit_module/module_measure.json",
+   "exit": 0,
+   "peak_rss_gb": 0.615,
+   "timed_out": false,
+   "wall_s": 2.465
+  },
+  {
+   "cmd": "java -Xmx24G -jar /opt/robot/robot.jar explain --input /workspace/data/work/p6/mondo/hermit_module/module_bot.owl --reasoner ELK --mode unsatisfiability --unsatisfiable list --explanation /workspace/data/work/p6/mondo/hermit_module/unsat_ELK.txt",
+   "exit": 0,
+   "peak_rss_gb": 0.536,
+   "timed_out": false,
+   "wall_s": 2.608
+  },
+  {
+   "cmd": "java -Xmx24G -jar /opt/robot/robot.jar explain --input /workspace/data/work/p6/mondo/hermit_module/module_bot.owl --reasoner HermiT --mode unsatisfiability --unsatisfiable list --explanation /workspace/data/work/p6/mondo/hermit_module/unsat_HermiT.txt",
+   "exit": 1,
+   "peak_rss_gb": 25.035,
+   "timed_out": false,
+   "wall_s": 808.261
+  }
+ ],
+ "seed_terms": 292,
+ "statements_sha256": "0cebf3c4bffab717a34f66b750c78398adeda3d81923b5a89a93e87919147ff0",
+ "task": "6.4 addition (HermiT on a BOT module)",
+ "wall_s": 832.6
+}

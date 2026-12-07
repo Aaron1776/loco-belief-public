@@ -1,0 +1,2169 @@
+{
+  "run_id": "5.1_readout_sanity",
+  "phase": "5",
+  "check": "5.1-gpu-readout-sanity",
+  "variant": null,
+  "readout": "published (F2) and renormalized, forward only",
+  "fixes": [
+    "F2"
+  ],
+  "train_format": null,
+  "seed": 1337,
+  "config_path": "configs/repro/train_llama2_7b_implication.json",
+  "code_git_hash": "57b6994b34f57fc83e441966e2f163f6173d522d",
+  "upstream_commit": "e3fe10231a7a80308a4924050fb9c5eb6608f4fe",
+  "env_lock": "env/lock-spark.txt",
+  "machine": "dgx-spark",
+  "slurm": null,
+  "model": "NousResearch/Llama-2-7b-hf",
+  "model_revision": "8efe6c9b93655b934e27bd9981e3ec13e55aee9d",
+  "versions": {
+    "python": "3.12.3",
+    "torch": "2.10.0a0+b558c986e8.nv25.11",
+    "transformers": "4.57.6",
+    "tokenizers": "0.22.1",
+    "bitsandbytes": "0.50.2",
+    "peft": "0.21.0",
+    "accelerate": "1.15.0",
+    "huggingface_hub": "0.36.2",
+    "pysdd": "1.0.6"
+  },
+  "wall_time_s": 101.9,
+  "peak_mem_gb": 6.154,
+  "eval": {},
+  "mode": "eval, torch.no_grad",
+  "reference_run": "results/p4/4_implication_published_f01_1337_F123467_r2/results.json",
+  "shims": {
+    "S-wandb": true,
+    "S-gen-pad": {
+      "applied": true,
+      "pad_token_id_old_new": [
+        32000,
+        2
+      ]
+    }
+  },
+  "padding_side": "right",
+  "pad_token_id": 2,
+  "split_check": {
+    "calibration_train_equal": true,
+    "calibration_test_equal": true,
+    "calibration_val_equal": true,
+    "silver_train_size_equal": true,
+    "silver_test_size_equal": true,
+    "silver_val_set_equal": true,
+    "all_equal": true
+  },
+  "python_state_after_setup_equals_recorded": true,
+  "input_reconstruction": {
+    "reference_run": "4_implication_published_f01_1337_F123467_r2",
+    "epoch": 0,
+    "epochs": {
+      "0": {
+        "torch_seed_draws_to_reach_recorded_state": 44,
+        "python_state_equals_recorded": true
+      }
+    },
+    "verified": true,
+    "loader_wrapped_in": "tqdm.asyncio.tqdm_asyncio"
+  },
+  "batch_format": 0,
+  "labels": [
+    "true",
+    "false"
+  ],
+  "gathered_ids": [
+    1565,
+    2089
+  ],
+  "lists": {
+    "antecedent": {
+      "rows": [
+        {
+          "row": 0,
+          "n_pad": 4,
+          "published": 0.002821924863383174,
+          "renormalized": 0.6358745694160461,
+          "renormalized_partner": 0.36412546038627625,
+          "sum": 1.0000000298023224
+        },
+        {
+          "row": 1,
+          "n_pad": 5,
+          "published": 0.0040351105853915215,
+          "renormalized": 0.6864022612571716,
+          "renormalized_partner": 0.313597708940506,
+          "sum": 0.9999999701976776
+        },
+        {
+          "row": 2,
+          "n_pad": 2,
+          "published": 0.0011490751057863235,
+          "renormalized": 0.6879637837409973,
+          "renormalized_partner": 0.3120361566543579,
+          "sum": 0.9999999403953552
+        },
+        {
+          "row": 3,
+          "n_pad": 5,
+          "published": 0.003680094610899687,
+          "renormalized": 0.723229169845581,
+          "renormalized_partner": 0.2767708897590637,
+          "sum": 1.0000000596046448
+        },
+        {
+          "row": 4,
+          "n_pad": 3,
+          "published": 0.004260892979800701,
+          "renormalized": 0.5138921141624451,
+          "renormalized_partner": 0.48610779643058777,
+          "sum": 0.9999999105930328
+        },
+        {
+          "row": 5,
+          "n_pad": 5,
+          "published": 0.003416901919990778,
+          "renormalized": 0.6745123267173767,
+          "renormalized_partner": 0.3254876732826233,
+          "sum": 1.0
+        },
+        {
+          "row": 6,
+          "n_pad": 5,
+          "published": 0.0015414321096614003,
+          "renormalized": 0.7197043299674988,
+          "renormalized_partner": 0.2802957594394684,
+          "sum": 1.0000000894069672
+        },
+        {
+          "row": 7,
+          "n_pad": 5,
+          "published": 0.0042412783950567245,
+          "renormalized": 0.6924074292182922,
+          "renormalized_partner": 0.3075925409793854,
+          "sum": 0.9999999701976776
+        },
+        {
+          "row": 8,
+          "n_pad": 4,
+          "published": 0.003703959286212921,
+          "renormalized": 0.6338512897491455,
+          "renormalized_partner": 0.3661487400531769,
+          "sum": 1.0000000298023224
+        },
+        {
+          "row": 9,
+          "n_pad": 4,
+          "published": 0.004276185762137175,
+          "renormalized": 0.6967179775238037,
+          "renormalized_partner": 0.3032820224761963,
+          "sum": 1.0
+        },
+        {
+          "row": 10,
+          "n_pad": 2,
+          "published": 0.0019190591992810369,
+          "renormalized": 0.5931424498558044,
+          "renormalized_partner": 0.4068576395511627,
+          "sum": 1.0000000894069672
+        },
+        {
+          "row": 11,
+          "n_pad": 4,
+          "published": 0.0027435452211648226,
+          "renormalized": 0.6862447261810303,
+          "renormalized_partner": 0.31375518441200256,
+          "sum": 0.9999999105930328
+        },
+        {
+          "row": 12,
+          "n_pad": 4,
+          "published": 0.0038917965721338987,
+          "renormalized": 0.6518770456314087,
+          "renormalized_partner": 0.34812289476394653,
+          "sum": 0.9999999403953552
+        },
+        {
+          "row": 13,
+          "n_pad": 3,
+          "published": 0.0018193192081525922,
+          "renormalized": 0.6880959868431091,
+          "renormalized_partner": 0.3119039237499237,
+          "sum": 0.9999999105930328
+        },
+        {
+          "row": 14,
+          "n_pad": 4,
+          "published": 0.004501585848629475,
+          "renormalized": 0.7272990345954895,
+          "renormalized_partner": 0.2727010250091553,
+          "sum": 1.0000000596046448
+        },
+        {
+          "row": 15,
+          "n_pad": 4,
+          "published": 0.001869965111836791,
+          "renormalized": 0.6115831732749939,
+          "renormalized_partner": 0.3884168267250061,
+          "sum": 1.0
+        },
+        {
+          "row": 16,
+          "n_pad": 5,
+          "published": 0.0029912928584963083,
+          "renormalized": 0.7209756970405579,
+          "renormalized_partner": 0.27902430295944214,
+          "sum": 1.0
+        },
+        {
+          "row": 17,
+          "n_pad": 2,
+          "published": 0.003040697891265154,
+          "renormalized": 0.6720507740974426,
+          "renormalized_partner": 0.32794928550720215,
+          "sum": 1.0000000596046448
+        },
+        {
+          "row": 18,
+          "n_pad": 3,
+          "published": 0.003279121359810233,
+          "renormalized": 0.636277437210083,
+          "renormalized_partner": 0.36372262239456177,
+          "sum": 1.0000000596046448
+        },
+        {
+          "row": 19,
+          "n_pad": 4,
+          "published": 0.006503439508378506,
+          "renormalized": 0.6030107736587524,
+          "renormalized_partner": 0.39698922634124756,
+          "sum": 1.0
+        },
+        {
+          "row": 20,
+          "n_pad": 4,
+          "published": 0.0028656094800680876,
+          "renormalized": 0.6772026419639587,
+          "renormalized_partner": 0.32279735803604126,
+          "sum": 1.0
+        },
+        {
+          "row": 21,
+          "n_pad": 4,
+          "published": 0.0034715826623141766,
+          "renormalized": 0.6337394714355469,
+          "renormalized_partner": 0.36626049876213074,
+          "sum": 0.9999999701976776
+        },
+        {
+          "row": 22,
+          "n_pad": 4,
+          "published": 0.0006326758302748203,
+          "renormalized": 0.6383752822875977,
+          "renormalized_partner": 0.36162474751472473,
+          "sum": 1.0000000298023224
+        },
+        {
+          "row": 23,
+          "n_pad": 4,
+          "published": 0.005842018406838179,
+          "renormalized": 0.6025819182395935,
+          "renormalized_partner": 0.3974180221557617,
+          "sum": 0.9999999403953552
+        },
+        {
+          "row": 24,
+          "n_pad": 5,
+          "published": 0.0031709810718894005,
+          "renormalized": 0.6127368211746216,
+          "renormalized_partner": 0.3872632384300232,
+          "sum": 1.0000000596046448
+        },
+        {
+          "row": 25,
+          "n_pad": 3,
+          "published": 0.002966278465464711,
+          "renormalized": 0.6791009306907654,
+          "renormalized_partner": 0.32089897990226746,
+          "sum": 0.9999999105930328
+        },
+        {
+          "row": 26,
+          "n_pad": 5,
+          "published": 0.0006175258895382285,
+          "renormalized": 0.705443263053894,
+          "renormalized_partner": 0.2945566773414612,
+          "sum": 0.9999999403953552
+        },
+        {
+          "row": 27,
+          "n_pad": 4,
+          "published": 0.0025868555530905724,
+          "renormalized": 0.5921876430511475,
+          "renormalized_partner": 0.40781235694885254,
+          "sum": 1.0
+        },
+        {
+          "row": 28,
+          "n_pad": 5,
+          "published": 0.004320609383285046,
+          "renormalized": 0.7125805616378784,
+          "renormalized_partner": 0.2874194383621216,
+          "sum": 1.0
+        },
+        {
+          "row": 29,
+          "n_pad": 4,
+          "published": 0.002272977028042078,
+          "renormalized": 0.6436627507209778,
+          "renormalized_partner": 0.3563373386859894,
+          "sum": 1.0000000894069672
+        },
+        {
+          "row": 30,
+          "n_pad": 4,
+          "published": 0.0001563453406561166,
+          "renormalized": 0.7781855463981628,
+          "renormalized_partner": 0.22181446850299835,
+          "sum": 1.0000000149011612
+        },
+        {
+          "row": 31,
+          "n_pad": 4,
+          "published": 0.005003663245588541,
+          "renormalized": 0.6441764235496521,
+          "renormalized_partner": 0.35582369565963745,
+          "sum": 1.0000001192092896
+        },
+        {
+          "row": 32,
+          "n_pad": 3,
+          "published": 0.002517704851925373,
+          "renormalized": 0.7392948269844055,
+          "renormalized_partner": 0.2607051134109497,
+          "sum": 0.9999999403953552
+        },
+        {
+          "row": 33,
+          "n_pad": 2,
+          "published": 0.003546197200194001,
+          "renormalized": 0.6270201206207275,
+          "renormalized_partner": 0.37297990918159485,
+          "sum": 1.0000000298023224
+        },
+        {
+          "row": 34,
+          "n_pad": 4,
+          "published": 0.0019260774133726954,
+          "renormalized": 0.6498920321464539,
+          "renormalized_partner": 0.35010796785354614,
+          "sum": 1.0
+        },
+        {
+          "row": 35,
+          "n_pad": 3,
+          "published": 0.0027371870819479227,
+          "renormalized": 0.5841442346572876,
+          "renormalized_partner": 0.4158557951450348,
+          "sum": 1.0000000298023224
+        },
+        {
+          "row": 36,
+          "n_pad": 4,
+          "published": 0.003836318152025342,
+          "renormalized": 0.5785265564918518,
+          "renormalized_partner": 0.4214734435081482,
+          "sum": 1.0
+        },
+        {
+          "row": 37,
+          "n_pad": 3,
+          "published": 0.0006765228463336825,
+          "renormalized": 0.6760370135307312,
+          "renormalized_partner": 0.3239629864692688,
+          "sum": 1.0
+        },
+        {
+          "row": 38,
+          "n_pad": 4,
+          "published": 0.0015918718418106437,
+          "renormalized": 0.6168864369392395,
+          "renormalized_partner": 0.3831135332584381,
+          "sum": 0.9999999701976776
+        },
+        {
+          "row": 39,
+          "n_pad": 3,
+          "published": 0.0028617125935852528,
+          "renormalized": 0.6036701202392578,
+          "renormalized_partner": 0.3963298797607422,
+          "sum": 1.0
+        },
+        {
+          "row": 40,
+          "n_pad": 3,
+          "published": 0.003239463083446026,
+          "renormalized": 0.5979887843132019,
+          "renormalized_partner": 0.40201127529144287,
+          "sum": 1.0000000596046448
+        },
+        {
+          "row": 41,
+          "n_pad": 4,
+          "published": 0.0037699604872614145,
+          "renormalized": 0.6635562777519226,
+          "renormalized_partner": 0.3364436626434326,
+          "sum": 0.9999999403953552
+        },
+        {
+          "row": 42,
+          "n_pad": 4,
+          "published": 0.001816686475649476,
+          "renormalized": 0.6760268211364746,
+          "renormalized_partner": 0.3239732086658478,
+          "sum": 1.0000000298023224
+        },
+        {
+          "row": 43,
+          "n_pad": 2,
+          "published": 0.0016392178367823362,
+          "renormalized": 0.6003196835517883,
+          "renormalized_partner": 0.3996802866458893,
+          "sum": 0.9999999701976776
+        },
+        {
+          "row": 44,
+          "n_pad": 5,
+          "published": 0.004272329621016979,
+          "renormalized": 0.6459532976150513,
+          "renormalized_partner": 0.3540467321872711,
+          "sum": 1.0000000298023224
+        },
+        {
+          "row": 45,
+          "n_pad": 5,
+          "published": 0.004186206962913275,
+          "renormalized": 0.5819076299667358,
+          "renormalized_partner": 0.4180923402309418,
+          "sum": 0.9999999701976776
+        },
+        {
+          "row": 46,
+          "n_pad": 3,
+          "published": 0.0023197559639811516,
+          "renormalized": 0.6666440963745117,
+          "renormalized_partner": 0.3333559036254883,
+          "sum": 1.0
+        },
+        {
+          "row": 47,
+          "n_pad": 4,
+          "published": 0.0009769974276423454,
+          "renormalized": 0.6561182141304016,
+          "renormalized_partner": 0.34388184547424316,
+          "sum": 1.0000000596046448
+        },
+        {
+          "row": 48,
+          "n_pad": 6,
+          "published": 0.004752488806843758,
+          "renormalized": 0.7063020467758179,
+          "renormalized_partner": 0.2936979830265045,
+          "sum": 1.0000000298023224
+        },
+        {
+          "row": 49,
+          "n_pad": 2,
+          "published": 0.0032572373747825623,
+          "renormalized": 0.5369778871536255,
+          "renormalized_partner": 0.4630222022533417,
+          "sum": 1.0000000894069672
+        },
+        {
+          "row": 50,
+          "n_pad": 4,
+          "published": 0.0038917965721338987,
+          "renormalized": 0.6518770456314087,
+          "renormalized_partner": 0.34812289476394653,
+          "sum": 0.9999999403953552
+        },
+        {
+          "row": 51,
+          "n_pad": 4,
+          "published": 0.0016441290499642491,
+          "renormalized": 0.7881342768669128,
+          "renormalized_partner": 0.21186567842960358,
+          "sum": 0.9999999552965164
+        },
+        {
+          "row": 52,
+          "n_pad": 5,
+          "published": 0.0029495391063392162,
+          "renormalized": 0.7011038661003113,
+          "renormalized_partner": 0.29889610409736633,
+          "sum": 0.9999999701976776
+        },
+        {
+          "row": 53,
+          "n_pad": 5,
+          "published": 0.0032142898999154568,
+          "renormalized": 0.8252738118171692,
+          "renormalized_partner": 0.174726203083992,
+          "sum": 1.0000000149011612
+        },
+        {
+          "row": 54,
+          "n_pad": 4,
+          "published": 0.0031220659147948027,
+          "renormalized": 0.6327438950538635,
+          "renormalized_partner": 0.3672561049461365,
+          "sum": 1.0
+        },
+        {
+          "row": 55,
+          "n_pad": 4,
+          "published": 0.0041363355703651905,
+          "renormalized": 0.6842160224914551,
+          "renormalized_partner": 0.3157840073108673,
+          "sum": 1.0000000298023224
+        },
+        {
+          "row": 56,
+          "n_pad": 2,
+          "published": 0.0012309664161875844,
+          "renormalized": 0.7127161026000977,
+          "renormalized_partner": 0.28728389739990234,
+          "sum": 1.0
+        },
+        {
+          "row": 57,
+          "n_pad": 2,
+          "published": 0.0022194557823240757,
+          "renormalized": 0.6525351405143738,
+          "renormalized_partner": 0.3474648892879486,
+          "sum": 1.0000000298023224
+        },
+        {
+          "row": 58,
+          "n_pad": 5,
+          "published": 0.000914936070330441,
+          "renormalized": 0.6212449669837952,
+          "renormalized_partner": 0.37875500321388245,
+          "sum": 0.9999999701976776
+        },
+        {
+          "row": 59,
+          "n_pad": 0,
+          "published": 0.001662577036768198,
+          "renormalized": 0.5503961443901062,
+          "renormalized_partner": 0.4496038556098938,
+          "sum": 1.0
+        },
+        {
+          "row": 60,
+          "n_pad": 3,
+          "published": 0.0032171302009373903,
+          "renormalized": 0.6585427522659302,
+          "renormalized_partner": 0.3414572775363922,
+          "sum": 1.0000000298023224
+        },
+        {
+          "row": 61,
+          "n_pad": 3,
+          "published": 0.00316393724642694,
+          "renormalized": 0.6028692126274109,
+          "renormalized_partner": 0.3971307575702667,
+          "sum": 0.9999999701976776
+        },
+        {
+          "row": 62,
+          "n_pad": 4,
+          "published": 0.0032578015234321356,
+          "renormalized": 0.6858989000320435,
+          "renormalized_partner": 0.31410107016563416,
+          "sum": 0.9999999701976776
+        },
+        {
+          "row": 63,
+          "n_pad": 4,
+          "published": 0.0014334177831187844,
+          "renormalized": 0.6939179301261902,
+          "renormalized_partner": 0.3060820698738098,
+          "sum": 1.0
+        }
+      ],
+      "summary": {
+        "n": 64,
+        "max_abs_sum_minus_1": 1.1920928955078125e-07,
+        "median_published": 0.003040697891265154,
+        "median_renormalized": 0.6561182141304016
+      }
+    },
+    "consequent": {
+      "rows": [
+        {
+          "row": 0,
+          "n_pad": 8,
+          "published": 0.0011601309524849057,
+          "renormalized": 0.6829338073730469,
+          "renormalized_partner": 0.3170661926269531,
+          "sum": 1.0
+        },
+        {
+          "row": 1,
+          "n_pad": 7,
+          "published": 0.0017262944020330906,
+          "renormalized": 0.7625592947006226,
+          "renormalized_partner": 0.23744070529937744,
+          "sum": 1.0
+        },
+        {
+          "row": 2,
+          "n_pad": 8,
+          "published": 0.001890478190034628,
+          "renormalized": 0.6062314510345459,
+          "renormalized_partner": 0.3937685787677765,
+          "sum": 1.0000000298023224
+        },
+        {
+          "row": 3,
+          "n_pad": 7,
+          "published": 0.003148162504658103,
+          "renormalized": 0.7409591674804688,
+          "renormalized_partner": 0.25904086232185364,
+          "sum": 1.0000000298023224
+        },
+        {
+          "row": 4,
+          "n_pad": 6,
+          "published": 0.0018467040499672294,
+          "renormalized": 0.7130148410797119,
+          "renormalized_partner": 0.28698524832725525,
+          "sum": 1.0000000894069672
+        },
+        {
+          "row": 5,
+          "n_pad": 9,
+          "published": 0.0030116047710180283,
+          "renormalized": 0.668967068195343,
+          "renormalized_partner": 0.331032931804657,
+          "sum": 1.0
+        },
+        {
+          "row": 6,
+          "n_pad": 6,
+          "published": 0.0019307186594232917,
+          "renormalized": 0.6670313477516174,
+          "renormalized_partner": 0.3329685628414154,
+          "sum": 0.9999999105930328
+        },
+        {
+          "row": 7,
+          "n_pad": 9,
+          "published": 0.0046789138577878475,
+          "renormalized": 0.6065858602523804,
+          "renormalized_partner": 0.39341413974761963,
+          "sum": 1.0
+        },
+        {
+          "row": 8,
+          "n_pad": 7,
+          "published": 0.0006921973545104265,
+          "renormalized": 0.7105671763420105,
+          "renormalized_partner": 0.2894328832626343,
+          "sum": 1.0000000596046448
+        },
+        {
+          "row": 9,
+          "n_pad": 8,
+          "published": 0.0030364077538251877,
+          "renormalized": 0.6896914839744568,
+          "renormalized_partner": 0.3103085160255432,
+          "sum": 1.0
+        },
+        {
+          "row": 10,
+          "n_pad": 5,
+          "published": 0.0003865729959215969,
+          "renormalized": 0.7084450721740723,
+          "renormalized_partner": 0.2915549576282501,
+          "sum": 1.0000000298023224
+        },
+        {
+          "row": 11,
+          "n_pad": 8,
+          "published": 0.0035077750217169523,
+          "renormalized": 0.7547399401664734,
+          "renormalized_partner": 0.2452601045370102,
+          "sum": 1.0000000447034836
+        },
+        {
+          "row": 12,
+          "n_pad": 10,
+          "published": 0.004453085828572512,
+          "renormalized": 0.7311235666275024,
+          "renormalized_partner": 0.268876314163208,
+          "sum": 0.9999998807907104
+        },
+        {
+          "row": 13,
+          "n_pad": 7,
+          "published": 0.0011395799228921533,
+          "renormalized": 0.6899096965789795,
+          "renormalized_partner": 0.3100903630256653,
+          "sum": 1.0000000596046448
+        },
+        {
+          "row": 14,
+          "n_pad": 9,
+          "published": 0.004719587508589029,
+          "renormalized": 0.737516462802887,
+          "renormalized_partner": 0.26248350739479065,
+          "sum": 0.9999999701976776
+        },
+        {
+          "row": 15,
+          "n_pad": 6,
+          "published": 0.001067250850610435,
+          "renormalized": 0.6902524828910828,
+          "renormalized_partner": 0.30974748730659485,
+          "sum": 0.9999999701976776
+        },
+        {
+          "row": 16,
+          "n_pad": 7,
+          "published": 0.002839895896613598,
+          "renormalized": 0.7270632982254028,
+          "renormalized_partner": 0.27293670177459717,
+          "sum": 1.0
+        },
+        {
+          "row": 17,
+          "n_pad": 4,
+          "published": 0.00017655671399552375,
+          "renormalized": 0.7336920499801636,
+          "renormalized_partner": 0.26630786061286926,
+          "sum": 0.9999999105930328
+        },
+        {
+          "row": 18,
+          "n_pad": 8,
+          "published": 0.0027435452211648226,
+          "renormalized": 0.6862447261810303,
+          "renormalized_partner": 0.31375518441200256,
+          "sum": 0.9999999105930328
+        },
+        {
+          "row": 19,
+          "n_pad": 7,
+          "published": 0.00438014417886734,
+          "renormalized": 0.6547035574913025,
+          "renormalized_partner": 0.3452964723110199,
+          "sum": 1.0000000298023224
+        },
+        {
+          "row": 20,
+          "n_pad": 6,
+          "published": 0.0024719927459955215,
+          "renormalized": 0.7212731838226318,
+          "renormalized_partner": 0.27872681617736816,
+          "sum": 1.0
+        },
+        {
+          "row": 21,
+          "n_pad": 6,
+          "published": 0.0019253022037446499,
+          "renormalized": 0.7807530760765076,
+          "renormalized_partner": 0.21924687922000885,
+          "sum": 0.9999999552965164
+        },
+        {
+          "row": 22,
+          "n_pad": 8,
+          "published": 0.003154379315674305,
+          "renormalized": 0.6396307945251465,
+          "renormalized_partner": 0.3603692650794983,
+          "sum": 1.0000000596046448
+        },
+        {
+          "row": 23,
+          "n_pad": 6,
+          "published": 0.003361375303938985,
+          "renormalized": 0.7198912501335144,
+          "renormalized_partner": 0.28010880947113037,
+          "sum": 1.0000000596046448
+        },
+        {
+          "row": 24,
+          "n_pad": 9,
+          "published": 0.0006570969126187265,
+          "renormalized": 0.6773220896720886,
+          "renormalized_partner": 0.3226779103279114,
+          "sum": 1.0
+        },
+        {
+          "row": 25,
+          "n_pad": 7,
+          "published": 0.0015789000317454338,
+          "renormalized": 0.6882547736167908,
+          "renormalized_partner": 0.31174513697624207,
+          "sum": 0.9999999105930328
+        },
+        {
+          "row": 26,
+          "n_pad": 8,
+          "published": 0.0010771919041872025,
+          "renormalized": 0.7365074157714844,
+          "renormalized_partner": 0.263492614030838,
+          "sum": 1.0000000298023224
+        },
+        {
+          "row": 27,
+          "n_pad": 0,
+          "published": 0.00046327034942805767,
+          "renormalized": 0.6300229430198669,
+          "renormalized_partner": 0.36997705698013306,
+          "sum": 1.0
+        },
+        {
+          "row": 28,
+          "n_pad": 9,
+          "published": 0.0006598838372156024,
+          "renormalized": 0.7579483389854431,
+          "renormalized_partner": 0.2420516312122345,
+          "sum": 0.9999999701976776
+        },
+        {
+          "row": 29,
+          "n_pad": 8,
+          "published": 0.0035832268185913563,
+          "renormalized": 0.6360646486282349,
+          "renormalized_partner": 0.3639354109764099,
+          "sum": 1.0000000596046448
+        },
+        {
+          "row": 30,
+          "n_pad": 5,
+          "published": 0.0005237749428488314,
+          "renormalized": 0.6858580112457275,
+          "renormalized_partner": 0.31414198875427246,
+          "sum": 1.0
+        },
+        {
+          "row": 31,
+          "n_pad": 8,
+          "published": 0.005894109141081572,
+          "renormalized": 0.6669345498085022,
+          "renormalized_partner": 0.333065390586853,
+          "sum": 0.9999999403953552
+        },
+        {
+          "row": 32,
+          "n_pad": 4,
+          "published": 0.0015703873941674829,
+          "renormalized": 0.7127965688705444,
+          "renormalized_partner": 0.28720346093177795,
+          "sum": 1.0000000298023224
+        },
+        {
+          "row": 33,
+          "n_pad": 6,
+          "published": 0.0020688450895249844,
+          "renormalized": 0.7335463762283325,
+          "renormalized_partner": 0.2664536237716675,
+          "sum": 1.0
+        },
+        {
+          "row": 34,
+          "n_pad": 5,
+          "published": 0.0008102194406092167,
+          "renormalized": 0.6946929693222046,
+          "renormalized_partner": 0.305307000875473,
+          "sum": 0.9999999701976776
+        },
+        {
+          "row": 35,
+          "n_pad": 6,
+          "published": 0.001894065528176725,
+          "renormalized": 0.728576123714447,
+          "renormalized_partner": 0.2714238464832306,
+          "sum": 0.9999999701976776
+        },
+        {
+          "row": 36,
+          "n_pad": 7,
+          "published": 0.002514650346711278,
+          "renormalized": 0.7272165417671204,
+          "renormalized_partner": 0.27278345823287964,
+          "sum": 1.0
+        },
+        {
+          "row": 37,
+          "n_pad": 4,
+          "published": 0.00035909676807932556,
+          "renormalized": 0.5765068531036377,
+          "renormalized_partner": 0.4234932065010071,
+          "sum": 1.0000000596046448
+        },
+        {
+          "row": 38,
+          "n_pad": 7,
+          "published": 0.001814110204577446,
+          "renormalized": 0.6499588489532471,
+          "renormalized_partner": 0.35004115104675293,
+          "sum": 1.0
+        },
+        {
+          "row": 39,
+          "n_pad": 6,
+          "published": 0.0009834716329351068,
+          "renormalized": 0.7110254764556885,
+          "renormalized_partner": 0.2889745235443115,
+          "sum": 1.0
+        },
+        {
+          "row": 40,
+          "n_pad": 5,
+          "published": 0.0005600155564025044,
+          "renormalized": 0.7348083853721619,
+          "renormalized_partner": 0.26519155502319336,
+          "sum": 0.9999999403953552
+        },
+        {
+          "row": 41,
+          "n_pad": 8,
+          "published": 0.002730189124122262,
+          "renormalized": 0.6615740656852722,
+          "renormalized_partner": 0.3384259343147278,
+          "sum": 1.0
+        },
+        {
+          "row": 42,
+          "n_pad": 8,
+          "published": 0.0014580643037334085,
+          "renormalized": 0.6613981127738953,
+          "renormalized_partner": 0.33860188722610474,
+          "sum": 1.0
+        },
+        {
+          "row": 43,
+          "n_pad": 6,
+          "published": 0.00048734559095464647,
+          "renormalized": 0.5822681784629822,
+          "renormalized_partner": 0.4177318811416626,
+          "sum": 1.0000000596046448
+        },
+        {
+          "row": 44,
+          "n_pad": 7,
+          "published": 0.002846382325515151,
+          "renormalized": 0.6915988326072693,
+          "renormalized_partner": 0.3084011375904083,
+          "sum": 0.9999999701976776
+        },
+        {
+          "row": 45,
+          "n_pad": 9,
+          "published": 0.0027407684829086065,
+          "renormalized": 0.7144896984100342,
+          "renormalized_partner": 0.28551024198532104,
+          "sum": 0.9999999403953552
+        },
+        {
+          "row": 46,
+          "n_pad": 7,
+          "published": 0.0021560490131378174,
+          "renormalized": 0.6963083148002625,
+          "renormalized_partner": 0.30369165539741516,
+          "sum": 0.9999999701976776
+        },
+        {
+          "row": 47,
+          "n_pad": 9,
+          "published": 0.0012994225835427642,
+          "renormalized": 0.7038738131523132,
+          "renormalized_partner": 0.29612621665000916,
+          "sum": 1.0000000298023224
+        },
+        {
+          "row": 48,
+          "n_pad": 8,
+          "published": 0.0014645287301391363,
+          "renormalized": 0.741243302822113,
+          "renormalized_partner": 0.25875672698020935,
+          "sum": 1.0000000298023224
+        },
+        {
+          "row": 49,
+          "n_pad": 6,
+          "published": 0.0008167930645868182,
+          "renormalized": 0.7507399916648865,
+          "renormalized_partner": 0.24925997853279114,
+          "sum": 0.9999999701976776
+        },
+        {
+          "row": 50,
+          "n_pad": 8,
+          "published": 0.003439919091761112,
+          "renormalized": 0.6758960485458374,
+          "renormalized_partner": 0.324103981256485,
+          "sum": 1.0000000298023224
+        },
+        {
+          "row": 51,
+          "n_pad": 10,
+          "published": 0.0008649983792565763,
+          "renormalized": 0.6974701881408691,
+          "renormalized_partner": 0.3025296926498413,
+          "sum": 0.9999998807907104
+        },
+        {
+          "row": 52,
+          "n_pad": 9,
+          "published": 0.0013807518407702446,
+          "renormalized": 0.6854000091552734,
+          "renormalized_partner": 0.3145999312400818,
+          "sum": 0.9999999403953552
+        },
+        {
+          "row": 53,
+          "n_pad": 7,
+          "published": 0.002596071921288967,
+          "renormalized": 0.7771111130714417,
+          "renormalized_partner": 0.22288888692855835,
+          "sum": 1.0
+        },
+        {
+          "row": 54,
+          "n_pad": 9,
+          "published": 0.001971389167010784,
+          "renormalized": 0.6121615767478943,
+          "renormalized_partner": 0.3878383934497833,
+          "sum": 0.9999999701976776
+        },
+        {
+          "row": 55,
+          "n_pad": 8,
+          "published": 0.0021149562671780586,
+          "renormalized": 0.7513357996940613,
+          "renormalized_partner": 0.2486642450094223,
+          "sum": 1.0000000447034836
+        },
+        {
+          "row": 56,
+          "n_pad": 6,
+          "published": 0.00025988154811784625,
+          "renormalized": 0.6434069871902466,
+          "renormalized_partner": 0.3565930426120758,
+          "sum": 1.0000000298023224
+        },
+        {
+          "row": 57,
+          "n_pad": 6,
+          "published": 0.0007721608853898942,
+          "renormalized": 0.6294884085655212,
+          "renormalized_partner": 0.37051162123680115,
+          "sum": 1.0000000298023224
+        },
+        {
+          "row": 58,
+          "n_pad": 9,
+          "published": 0.0019703831057995558,
+          "renormalized": 0.6664869785308838,
+          "renormalized_partner": 0.33351296186447144,
+          "sum": 0.9999999403953552
+        },
+        {
+          "row": 59,
+          "n_pad": 5,
+          "published": 0.0022635264322161674,
+          "renormalized": 0.570794939994812,
+          "renormalized_partner": 0.4292050898075104,
+          "sum": 1.0000000298023224
+        },
+        {
+          "row": 60,
+          "n_pad": 8,
+          "published": 0.0036091904621571302,
+          "renormalized": 0.6851947903633118,
+          "renormalized_partner": 0.31480520963668823,
+          "sum": 1.0
+        },
+        {
+          "row": 61,
+          "n_pad": 6,
+          "published": 0.0010182653786614537,
+          "renormalized": 0.6962748169898987,
+          "renormalized_partner": 0.30372512340545654,
+          "sum": 0.9999999403953552
+        },
+        {
+          "row": 62,
+          "n_pad": 8,
+          "published": 0.004388106055557728,
+          "renormalized": 0.8079301118850708,
+          "renormalized_partner": 0.19206994771957397,
+          "sum": 1.0000000596046448
+        },
+        {
+          "row": 63,
+          "n_pad": 8,
+          "published": 0.001624365453608334,
+          "renormalized": 0.6363751888275146,
+          "renormalized_partner": 0.36362484097480774,
+          "sum": 1.0000000298023224
+        }
+      ],
+      "summary": {
+        "n": 64,
+        "max_abs_sum_minus_1": 1.1920928955078125e-07,
+        "median_published": 0.001894065528176725,
+        "median_renormalized": 0.6946929693222046
+      }
+    },
+    "neg_antecedent": {
+      "rows": [
+        {
+          "row": 0,
+          "n_pad": 4,
+          "published": 0.0028937007300555706,
+          "renormalized": 0.6204639673233032,
+          "renormalized_partner": 0.3795360028743744,
+          "sum": 0.9999999701976776
+        },
+        {
+          "row": 1,
+          "n_pad": 5,
+          "published": 0.0033821403048932552,
+          "renormalized": 0.6878814697265625,
+          "renormalized_partner": 0.3121185004711151,
+          "sum": 0.9999999701976776
+        },
+        {
+          "row": 2,
+          "n_pad": 2,
+          "published": 0.0014478639932349324,
+          "renormalized": 0.6830849051475525,
+          "renormalized_partner": 0.3169150948524475,
+          "sum": 1.0
+        },
+        {
+          "row": 3,
+          "n_pad": 5,
+          "published": 0.0032438524067401886,
+          "renormalized": 0.6310571432113647,
+          "renormalized_partner": 0.36894288659095764,
+          "sum": 1.0000000298023224
+        },
+        {
+          "row": 4,
+          "n_pad": 3,
+          "published": 0.003564949380233884,
+          "renormalized": 0.6733668446540833,
+          "renormalized_partner": 0.32663315534591675,
+          "sum": 1.0
+        },
+        {
+          "row": 5,
+          "n_pad": 5,
+          "published": 0.003303847974166274,
+          "renormalized": 0.6864285469055176,
+          "renormalized_partner": 0.3135714530944824,
+          "sum": 1.0
+        },
+        {
+          "row": 6,
+          "n_pad": 5,
+          "published": 0.0018566237995401025,
+          "renormalized": 0.6126811504364014,
+          "renormalized_partner": 0.387318879365921,
+          "sum": 1.0000000298023224
+        },
+        {
+          "row": 7,
+          "n_pad": 5,
+          "published": 0.0030901844147592783,
+          "renormalized": 0.695511519908905,
+          "renormalized_partner": 0.3044884204864502,
+          "sum": 0.9999999403953552
+        },
+        {
+          "row": 8,
+          "n_pad": 4,
+          "published": 0.002303596120327711,
+          "renormalized": 0.6748495697975159,
+          "renormalized_partner": 0.3251504600048065,
+          "sum": 1.0000000298023224
+        },
+        {
+          "row": 9,
+          "n_pad": 4,
+          "published": 0.004561595153063536,
+          "renormalized": 0.703234076499939,
+          "renormalized_partner": 0.29676589369773865,
+          "sum": 0.9999999701976776
+        },
+        {
+          "row": 10,
+          "n_pad": 2,
+          "published": 0.0012917863205075264,
+          "renormalized": 0.6410028338432312,
+          "renormalized_partner": 0.358997106552124,
+          "sum": 0.9999999403953552
+        },
+        {
+          "row": 11,
+          "n_pad": 4,
+          "published": 0.004011021926999092,
+          "renormalized": 0.5699989795684814,
+          "renormalized_partner": 0.43000105023384094,
+          "sum": 1.0000000298023224
+        },
+        {
+          "row": 12,
+          "n_pad": 4,
+          "published": 0.0032529267482459545,
+          "renormalized": 0.6931825876235962,
+          "renormalized_partner": 0.3068174123764038,
+          "sum": 1.0
+        },
+        {
+          "row": 13,
+          "n_pad": 3,
+          "published": 0.0013738571433350444,
+          "renormalized": 0.6988469362258911,
+          "renormalized_partner": 0.3011530637741089,
+          "sum": 1.0
+        },
+        {
+          "row": 14,
+          "n_pad": 4,
+          "published": 0.003199417842552066,
+          "renormalized": 0.7755160927772522,
+          "renormalized_partner": 0.22448399662971497,
+          "sum": 1.0000000894069672
+        },
+        {
+          "row": 15,
+          "n_pad": 4,
+          "published": 0.002056992845609784,
+          "renormalized": 0.6537320613861084,
+          "renormalized_partner": 0.346267968416214,
+          "sum": 1.0000000298023224
+        },
+        {
+          "row": 16,
+          "n_pad": 5,
+          "published": 0.0026957616209983826,
+          "renormalized": 0.7191603183746338,
+          "renormalized_partner": 0.2808397710323334,
+          "sum": 1.0000000894069672
+        },
+        {
+          "row": 17,
+          "n_pad": 2,
+          "published": 0.0027562472969293594,
+          "renormalized": 0.6006004214286804,
+          "renormalized_partner": 0.3993995785713196,
+          "sum": 1.0
+        },
+        {
+          "row": 18,
+          "n_pad": 3,
+          "published": 0.002925084438174963,
+          "renormalized": 0.5733304023742676,
+          "renormalized_partner": 0.4266696274280548,
+          "sum": 1.0000000298023224
+        },
+        {
+          "row": 19,
+          "n_pad": 4,
+          "published": 0.004813001025468111,
+          "renormalized": 0.6077902317047119,
+          "renormalized_partner": 0.3922097086906433,
+          "sum": 0.9999999403953552
+        },
+        {
+          "row": 20,
+          "n_pad": 4,
+          "published": 0.0027183552738279104,
+          "renormalized": 0.7032709121704102,
+          "renormalized_partner": 0.29672908782958984,
+          "sum": 1.0
+        },
+        {
+          "row": 21,
+          "n_pad": 4,
+          "published": 0.003415126586332917,
+          "renormalized": 0.6871869564056396,
+          "renormalized_partner": 0.31281307339668274,
+          "sum": 1.0000000298023224
+        },
+        {
+          "row": 22,
+          "n_pad": 4,
+          "published": 0.001771369599737227,
+          "renormalized": 0.6257561445236206,
+          "renormalized_partner": 0.37424376606941223,
+          "sum": 0.9999999105930328
+        },
+        {
+          "row": 23,
+          "n_pad": 4,
+          "published": 0.004322712775319815,
+          "renormalized": 0.6049123406410217,
+          "renormalized_partner": 0.39508768916130066,
+          "sum": 1.0000000298023224
+        },
+        {
+          "row": 24,
+          "n_pad": 5,
+          "published": 0.0022618030197918415,
+          "renormalized": 0.6220296025276184,
+          "renormalized_partner": 0.377970427274704,
+          "sum": 1.0000000298023224
+        },
+        {
+          "row": 25,
+          "n_pad": 3,
+          "published": 0.0026278712321072817,
+          "renormalized": 0.6909709572792053,
+          "renormalized_partner": 0.3090289831161499,
+          "sum": 0.9999999403953552
+        },
+        {
+          "row": 26,
+          "n_pad": 5,
+          "published": 0.0009605701197870076,
+          "renormalized": 0.6096357703208923,
+          "renormalized_partner": 0.3903641402721405,
+          "sum": 0.9999999105930328
+        },
+        {
+          "row": 27,
+          "n_pad": 4,
+          "published": 0.0027734211180359125,
+          "renormalized": 0.5960366725921631,
+          "renormalized_partner": 0.4039633870124817,
+          "sum": 1.0000000596046448
+        },
+        {
+          "row": 28,
+          "n_pad": 5,
+          "published": 0.004681707359850407,
+          "renormalized": 0.6860324144363403,
+          "renormalized_partner": 0.3139675557613373,
+          "sum": 0.9999999701976776
+        },
+        {
+          "row": 29,
+          "n_pad": 4,
+          "published": 0.0020067431032657623,
+          "renormalized": 0.669725239276886,
+          "renormalized_partner": 0.3302747905254364,
+          "sum": 1.0000000298023224
+        },
+        {
+          "row": 30,
+          "n_pad": 4,
+          "published": 0.0001778306468622759,
+          "renormalized": 0.7335765957832336,
+          "renormalized_partner": 0.26642346382141113,
+          "sum": 1.0000000596046448
+        },
+        {
+          "row": 31,
+          "n_pad": 4,
+          "published": 0.003787255147472024,
+          "renormalized": 0.5384678244590759,
+          "renormalized_partner": 0.46153226494789124,
+          "sum": 1.0000000894069672
+        },
+        {
+          "row": 32,
+          "n_pad": 3,
+          "published": 0.0028113755397498608,
+          "renormalized": 0.6472044587135315,
+          "renormalized_partner": 0.3527955710887909,
+          "sum": 1.0000000298023224
+        },
+        {
+          "row": 33,
+          "n_pad": 2,
+          "published": 0.0036914702504873276,
+          "renormalized": 0.6796300411224365,
+          "renormalized_partner": 0.3203698992729187,
+          "sum": 0.9999999403953552
+        },
+        {
+          "row": 34,
+          "n_pad": 4,
+          "published": 0.0025609685108065605,
+          "renormalized": 0.6377561688423157,
+          "renormalized_partner": 0.36224380135536194,
+          "sum": 0.9999999701976776
+        },
+        {
+          "row": 35,
+          "n_pad": 3,
+          "published": 0.0019185392884537578,
+          "renormalized": 0.6703664064407349,
+          "renormalized_partner": 0.32963359355926514,
+          "sum": 1.0
+        },
+        {
+          "row": 36,
+          "n_pad": 4,
+          "published": 0.004155254457145929,
+          "renormalized": 0.6594347357749939,
+          "renormalized_partner": 0.3405652642250061,
+          "sum": 1.0
+        },
+        {
+          "row": 37,
+          "n_pad": 3,
+          "published": 0.0010827833320945501,
+          "renormalized": 0.5821398496627808,
+          "renormalized_partner": 0.41786012053489685,
+          "sum": 0.9999999701976776
+        },
+        {
+          "row": 38,
+          "n_pad": 4,
+          "published": 0.0022516106255352497,
+          "renormalized": 0.6613695025444031,
+          "renormalized_partner": 0.3386304974555969,
+          "sum": 1.0
+        },
+        {
+          "row": 39,
+          "n_pad": 3,
+          "published": 0.003035128116607666,
+          "renormalized": 0.6256462931632996,
+          "renormalized_partner": 0.37435370683670044,
+          "sum": 1.0
+        },
+        {
+          "row": 40,
+          "n_pad": 3,
+          "published": 0.003604022553190589,
+          "renormalized": 0.6008710265159607,
+          "renormalized_partner": 0.3991289436817169,
+          "sum": 0.9999999701976776
+        },
+        {
+          "row": 41,
+          "n_pad": 4,
+          "published": 0.0034304209984838963,
+          "renormalized": 0.6524905562400818,
+          "renormalized_partner": 0.3475094139575958,
+          "sum": 0.9999999701976776
+        },
+        {
+          "row": 42,
+          "n_pad": 4,
+          "published": 0.002439385512843728,
+          "renormalized": 0.6317101716995239,
+          "renormalized_partner": 0.36828991770744324,
+          "sum": 1.0000000894069672
+        },
+        {
+          "row": 43,
+          "n_pad": 2,
+          "published": 0.001883882679976523,
+          "renormalized": 0.6091023683547974,
+          "renormalized_partner": 0.39089763164520264,
+          "sum": 1.0
+        },
+        {
+          "row": 44,
+          "n_pad": 5,
+          "published": 0.003746187314391136,
+          "renormalized": 0.7126890420913696,
+          "renormalized_partner": 0.28731104731559753,
+          "sum": 1.0000000894069672
+        },
+        {
+          "row": 45,
+          "n_pad": 5,
+          "published": 0.002962504979223013,
+          "renormalized": 0.6539086103439331,
+          "renormalized_partner": 0.3460913598537445,
+          "sum": 0.9999999701976776
+        },
+        {
+          "row": 46,
+          "n_pad": 3,
+          "published": 0.002292936434969306,
+          "renormalized": 0.6752620935440063,
+          "renormalized_partner": 0.32473790645599365,
+          "sum": 1.0
+        },
+        {
+          "row": 47,
+          "n_pad": 4,
+          "published": 0.0012222942896187305,
+          "renormalized": 0.6094651818275452,
+          "renormalized_partner": 0.3905348777770996,
+          "sum": 1.0000000596046448
+        },
+        {
+          "row": 48,
+          "n_pad": 6,
+          "published": 0.0033134901896119118,
+          "renormalized": 0.6775503158569336,
+          "renormalized_partner": 0.3224497437477112,
+          "sum": 1.0000000596046448
+        },
+        {
+          "row": 49,
+          "n_pad": 2,
+          "published": 0.0027677451726049185,
+          "renormalized": 0.6569695472717285,
+          "renormalized_partner": 0.3430304527282715,
+          "sum": 1.0
+        },
+        {
+          "row": 50,
+          "n_pad": 4,
+          "published": 0.0032529267482459545,
+          "renormalized": 0.6931825876235962,
+          "renormalized_partner": 0.3068174123764038,
+          "sum": 1.0
+        },
+        {
+          "row": 51,
+          "n_pad": 4,
+          "published": 0.0016453481512144208,
+          "renormalized": 0.6066131591796875,
+          "renormalized_partner": 0.3933868408203125,
+          "sum": 1.0
+        },
+        {
+          "row": 52,
+          "n_pad": 5,
+          "published": 0.0025818082503974438,
+          "renormalized": 0.6477066278457642,
+          "renormalized_partner": 0.3522934317588806,
+          "sum": 1.0000000596046448
+        },
+        {
+          "row": 53,
+          "n_pad": 5,
+          "published": 0.0020547411404550076,
+          "renormalized": 0.6405122876167297,
+          "renormalized_partner": 0.3594878017902374,
+          "sum": 1.0000000894069672
+        },
+        {
+          "row": 54,
+          "n_pad": 4,
+          "published": 0.001815236289985478,
+          "renormalized": 0.6596407890319824,
+          "renormalized_partner": 0.34035933017730713,
+          "sum": 1.0000001192092896
+        },
+        {
+          "row": 55,
+          "n_pad": 4,
+          "published": 0.003522551618516445,
+          "renormalized": 0.7007030844688416,
+          "renormalized_partner": 0.29929694533348083,
+          "sum": 1.0000000298023224
+        },
+        {
+          "row": 56,
+          "n_pad": 2,
+          "published": 0.001240839366801083,
+          "renormalized": 0.5561403632164001,
+          "renormalized_partner": 0.4438595771789551,
+          "sum": 0.9999999403953552
+        },
+        {
+          "row": 57,
+          "n_pad": 2,
+          "published": 0.002202956937253475,
+          "renormalized": 0.6085649728775024,
+          "renormalized_partner": 0.39143502712249756,
+          "sum": 1.0
+        },
+        {
+          "row": 58,
+          "n_pad": 5,
+          "published": 0.0016833246918395162,
+          "renormalized": 0.5351396799087524,
+          "renormalized_partner": 0.46486029028892517,
+          "sum": 0.9999999701976776
+        },
+        {
+          "row": 59,
+          "n_pad": 0,
+          "published": 0.0013913856819272041,
+          "renormalized": 0.6211980581283569,
+          "renormalized_partner": 0.3788019120693207,
+          "sum": 0.9999999701976776
+        },
+        {
+          "row": 60,
+          "n_pad": 3,
+          "published": 0.00274446839466691,
+          "renormalized": 0.6821020245552063,
+          "renormalized_partner": 0.3178980052471161,
+          "sum": 1.0000000298023224
+        },
+        {
+          "row": 61,
+          "n_pad": 3,
+          "published": 0.002692311303690076,
+          "renormalized": 0.6985780596733093,
+          "renormalized_partner": 0.3014218509197235,
+          "sum": 0.9999999105930328
+        },
+        {
+          "row": 62,
+          "n_pad": 4,
+          "published": 0.002976709045469761,
+          "renormalized": 0.7001602053642273,
+          "renormalized_partner": 0.2998398542404175,
+          "sum": 1.0000000596046448
+        },
+        {
+          "row": 63,
+          "n_pad": 4,
+          "published": 0.0015950927045196295,
+          "renormalized": 0.6106573343276978,
+          "renormalized_partner": 0.38934266567230225,
+          "sum": 1.0
+        }
+      ],
+      "summary": {
+        "n": 64,
+        "max_abs_sum_minus_1": 1.1920928955078125e-07,
+        "median_published": 0.00274446839466691,
+        "median_renormalized": 0.6539086103439331
+      }
+    },
+    "neg_consequent": {
+      "rows": [
+        {
+          "row": 0,
+          "n_pad": 9,
+          "published": 0.0014087025774642825,
+          "renormalized": 0.6338472962379456,
+          "renormalized_partner": 0.36615270376205444,
+          "sum": 1.0
+        },
+        {
+          "row": 1,
+          "n_pad": 8,
+          "published": 0.0014102893183007836,
+          "renormalized": 0.6908422708511353,
+          "renormalized_partner": 0.30915769934654236,
+          "sum": 0.9999999701976776
+        },
+        {
+          "row": 2,
+          "n_pad": 8,
+          "published": 0.0016024551587179303,
+          "renormalized": 0.651017427444458,
+          "renormalized_partner": 0.34898263216018677,
+          "sum": 1.0000000596046448
+        },
+        {
+          "row": 3,
+          "n_pad": 7,
+          "published": 0.0031806258484721184,
+          "renormalized": 0.7151410579681396,
+          "renormalized_partner": 0.28485897183418274,
+          "sum": 1.0000000298023224
+        },
+        {
+          "row": 4,
+          "n_pad": 7,
+          "published": 0.0028522482607513666,
+          "renormalized": 0.7046040892601013,
+          "renormalized_partner": 0.2953958213329315,
+          "sum": 0.9999999105930328
+        },
+        {
+          "row": 5,
+          "n_pad": 9,
+          "published": 0.003143182024359703,
+          "renormalized": 0.6546865105628967,
+          "renormalized_partner": 0.34531351923942566,
+          "sum": 1.0000000298023224
+        },
+        {
+          "row": 6,
+          "n_pad": 7,
+          "published": 0.0018086358904838562,
+          "renormalized": 0.6422852873802185,
+          "renormalized_partner": 0.35771477222442627,
+          "sum": 1.0000000596046448
+        },
+        {
+          "row": 7,
+          "n_pad": 9,
+          "published": 0.002781369024887681,
+          "renormalized": 0.6749556064605713,
+          "renormalized_partner": 0.3250443637371063,
+          "sum": 0.9999999701976776
+        },
+        {
+          "row": 8,
+          "n_pad": 6,
+          "published": 0.0013714758679270744,
+          "renormalized": 0.6684420704841614,
+          "renormalized_partner": 0.3315579295158386,
+          "sum": 1.0
+        },
+        {
+          "row": 9,
+          "n_pad": 8,
+          "published": 0.0036214094143360853,
+          "renormalized": 0.6587705016136169,
+          "renormalized_partner": 0.34122955799102783,
+          "sum": 1.0000000596046448
+        },
+        {
+          "row": 10,
+          "n_pad": 5,
+          "published": 0.00031436028075404465,
+          "renormalized": 0.5792344808578491,
+          "renormalized_partner": 0.42076557874679565,
+          "sum": 1.0000000596046448
+        },
+        {
+          "row": 11,
+          "n_pad": 8,
+          "published": 0.00230240635573864,
+          "renormalized": 0.5392592549324036,
+          "renormalized_partner": 0.46074068546295166,
+          "sum": 0.9999999403953552
+        },
+        {
+          "row": 12,
+          "n_pad": 9,
+          "published": 0.002730797743424773,
+          "renormalized": 0.709804356098175,
+          "renormalized_partner": 0.29019567370414734,
+          "sum": 1.0000000298023224
+        },
+        {
+          "row": 13,
+          "n_pad": 7,
+          "published": 0.001588440965861082,
+          "renormalized": 0.6785959601402283,
+          "renormalized_partner": 0.32140403985977173,
+          "sum": 1.0
+        },
+        {
+          "row": 14,
+          "n_pad": 10,
+          "published": 0.004792208317667246,
+          "renormalized": 0.6355379819869995,
+          "renormalized_partner": 0.36446210741996765,
+          "sum": 1.0000000894069672
+        },
+        {
+          "row": 15,
+          "n_pad": 7,
+          "published": 0.0011709370883181691,
+          "renormalized": 0.6248445510864258,
+          "renormalized_partner": 0.3751554489135742,
+          "sum": 1.0
+        },
+        {
+          "row": 16,
+          "n_pad": 7,
+          "published": 0.002738012932240963,
+          "renormalized": 0.7332429885864258,
+          "renormalized_partner": 0.2667570412158966,
+          "sum": 1.0000000298023224
+        },
+        {
+          "row": 17,
+          "n_pad": 5,
+          "published": 0.0002296352613484487,
+          "renormalized": 0.6494858860969543,
+          "renormalized_partner": 0.35051408410072327,
+          "sum": 0.9999999701976776
+        },
+        {
+          "row": 18,
+          "n_pad": 8,
+          "published": 0.004011021926999092,
+          "renormalized": 0.5699989795684814,
+          "renormalized_partner": 0.43000105023384094,
+          "sum": 1.0000000298023224
+        },
+        {
+          "row": 19,
+          "n_pad": 8,
+          "published": 0.003693725448101759,
+          "renormalized": 0.6225480437278748,
+          "renormalized_partner": 0.37745192646980286,
+          "sum": 0.9999999701976776
+        },
+        {
+          "row": 20,
+          "n_pad": 6,
+          "published": 0.0018993394915014505,
+          "renormalized": 0.6966105103492737,
+          "renormalized_partner": 0.30338945984840393,
+          "sum": 0.9999999701976776
+        },
+        {
+          "row": 21,
+          "n_pad": 5,
+          "published": 0.002149899024516344,
+          "renormalized": 0.7059218883514404,
+          "renormalized_partner": 0.29407814145088196,
+          "sum": 1.0000000298023224
+        },
+        {
+          "row": 22,
+          "n_pad": 8,
+          "published": 0.0027257816400378942,
+          "renormalized": 0.6408944129943848,
+          "renormalized_partner": 0.35910558700561523,
+          "sum": 1.0
+        },
+        {
+          "row": 23,
+          "n_pad": 7,
+          "published": 0.0038845976814627647,
+          "renormalized": 0.6904430985450745,
+          "renormalized_partner": 0.30955687165260315,
+          "sum": 0.9999999701976776
+        },
+        {
+          "row": 24,
+          "n_pad": 10,
+          "published": 0.0011741520138457417,
+          "renormalized": 0.6238343715667725,
+          "renormalized_partner": 0.37616559863090515,
+          "sum": 0.9999999701976776
+        },
+        {
+          "row": 25,
+          "n_pad": 8,
+          "published": 0.002092591719701886,
+          "renormalized": 0.6874279975891113,
+          "renormalized_partner": 0.31257203221321106,
+          "sum": 1.0000000298023224
+        },
+        {
+          "row": 26,
+          "n_pad": 9,
+          "published": 0.0010085169924423099,
+          "renormalized": 0.7128432989120483,
+          "renormalized_partner": 0.2871568202972412,
+          "sum": 1.0000001192092896
+        },
+        {
+          "row": 27,
+          "n_pad": 0,
+          "published": 0.0007042342913337052,
+          "renormalized": 0.6148654222488403,
+          "renormalized_partner": 0.38513457775115967,
+          "sum": 1.0
+        },
+        {
+          "row": 28,
+          "n_pad": 9,
+          "published": 0.001238624332472682,
+          "renormalized": 0.655331015586853,
+          "renormalized_partner": 0.3446689546108246,
+          "sum": 0.9999999701976776
+        },
+        {
+          "row": 29,
+          "n_pad": 8,
+          "published": 0.003085444448515773,
+          "renormalized": 0.6355553865432739,
+          "renormalized_partner": 0.36444464325904846,
+          "sum": 1.0000000298023224
+        },
+        {
+          "row": 30,
+          "n_pad": 5,
+          "published": 0.0009597898460924625,
+          "renormalized": 0.6374505162239075,
+          "renormalized_partner": 0.36254945397377014,
+          "sum": 0.9999999701976776
+        },
+        {
+          "row": 31,
+          "n_pad": 8,
+          "published": 0.0038232107181102037,
+          "renormalized": 0.567870557308197,
+          "renormalized_partner": 0.4321293830871582,
+          "sum": 0.9999999403953552
+        },
+        {
+          "row": 32,
+          "n_pad": 4,
+          "published": 0.001883268472738564,
+          "renormalized": 0.6760013103485107,
+          "renormalized_partner": 0.32399868965148926,
+          "sum": 1.0
+        },
+        {
+          "row": 33,
+          "n_pad": 6,
+          "published": 0.002158781513571739,
+          "renormalized": 0.6820397973060608,
+          "renormalized_partner": 0.3179602324962616,
+          "sum": 1.0000000298023224
+        },
+        {
+          "row": 34,
+          "n_pad": 5,
+          "published": 0.0010733831441029906,
+          "renormalized": 0.6674885153770447,
+          "renormalized_partner": 0.33251142501831055,
+          "sum": 0.9999999403953552
+        },
+        {
+          "row": 35,
+          "n_pad": 5,
+          "published": 0.0018244754755869508,
+          "renormalized": 0.6884412169456482,
+          "renormalized_partner": 0.3115587532520294,
+          "sum": 0.9999999701976776
+        },
+        {
+          "row": 36,
+          "n_pad": 8,
+          "published": 0.002608051523566246,
+          "renormalized": 0.716228723526001,
+          "renormalized_partner": 0.2837713062763214,
+          "sum": 1.0000000298023224
+        },
+        {
+          "row": 37,
+          "n_pad": 4,
+          "published": 0.00197279779240489,
+          "renormalized": 0.5637614727020264,
+          "renormalized_partner": 0.43623852729797363,
+          "sum": 1.0
+        },
+        {
+          "row": 38,
+          "n_pad": 7,
+          "published": 0.002041816944256425,
+          "renormalized": 0.6205899715423584,
+          "renormalized_partner": 0.379410058259964,
+          "sum": 1.0000000298023224
+        },
+        {
+          "row": 39,
+          "n_pad": 6,
+          "published": 0.001064274343661964,
+          "renormalized": 0.6705065369606018,
+          "renormalized_partner": 0.3294934928417206,
+          "sum": 1.0000000298023224
+        },
+        {
+          "row": 40,
+          "n_pad": 6,
+          "published": 0.0010049428092315793,
+          "renormalized": 0.6936241388320923,
+          "renormalized_partner": 0.3063758313655853,
+          "sum": 0.9999999701976776
+        },
+        {
+          "row": 41,
+          "n_pad": 8,
+          "published": 0.002885321155190468,
+          "renormalized": 0.6564174294471741,
+          "renormalized_partner": 0.3435826003551483,
+          "sum": 1.0000000298023224
+        },
+        {
+          "row": 42,
+          "n_pad": 7,
+          "published": 0.000867276219651103,
+          "renormalized": 0.6623483300209045,
+          "renormalized_partner": 0.33765172958374023,
+          "sum": 1.0000000596046448
+        },
+        {
+          "row": 43,
+          "n_pad": 6,
+          "published": 0.0011927845189347863,
+          "renormalized": 0.6384987831115723,
+          "renormalized_partner": 0.36150121688842773,
+          "sum": 1.0
+        },
+        {
+          "row": 44,
+          "n_pad": 8,
+          "published": 0.002253884682431817,
+          "renormalized": 0.643582284450531,
+          "renormalized_partner": 0.35641780495643616,
+          "sum": 1.0000000894069672
+        },
+        {
+          "row": 45,
+          "n_pad": 8,
+          "published": 0.002405977575108409,
+          "renormalized": 0.6600213050842285,
+          "renormalized_partner": 0.3399786353111267,
+          "sum": 0.9999999403953552
+        },
+        {
+          "row": 46,
+          "n_pad": 7,
+          "published": 0.0026158965192735195,
+          "renormalized": 0.6753714680671692,
+          "renormalized_partner": 0.3246285319328308,
+          "sum": 1.0
+        },
+        {
+          "row": 47,
+          "n_pad": 9,
+          "published": 0.0010049239499494433,
+          "renormalized": 0.6744550466537476,
+          "renormalized_partner": 0.325545072555542,
+          "sum": 1.0000001192092896
+        },
+        {
+          "row": 48,
+          "n_pad": 9,
+          "published": 0.0010958804050460458,
+          "renormalized": 0.7245127558708191,
+          "renormalized_partner": 0.2754872441291809,
+          "sum": 1.0
+        },
+        {
+          "row": 49,
+          "n_pad": 7,
+          "published": 0.0014839330688118935,
+          "renormalized": 0.7001539468765259,
+          "renormalized_partner": 0.2998460531234741,
+          "sum": 1.0
+        },
+        {
+          "row": 50,
+          "n_pad": 8,
+          "published": 0.003041975200176239,
+          "renormalized": 0.6810482740402222,
+          "renormalized_partner": 0.31895166635513306,
+          "sum": 0.9999999403953552
+        },
+        {
+          "row": 51,
+          "n_pad": 10,
+          "published": 0.0014565694145858288,
+          "renormalized": 0.6639552116394043,
+          "renormalized_partner": 0.3360447883605957,
+          "sum": 1.0
+        },
+        {
+          "row": 52,
+          "n_pad": 10,
+          "published": 0.0019488584948703647,
+          "renormalized": 0.5966243743896484,
+          "renormalized_partner": 0.40337565541267395,
+          "sum": 1.0000000298023224
+        },
+        {
+          "row": 53,
+          "n_pad": 8,
+          "published": 0.001867450657300651,
+          "renormalized": 0.6703290343284607,
+          "renormalized_partner": 0.32967090606689453,
+          "sum": 0.9999999403953552
+        },
+        {
+          "row": 54,
+          "n_pad": 9,
+          "published": 0.0014547556638717651,
+          "renormalized": 0.6693863868713379,
+          "renormalized_partner": 0.3306136131286621,
+          "sum": 1.0
+        },
+        {
+          "row": 55,
+          "n_pad": 9,
+          "published": 0.002281632274389267,
+          "renormalized": 0.7275336980819702,
+          "renormalized_partner": 0.2724663317203522,
+          "sum": 1.0000000298023224
+        },
+        {
+          "row": 56,
+          "n_pad": 6,
+          "published": 0.000422011740738526,
+          "renormalized": 0.5636917948722839,
+          "renormalized_partner": 0.43630820512771606,
+          "sum": 1.0
+        },
+        {
+          "row": 57,
+          "n_pad": 7,
+          "published": 0.001778378733433783,
+          "renormalized": 0.605533242225647,
+          "renormalized_partner": 0.394466757774353,
+          "sum": 1.0
+        },
+        {
+          "row": 58,
+          "n_pad": 9,
+          "published": 0.0016995082842186093,
+          "renormalized": 0.6239687204360962,
+          "renormalized_partner": 0.3760313391685486,
+          "sum": 1.0000000596046448
+        },
+        {
+          "row": 59,
+          "n_pad": 5,
+          "published": 0.0014861393719911575,
+          "renormalized": 0.6570591926574707,
+          "renormalized_partner": 0.3429408371448517,
+          "sum": 1.0000000298023224
+        },
+        {
+          "row": 60,
+          "n_pad": 8,
+          "published": 0.003671305486932397,
+          "renormalized": 0.6612803936004639,
+          "renormalized_partner": 0.33871957659721375,
+          "sum": 0.9999999701976776
+        },
+        {
+          "row": 61,
+          "n_pad": 7,
+          "published": 0.001515795011073351,
+          "renormalized": 0.6526907682418823,
+          "renormalized_partner": 0.3473092317581177,
+          "sum": 1.0
+        },
+        {
+          "row": 62,
+          "n_pad": 7,
+          "published": 0.0036576029378920794,
+          "renormalized": 0.7002026438713074,
+          "renormalized_partner": 0.2997974455356598,
+          "sum": 1.0000000894069672
+        },
+        {
+          "row": 63,
+          "n_pad": 8,
+          "published": 0.0019784977193921804,
+          "renormalized": 0.6373094916343689,
+          "renormalized_partner": 0.3626905381679535,
+          "sum": 1.0000000298023224
+        }
+      ],
+      "summary": {
+        "n": 64,
+        "max_abs_sum_minus_1": 1.1920928955078125e-07,
+        "median_published": 0.0018993394915014505,
+        "median_renormalized": 0.6612803936004639
+      }
+    }
+  }
+}

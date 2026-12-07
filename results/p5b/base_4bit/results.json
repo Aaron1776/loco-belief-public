@@ -1,0 +1,129 @@
+{
+  "run_id": "base_4bit",
+  "phase": "5b",
+  "check": "5b.2",
+  "variant": null,
+  "readout": "published",
+  "fixes": [],
+  "train_format": null,
+  "seed": {
+    "torch": 1337,
+    "python": 1337
+  },
+  "config_path": "configs/p5b/eval_llama2_7b_base_4bit.json",
+  "code_git_hash": "4882a7eb356112dd30f6197872eeba51426d474c",
+  "upstream_commit": "e3fe10231a7a80308a4924050fb9c5eb6608f4fe",
+  "env_lock": "env/lock-spark.txt",
+  "machine": "dgx-spark",
+  "slurm": null,
+  "model": "NousResearch/Llama-2-7b-hf",
+  "model_revision": "8efe6c9b93655b934e27bd9981e3ec13e55aee9d",
+  "versions": {
+    "python": "3.12.3",
+    "torch": "2.10.0a0+b558c986e8.nv25.11",
+    "transformers": "4.57.6",
+    "tokenizers": "0.22.1",
+    "bitsandbytes": "0.50.2",
+    "peft": "0.21.0",
+    "accelerate": "1.15.0",
+    "huggingface_hub": "0.36.2",
+    "pysdd": "1.0.6"
+  },
+  "wall_time_s": 335.1,
+  "peak_mem_gb": 6.154,
+  "eval": {},
+  "tag": "base_4bit",
+  "config": {
+    "model": "NousResearch/Llama-2-7b-hf",
+    "epochs": 1,
+    "val_interval": 1,
+    "lr": 0.0003,
+    "batch_size": 64,
+    "accumulation_steps": 16,
+    "wandb": false,
+    "task": "eval",
+    "training": "combined",
+    "verbose": true,
+    "parallel": false,
+    "quantization": true,
+    "random_split": -1
+  },
+  "checkpoint": null,
+  "gen_run": null,
+  "split_check": {
+    "calibration_train_equal": true,
+    "calibration_test_equal": true,
+    "calibration_val_equal": true,
+    "silver_train_size_equal": true,
+    "silver_test_size_equal": true,
+    "silver_val_set_equal": true,
+    "all_equal": true
+  },
+  "shims": {
+    "S-wandb": true
+  },
+  "runtime": {
+    "model_class": "PeftModelForCausalLM",
+    "first_param_dtype": "torch.float32",
+    "param_dtypes": [
+      "torch.float32",
+      "torch.uint8"
+    ],
+    "device": "cuda:0",
+    "is_loaded_in_4bit": true,
+    "config_use_cache": false,
+    "tokenizer_class": "LlamaTokenizerFast",
+    "padding_side": "right",
+    "pad_token": "</s>",
+    "pad_token_id": 2,
+    "eos_token_id": 2,
+    "len_tokenizer": 32000,
+    "embedding_rows": 32000,
+    "generation_config": {
+      "do_sample": true,
+      "temperature": 0.9,
+      "top_p": 0.6,
+      "top_k": 50,
+      "pad_token_id": 32000,
+      "eos_token_id": 2,
+      "use_cache": true,
+      "max_length": 20
+    },
+    "max_gen_tokens": 4,
+    "torch_default_dtype": "torch.float32",
+    "attn_implementation": "sdpa",
+    "tf32": {
+      "TORCH_ALLOW_TF32_CUBLAS_OVERRIDE": "1",
+      "matmul.allow_tf32": true,
+      "cudnn.allow_tf32": true,
+      "float32_matmul_precision": "high"
+    }
+  },
+  "load_s": 86.8,
+  "layout": "right (D32 c)",
+  "padding_side": "right",
+  "batch_size": 4,
+  "formats": {
+    "0": {
+      "forward_s": 122.3,
+      "n_prompts": 4130,
+      "avg6": {
+        "published": 0.3839421613394216,
+        "renormalized": 0.24168518467887404
+      }
+    },
+    "1": {
+      "forward_s": 122.7,
+      "n_prompts": 4130,
+      "avg6": {
+        "published": 0.3839421613394216,
+        "renormalized": 0.3314733949971621
+      }
+    }
+  },
+  "attach": {
+    "gen_run": "results/p5b/base_4bit_gen",
+    "code_git_hash": "1aedf8d6f8369a6aa19486ab0c698c2a39a0a537",
+    "wall_time_s": 4.3
+  }
+}

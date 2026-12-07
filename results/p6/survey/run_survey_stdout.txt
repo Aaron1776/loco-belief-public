@@ -1,0 +1,14 @@
+== code ba7499a3e3cc711a981e2290b954fd69fb1c704a dirty=0 keys: doid doid-merged mondo
++ mkdir -p results/p6/survey/doid
++ docker exec -u 1000:1000 -w /workspace -e LOCO_CODE_GIT_HASH=ba7499a3e3cc711a981e2290b954fd69fb1c704a -e LOCO_CODE_DIRTY=0 loco-p6onto python scripts/p6/survey.py --ontology doid > results/p6/survey/doid/survey_stdout.txt 2>&1
++ docker exec -u 1000:1000 -w /workspace -e LOCO_CODE_GIT_HASH=ba7499a3e3cc711a981e2290b954fd69fb1c704a -e LOCO_CODE_DIRTY=0 loco-p6onto python scripts/p6/rdfxml_counts.py --ontology doid > results/p6/survey/doid/rdfxml_counts_stdout.txt 2>&1
++ mkdir -p results/p6/survey/doid-merged
++ docker exec -u 1000:1000 -w /workspace -e LOCO_CODE_GIT_HASH=ba7499a3e3cc711a981e2290b954fd69fb1c704a -e LOCO_CODE_DIRTY=0 loco-p6onto python scripts/p6/survey.py --ontology doid-merged > results/p6/survey/doid-merged/survey_stdout.txt 2>&1
++ docker exec -u 1000:1000 -w /workspace -e LOCO_CODE_GIT_HASH=ba7499a3e3cc711a981e2290b954fd69fb1c704a -e LOCO_CODE_DIRTY=0 loco-p6onto python scripts/p6/rdfxml_counts.py --ontology doid-merged > results/p6/survey/doid-merged/rdfxml_counts_stdout.txt 2>&1
++ mkdir -p results/p6/survey/mondo
++ docker exec -u 1000:1000 -w /workspace -e LOCO_CODE_GIT_HASH=ba7499a3e3cc711a981e2290b954fd69fb1c704a -e LOCO_CODE_DIRTY=0 loco-p6onto python scripts/p6/survey.py --ontology mondo > results/p6/survey/mondo/survey_stdout.txt 2>&1
++ docker exec -u 1000:1000 -w /workspace -e LOCO_CODE_GIT_HASH=ba7499a3e3cc711a981e2290b954fd69fb1c704a -e LOCO_CODE_DIRTY=0 loco-p6onto python scripts/p6/rdfxml_counts.py --ontology mondo > results/p6/survey/mondo/rdfxml_counts_stdout.txt 2>&1
++ docker exec -u 1000:1000 -w /workspace -e LOCO_CODE_GIT_HASH=ba7499a3e3cc711a981e2290b954fd69fb1c704a -e LOCO_CODE_DIRTY=0 loco-p6onto python scripts/p6/survey_tables.py
+wrote /workspace/results/p6/survey/survey_tables.md for doid, doid-merged, mondo
+== done
+exit=0

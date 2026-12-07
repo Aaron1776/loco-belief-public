@@ -1,0 +1,28 @@
+# CPU-only image for tasks V3 and V4: pysdd 0.2.11 (upstream pin) plus torch 2.2.1 (upstream pin), aarch64.
+#
+# Why: the E1 test (plan Appendix A) imports upstream utils/constraints.py, which does `import torch`, and
+# V4 runs upstream get_grounded_constraints and the BeliefBank loader (dataset/beliefbank.py imports torch,
+# and models/loco/prompts.py, which imports regex). Decision D15.
+#
+# Layered on the image built from env/Dockerfile.pysdd-0211, which stays unchanged. Two-step build on the
+# Spark (no context files needed; `-` reads the Dockerfile from stdin):
+#   docker build -t pysdd-0211 - < env/Dockerfile.pysdd-0211
+#   docker build -t pysdd-0211-torch - < env/Dockerfile.pysdd-0211-torch
+#
+# Pins: torch 2.2.1, numpy 1.26.4 and regex 2023.12.25 as in upstream environment.yml; pytest 8.3.3 for
+# tests/. torch comes from the PyPI wheel torch-2.2.1-cp310-cp310-manylinux2014_aarch64.whl
+# (sha256 5297f13370fdaca05959134b26a06a7f232ae254bf2e11a50eddec62525c9006).
+# Deviation from upstream: upstream used the conda CUDA 11.8 build of torch 2.2.1 (x86-64); this is the
+# aarch64 PyPI build. The check below prints torch.version.cuda and torch.cuda.is_available() so the
+# build log shows whether it is CPU-only. Lock: env/lock-pysdd-0211-torch.txt (pip freeze of this image).
+
+ARG BASE=pysdd-0211
+FROM ${BASE}
+
+RUN pip install --no-cache-dir torch==2.2.1 numpy==1.26.4 regex==2023.12.25 pytest==8.3.3
+
+WORKDIR /
+RUN python -c "import torch, numpy, regex, pytest, pysdd.sdd, sys; from importlib.metadata import version; \
+print('python', sys.version.split()[0], 'pysdd', version('pysdd'), 'torch', torch.__version__, \
+'torch.version.cuda', torch.version.cuda, 'cuda_available', torch.cuda.is_available(), \
+'numpy', numpy.__version__, 'regex', regex.__version__, 'pytest', pytest.__version__)"

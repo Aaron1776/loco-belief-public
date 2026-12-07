@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<!-- Adds one unsatisfiable class to toy.owl (merge both): T6 SubClassOf T4 viral disease and
+     SubClassOf T3 genetic disease, which are disjoint through T2 disjoint T3. robot reason must
+     fail on the merge. -->
+<rdf:RDF xml:base="http://example.org/toy"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
+    <owl:Ontology rdf:about="http://example.org/toy_incoherent.owl"/>
+    <owl:Class rdf:about="http://example.org/toy/TOY_0006">
+        <rdfs:label xml:lang="en">hereditary viral disease</rdfs:label>
+        <rdfs:subClassOf rdf:resource="http://example.org/toy/TOY_0004"/>
+        <rdfs:subClassOf rdf:resource="http://example.org/toy/TOY_0003"/>
+    </owl:Class>
+</rdf:RDF>

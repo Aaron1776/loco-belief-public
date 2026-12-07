@@ -1,0 +1,181 @@
+{
+  "check": "4.3-EB",
+  "variant": "released",
+  "labels": [
+    "true",
+    "false"
+  ],
+  "source": "results/p4/implication_F123467_r2/eb_released/run.txt",
+  "n_statements_parsed": 2635,
+  "printed_trues": "2584/2635",
+  "printed_f1": 0.990228013029316,
+  "runtime": {
+    "check": "4.3-EB",
+    "variant": "released",
+    "labels": [
+      "true",
+      "false"
+    ],
+    "prompt": "You can answer only with \"true\" or \"false\". Is the following statement true? Statement: {s}. Answer: ",
+    "checkpoint": {
+      "path": "checkpoints/4_implication_published_f01_1337_F123467_r2/epoch-4-implication_Llama-2-7b-hf",
+      "resolved": "/workspace/checkpoints/4_implication_published_f01_1337_F123467_r2/epoch-4-implication_Llama-2-7b-hf",
+      "method": "peft-state-dict",
+      "adapter_config": {
+        "alora_invocation_tokens": null,
+        "alpha_pattern": {},
+        "arrow_config": null,
+        "auto_mapping": null,
+        "base_model_name_or_path": "NousResearch/Llama-2-7b-hf",
+        "bias": "none",
+        "corda_config": null,
+        "ensure_weight_tying": false,
+        "eva_config": null,
+        "exclude_modules": null,
+        "fan_in_fan_out": false,
+        "inference_mode": true,
+        "init_lora_weights": true,
+        "kasa_config": null,
+        "layer_replication": null,
+        "layers_pattern": null,
+        "layers_to_transform": null,
+        "loftq_config": {},
+        "lora_alpha": 16,
+        "lora_bias": false,
+        "lora_dropout": 0.05,
+        "lora_ga_config": null,
+        "megatron_config": null,
+        "megatron_core": "megatron.core",
+        "modules_to_save": null,
+        "monteclora_config": null,
+        "peft_type": "LORA",
+        "peft_version": "0.21.0",
+        "qalora_group_size": 16,
+        "r": 128,
+        "rank_pattern": {},
+        "revision": null,
+        "target_modules": [
+          "k_proj",
+          "up_proj",
+          "o_proj",
+          "v_proj",
+          "q_proj",
+          "gate_proj",
+          "down_proj"
+        ],
+        "target_parameters": null,
+        "task_type": "CAUSAL_LM",
+        "trainable_token_indices": null,
+        "use_bdlora": null,
+        "use_dora": false,
+        "use_qalora": false,
+        "use_rslora": false,
+        "velora_config": null
+      },
+      "adapter_config_sha256": "0f91790fabe9bcf500d58d5a3b231e3502aefd9ea624a84953e4d6260caef475",
+      "adapter_model_sha256": "f6227f94db01c441aa75352862ebf6a66016356ea144be1182557bb3d76e7897",
+      "adapter_model_bytes": 1279323952,
+      "missing_adapter_keys": 0,
+      "unexpected_keys": 0,
+      "n_tensors_compared": 448,
+      "n_lora_params": 319815680,
+      "max_abs_diff_file_vs_model": 0.0,
+      "file_dtypes": [
+        "torch.float32"
+      ],
+      "model_lora_dtypes": [
+        "torch.float32"
+      ]
+    },
+    "model_class": "PeftModelForCausalLM",
+    "param_dtypes": [
+      "torch.float32",
+      "torch.uint8"
+    ],
+    "padding_side": "left",
+    "pad_token": "</s>",
+    "pad_token_id": 2,
+    "generation_config": {
+      "do_sample": true,
+      "temperature": 0.9,
+      "top_p": 0.6,
+      "top_k": 50,
+      "pad_token_id": 2,
+      "eos_token_id": 2,
+      "use_cache": true
+    },
+    "torch_initial_seed": 16525078801712193516,
+    "n_statements": 2635,
+    "shims": {
+      "S-eb-ckpt": "peft-state-dict",
+      "S-gen-pad": false,
+      "ours_yesno": false
+    },
+    "fixes": [
+      "F3",
+      "F7"
+    ],
+    "peak_mem_gb": 6.154
+  },
+  "scored_true_recount": 2584,
+  "classes_substring": {
+    "aff_only": 2584,
+    "neg_only": 10,
+    "both": 0,
+    "neither": 41
+  },
+  "classes_word": {
+    "aff_only": 2584,
+    "neg_only": 10,
+    "both": 0,
+    "neither": 41
+  },
+  "classes_first_word": {
+    "affirmative": 2573,
+    "negative": 7,
+    "invalid": 55
+  },
+  "top_answers": [
+    [
+      "'  true\\n\\ncomment'",
+      1247
+    ],
+    [
+      "'  true\\n\\nanswer'",
+      559
+    ],
+    [
+      "'  true true  true'",
+      155
+    ],
+    [
+      "'  true\\nyou can'",
+      116
+    ],
+    [
+      "'  true true\\n\\n'",
+      83
+    ],
+    [
+      "'  true\\n\\n##'",
+      58
+    ],
+    [
+      "'  true true true true'",
+      51
+    ],
+    [
+      "'  true\\n\\nyou'",
+      43
+    ],
+    [
+      "'  true\\n\\\\end'",
+      41
+    ],
+    [
+      "'  true\\n you can'",
+      40
+    ]
+  ],
+  "n_distinct_prompts": 2393
+}

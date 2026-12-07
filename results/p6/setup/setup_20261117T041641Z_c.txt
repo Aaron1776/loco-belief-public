@@ -1,0 +1,14 @@
+Tue Nov 17 04:17:22 AM UTC 2026
+== step versions
++ docker exec -u 1000:1000 loco-p6onto bash -c 'java -version 2>&1; java $ROBOT_JAVA_ARGS -jar /opt/robot/robot.jar --version; sha256sum /opt/robot/robot.jar; dpkg -s openjdk-17-jre-headless | grep -E "^(Package|Version|Architecture):"; echo ROBOT_JAVA_ARGS=$ROBOT_JAVA_ARGS'
+openjdk version "17.0.21.0.3" 2026-10-24
+OpenJDK Runtime Environment (build 17.0.21.0.3+1-1-24.04.1-Ubuntu)
+OpenJDK 64-Bit Server VM (build 17.0.21.0.3+1-1-24.04.1-Ubuntu, mixed mode, sharing)
+ROBOT version 1.9.11
+53cd275c8e4c0dad1fc2c1c34174876795cd7d6b6926e1444adcbb0cb3c7ab26  /opt/robot/robot.jar
+Package: openjdk-17-jre-headless
+Architecture: arm64
+Version: 17.0.21.0.3+1-1~24.04.1
+ROBOT_JAVA_ARGS=-Xmx24G
++ docker inspect -f 'memory={{.HostConfig.Memory}} nanocpus={{.HostConfig.NanoCpus}} networks={{json .NetworkSettings.Networks}} devices={{json .HostConfig.DeviceRequests}}' loco-p6onto
+memory=34359738368 nanocpus=8000000000 networks={} devices=null

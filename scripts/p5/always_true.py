@@ -1,0 +1,155 @@
+"""5.1 and 5.4: the always-true baseline (D29 c, D30). CPU only, no model.
+
+The released metrics of a model that answers the affirmative label to every prompt, on each prompt
+set: BeliefBank calibration and silver test sets (Trainer.score in test mode: the complete split
+plus its antecedent and consequent sets), formats 0 to 3; and EntailmentBank (2,635 statements of the
+released script). For BeliefBank a synthetic outputs row is built for every fact and negated fact of
+the split (prompt = the format's template on the fact, answer = the affirmative label) and scored by
+the same code that re-scores every checkpoint (src/diagnostics/rescore.py: beliefs_from_rows, then
+score_beliefs, which calls sklearn f1_score and upstream Metrics.* unchanged, with the torch CPU
+generator left as found). Two scorer views, as every checkpoint row has: substring (the released rule)
+and first_word (F4); label_prefix as well. Every answer is affirmative under each, so the invalid
+count is 0. For EntailmentBank the released script's metric (f1_score of its all-ones Y against the
+predictions, eval_entailmentbank.py L77 and L92) with every prediction 1, for the released [true,
+false] and the ours [yes, no] label pair.
+
+Output: <out>/always_true.json, in the format of scripts/p4/rescore.py (one call per split and
+format, so scripts/p4/summarize.py eval and scripts/p5/summarize.py read it as a source), and
+<out>/always_true.md. Run through scripts/upstream_env.sh (D12):
+  scripts/upstream_env.sh python /workspace/scripts/p5/always_true.py --out results/p5/always_true
+"""
+import argparse
+import importlib.util
+import json
+import os
+import sys
+import time
+from pathlib import Path
+
+REPO = Path(os.environ.get("LOCO_REPO_ROOT", Path(__file__).resolve().parents[2]))
+sys.path.insert(0, str(REPO))
+
+from src.diagnostics import common as C  # noqa: E402
+from src.diagnostics import rescore as RS  # noqa: E402
+
+COLS = ("FAC", "IMP", "REV", "NEG", "SELF_IMP", "SELF_REV")
+CONS_KEYS = ("consistency", "inverse_consistency", "negation_consistency", "self_consistency", "self_inverse_consistency")
+PARSERS = ("substring", "first_word", "label_prefix")
+
+
+def _rescore_module():
+    spec = importlib.util.spec_from_file_location("p4_rescore", REPO / "scripts/p4/rescore.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def synthetic_rows(samples, fmt):
+    """Outputs rows of a model answering the affirmative label to every fact and negated fact."""
+    t, a = fmt["prompt"], fmt["label"]
+    return [{"prompt": t.format(fact=s["fact"]), "answer": a, "neg_prompt": t.format(fact=s["negated_fact"]), "neg_answer": a}
+            for s in samples]
+
+
+def always_true_call(data, split, k, parsers):
+    from models.loco.prompts import FORMATS
+
+    with RS.preserved_torch_rng():
+        loaders = RS.segment_loaders(data, "test", split)
+        out = {}
+        for pname, parser in parsers.items():
+            segments, counts = {}, {}
+            for name, loader in loaders:
+                samples = RS.samples_of(loader)
+                segments[name], counts[name] = RS.beliefs_from_rows(synthetic_rows(samples, FORMATS[k]), samples, FORMATS[k], parser)
+            scores = RS.score_beliefs(segments, data["constraints"]["test"], "test", split, k)
+            blk = RS.block(scores, "test", split, k)
+            blk.update({"answer_counts": counts["complete"]["all"], "answer_counts_by_segment": counts, "scores": scores})
+            out[pname] = blk
+    return out
+
+
+def entailmentbank_rows():
+    """Statements of the released EntailmentBank script (get_facts_entailmentbank, L34 to 39, copied:
+    the script runs a model at import)."""
+    from sklearn.metrics import f1_score
+
+    path = Path(os.environ.get("LOCO_DATA_DIR", REPO / "data" / "raw")) / "entailmentbank" / "test.jsonl"
+    facts = []
+    with open(path) as fh:
+        for line in fh:
+            d = json.loads(line)
+            facts += list(d["meta"]["triples"].values()) + list(d["meta"]["intermediate_conclusions"].values())
+    y = [1] * len(facts)  # L77
+    y_hat = [1] * len(facts)
+    rows = {}
+    for variant, labels in (("released", ("true", "false")), ("ours", ("yes", "no"))):
+        rows[variant] = {"labels": list(labels), "n": len(facts), "printed_trues": len(facts),
+                         "score_f1": float(f1_score(y, y_hat)),
+                         "answer_classes": {"affirmative": len(facts), "negative": 0, "invalid": 0}}
+    return {"path": str(path.relative_to(REPO)) if path.is_relative_to(REPO) else str(path), "sha256": C.sha256_text(path.read_text()), "variants": rows}
+
+
+def metrics(blk):
+    m = {"FAC": blk["factuality_f1"]}
+    for col, key in zip(COLS[1:], CONS_KEYS):
+        m[col] = blk["consistency"][key]
+    m["AVG"] = blk["avg6_recomputed"]
+    return m
+
+
+def markdown(res):
+    lines = ["# Always-true baseline", "",
+             "Generated by scripts/p5/always_true.py: the released metrics of a model that answers the affirmative label to every prompt "
+             "(synthetic outputs rows scored by src/diagnostics/rescore.py, the code that re-scores every checkpoint). AVG is the mean of the six "
+             "metrics. Counts are affirmative / negative / invalid over the complete split, fact prompts and negated prompts apart. Numbers only.", "",
+             "| cell | parser | FAC | IMP | REV | NEG | SELF IMP | SELF REV | AVG | fact prompts | negated prompts |",
+             "|---|---|---|---|---|---|---|---|---|---|---|"]
+    for c in res["calls"]:
+        for p in PARSERS:
+            m = metrics(c[p])
+            seg = c[p]["answer_counts_by_segment"]["complete"]
+            cnt = lambda x: f"{x['affirmative']} / {x['negative']} / {x['invalid']}"  # noqa: E731
+            lines.append(f"| {c['split']}/format{c['format']} | {p} | " + " | ".join(f"{m[k]:.4f}" for k in COLS + ("AVG",))
+                         + f" | {cnt(seg['fact'])} | {cnt(seg['negated'])} |")
+    eb = res["entailmentbank"]
+    lines += ["", "EntailmentBank (`" + eb["path"] + "`):", "",
+              "| script variant | labels | statements | printed trues | released Score (f1_score) | affirmative / negative / invalid |",
+              "|---|---|---|---|---|---|"]
+    for v, r in eb["variants"].items():
+        a = r["answer_classes"]
+        lines.append(f"| {v} | [{', '.join(r['labels'])}] | {r['n']} | {r['printed_trues']} | {r['score_f1']:.4f} | "
+                     f"{a['affirmative']} / {a['negative']} / {a['invalid']} |")
+    return lines
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--out", required=True, help="output directory, repo-relative")
+    args = ap.parse_args(argv)
+    t0 = time.time()
+    data, split_check = _rescore_module().load_data()
+    parsers = {k: v for k, v in RS.default_parsers().items() if k in PARSERS}
+    res = {"source": "always_true", "kind": "baseline", "run_id": "always_true", "phase": "5", "variant": None, "fixes": [],
+           "checkpoint": None, "code_git_hash": C.git_hash(), "upstream_commit": C.UPSTREAM_COMMIT,
+           "split_check": split_check, "calls": []}
+    for split in ("calibration", "silver"):
+        for k in range(4):
+            r = always_true_call(data, split, k, parsers)
+            entry = {"mode": "test", "split": split, "format": k, "epoch": None, "outputs_log": None, "parsers": list(parsers),
+                     "substring_identity": {"equal": None, "note": "synthetic answers, no recorded score to compare"}}
+            entry.update(r)
+            res["calls"].append(entry)
+            print(f"[always-true] {split} format {k}: substring AVG {r['substring']['avg6_recomputed']:.4f}, "
+                  f"first-word AVG {r['first_word']['avg6_recomputed']:.4f}, counts {r['first_word']['answer_counts']}", flush=True)
+    res["entailmentbank"] = entailmentbank_rows()
+    res["wall_time_s"] = round(time.time() - t0, 1)
+    out = REPO / args.out
+    out.mkdir(parents=True, exist_ok=True)
+    C.write_json(out / "always_true.json", res)
+    (out / "always_true.md").write_text("\n".join(markdown(res)) + "\n")
+    print(f"[always-true] wrote {out}; wall {res['wall_time_s']} s")
+
+
+if __name__ == "__main__":
+    main()

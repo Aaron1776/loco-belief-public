@@ -1,0 +1,92 @@
+{
+  "applies_to": [
+    "configs/repro/train_llama2_7b_implication.json",
+    "configs/repro/train_llama2_7b_all.json",
+    "configs/repro/train_llama2_7b_negation.json"
+  ],
+  "purpose": "Reconstruction of the missing upstream configs/train_llama2.json (plan C14, U2, task 3.1). The three files differ only in constraint_type. Paper pages refer to the ICLR 2025 PDF (11510_Logically_Consistent_Lan-2.pdf); upstream lines refer to ddidacus/loco-llm at e3fe10231a7a80308a4924050fb9c5eb6608f4fe.",
+  "variant_mapping": "implication = F-IMP (C19, run name in scripts/experiments/eval_entailmentbank.py L73); all = SUPER (scripts/train_llama.sh run name super-loco-llama-3.1-8b with --constraint_type all); negation = NEG (upstream configs/train_macaw.json constraint_type negation; U9)",
+  "keys": {
+    "model": {
+      "value": "NousResearch/Llama-2-7b-hf",
+      "source": "D16: revision 8efe6c9b93655b934e27bd9981e3ec13e55aee9d, the model the released EntailmentBank script loads (scripts/experiments/eval_entailmentbank.py L45, C19); weights identical to meta-llama/Llama-2-7b-hf (verification V2). Upstream train_llama.json names meta-llama/Llama-3.1-8B.",
+      "status": "decided"
+    },
+    "epochs": {
+      "value": 5,
+      "source": "paper Section 5.2, page 8 ('we fine-tune our models for 5 epochs'); upstream configs/train_llama.json epochs 5",
+      "status": "paper and code agree"
+    },
+    "val_interval": {
+      "value": 1,
+      "source": "upstream configs/train_llama.json (every released train config uses 1); not stated in the paper. Effect: Trainer.run_train validates before every epoch (trainer.py L147 to 149)",
+      "status": "code"
+    },
+    "lr": {
+      "value": 0.0003,
+      "source": "paper Section 5.2, page 8 ('learning rate fixed to 3e-4'); upstream train_llama.json lr 0.0003 and trainer.py DEFAULT_CONFIG lr 0.0003",
+      "status": "paper and code agree"
+    },
+    "batch_size": {
+      "value": 64,
+      "source": "paper Section 5.2, page 8 ('batch size 64'); upstream train_llama.json batch_size 64. The loader batch is batch_size // accumulation_steps (trainer.py L71)",
+      "status": "paper and code agree"
+    },
+    "accumulation_steps": {
+      "value": 1,
+      "source": "guessed, D20. upstream configs/train_llama.json (the LLaMA-3.1 config, the only released LLaMA training config) uses 1; configs/eval_llama.json and configs/train_mistral.json use 16 (micro-batch 4). The paper's LLaMA-2 setting (Section 5.2, page 8) states batch size 64 and no accumulation; Section 5.1, page 7, states batch size 4 with gradient accumulation (64/16 steps) for the smaller models",
+      "status": "guessed"
+    },
+    "wandb": {
+      "value": false,
+      "source": "D8 (wandb not installed); upstream configs default to true. With false, run.py L121 passes wandb_run None and Trainer.log_step prints instead (trainer.py L61, L119). Shim S-wandb covers the top-level import (V10)",
+      "status": "deviation, logged"
+    },
+    "task": {
+      "value": "train",
+      "source": "upstream train_llama.json; run.py L68 to 69 dispatches to Trainer.run_train",
+      "status": "code"
+    },
+    "training": {
+      "value": "combined",
+      "source": "upstream train_llama.json and trainer.py DEFAULT_CONFIG; run_train(mode) prints the mode and runs the constraint epoch (trainer.py L141 to 153)",
+      "status": "code"
+    },
+    "verbose": {
+      "value": true,
+      "source": "upstream train_llama.json; only toggles the tqdm bar in get_beliefs_facts (trainer.py L300 to 301)",
+      "status": "code"
+    },
+    "parallel": {
+      "value": false,
+      "source": "upstream train_llama.json; paper Section 5.2, page 8: one A100-40GB GPU. run.py L139 to 141 runs main() in a single process",
+      "status": "paper and code agree"
+    },
+    "quantization": {
+      "value": true,
+      "source": "paper Section 5.2, page 8 ('4-bit quantization and LoRA'); upstream train_llama.json quantization true. Selects the 4-bit NF4, double quantization, bfloat16 compute branch with LoRA r=128, alpha=16, dropout 0.05 on all linear layers (models/loco/model.py L254 to 276, C22), pad token = eos and right padding (L266 to 267, C9)",
+      "status": "paper and code agree"
+    },
+    "random_split": {
+      "value": -1,
+      "source": "upstream train_llama.json; the key is read nowhere in the released code (grep over run.py, trainer.py, dataset/, utils/, models/), kept for fidelity to the released config shape",
+      "status": "code, inert"
+    },
+    "constraint_type": {
+      "value": "implication | all | negation",
+      "source": "upstream run.py L95 and L123 to 124: the command-line --constraint_type (required) is written into config['constraint_type']; scripts/train_llama.sh passes all. Stored in the file so each config is one run (plan section 12); the driver applies it as run.py does",
+      "status": "code"
+    }
+  },
+  "implied_settings_not_in_the_config": {
+    "optimizer": "AdamW(model.parameters(), lr=config['lr']) (run.py L44); torch.optim.AdamW defaults betas (0.9, 0.999), eps 1e-8, weight_decay 0.01",
+    "weight_decay": "not a guess: torch's AdamW default weight_decay 0.01 equals the paper's 'default weight decay 1e-2' (Section 5.2, page 8), so the released call reproduces the paper's value without a config key. Recorded at runtime in results.json (runtime.optimizer.defaults)",
+    "lr_scheduler": "False: run.py L135 to 136 sets config['lr_scheduler'] True only when --lr_scheduler is passed, and scripts/train_llama.sh passes no such flag; the paper says the learning rate is 'fixed' (page 8). The driver sets False as run.py does",
+    "seeds": "torch.manual_seed(1337) then random.seed(1337) (run.py L28 to 29, C15); not configurable in the released code",
+    "training_formats": "formats 0 and 1 drawn with random.choice([0, 1]) per batch (trainer.py L230, C5); paper Section 5.2, page 8 and Appendix F.2: two label sets, one chosen with 50% chance per batch",
+    "generation": "MAX_GEN_TOKENS 4 (model.py L296); paper page 8: generation limited to 4 tokens. Used by the in-run validation and final test, not by training",
+    "lora": "r 128, lora_alpha 16, lora_dropout 0.05, bias none, target modules find_all_linear_names (model.py L268 to 275, C22); the paper (page 8) says only 'LoRA'",
+    "detect_anomaly": "torch.autograd.set_detect_anomaly(True) at run.py L17 (C17), kept as released unless --no-detect-anomaly is approved",
+    "checkpoint_naming": "upstream saves to <checkpoints_path>/epoch-<e>-<constraint_type>_Llama-2-7b-hf (trainer.py L99, L165); the driver sets checkpoints_path to checkpoints/<run_id> with run_id 3_<variant>_published_f01_1337 (plan section 12; f01 = formats 0 and 1 at random)"
+  }
+}

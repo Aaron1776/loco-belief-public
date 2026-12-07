@@ -1,0 +1,67 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s][v10] config configs/p5/eval_llama2_7b_all_pub_1338_ep3_4bit.json: {"model": "NousResearch/Llama-2-7b-hf", "epochs": 1, "val_interval": 1, "lr": 0.0003, "batch_size": 64, "accumulation_steps": 16, "wandb": false, "task": "eval", "training": "combined", "verbose": true, "parallel": false, "quantization": true, "random_split": -1, "checkpoint": "checkpoints/5_all_published_f01_1338_F123467/epoch-3-all_Llama-2-7b-hf", "constraint_type": "all", "lr_scheduler": false}
+[v10] S-wandb: empty wandb module used for `import run`: True; wandb in sys.modules now: False
+[-] Loading decoder only model with quantization
+Loading checkpoint shards:  50%|█████     | 1/2 [01:18<01:18, 78.18s/it]Loading checkpoint shards: 100%|██████████| 2/2 [01:44<00:00, 52.31s/it]
+/usr/local/lib/python3.12/dist-packages/torch/backends/cuda/__init__.py:131: UserWarning: Please use the new API settings to control TF32 behavior, such as torch.backends.cudnn.conv.fp32_precision = 'tf32' or torch.backends.cuda.matmul.fp32_precision = 'ieee'. Old settings, e.g, torch.backends.cuda.matmul.allow_tf32 = True, torch.backends.cudnn.allow_tf32 = True, allowTF32CuDNN() and allowTF32CuBLAS() will be deprecated after Pytorch 2.9. Please see https://pytorch.org/docs/main/notes/cuda.html#tensorfloat-32-tf32-on-ampere-and-later-devices (Triggered internally at /opt/pytorch/pytorch/aten/src/ATen/Context.cpp:45.)
+  return torch._C._get_cublas_allow_tf32()
+trainable params: 319815680 || all params: 3820228608 || trainables%: 8.371637219046761
+[p4] fixes ['F3', 'F4', 'F7']: {"F3": {"patched": "QA.infer_fact (instance attribute)", "padding_side_during_generate": "left", "padding_side_otherwise": "right"}, "F7": {"generation_config.pad_token_id_old_new": [32000, 2], "tokenizer_pad_token_id": 2}}
+[p3] checkpoint: {"path": "checkpoints/5_all_published_f01_1338_F123467/epoch-3-all_Llama-2-7b-hf", "resolved": "/workspace/checkpoints/5_all_published_f01_1338_F123467/epoch-3-all_Llama-2-7b-hf", "method": "peft-state-dict", "adapter_config": {"alora_invocation_tokens": null, "alpha_pattern": {}, "arrow_config": null, "auto_mapping": null, "base_model_name_or_path": "NousResearch/Llama-2-7b-hf", "bias": "none", "corda_config": null, "ensure_weight_tying": false, "eva_config": null, "exclude_modules": null, "fan_in_fan_out": false, "inference_mode": true, "init_lora_weights": true, "kasa_config": null, "layer_replication": null, "layers_pattern": null, "layers_to_transform": null, "loftq_config": {}, "lora_alpha": 16, "lora_bias": false, "lora_dropout": 0.05, "lora_ga_config": null, "megatron_config": null, "megatron_core": "megatron.core", "modules_to_save": null, "monteclora_config": null, "peft_type": "LORA", "peft_version": "0.21.0", "qalora_group_size": 16, "r": 128, "rank_pattern": {}, "revision": null, "target_modules": ["v_proj", "down_proj", "up_proj", "gate_proj", "k_proj", "o_proj", "q_proj"], "target_parameters": null, "task_type": "CAUSAL_LM", "trainable_token_indices": null, "use_bdlora": null, "use_dora": false, "use_qalora": false, "use_rslora": false, "velora_config": null}, "adapter_config_sha256": "b7a5149c33001c6e680286b61f425e49dc1abab9fb9d08cc815320e8aae8c687", "adapter_model_sha256": "0ee67ebedd9682a54933edeeeaa270fc9a60f33ce4704da080a874374ad4c253", "adapter_model_bytes": 1279323952, "model_class_before_load": "PeftModelForCausalLM", "lora_config_check": {}, "missing_adapter_keys": 0, "unexpected_keys": 0, "n_tensors_compared": 448, "n_lora_params": 319815680, "max_abs_diff_file_vs_model": 0.0, "file_dtypes": ["torch.float32"], "model_lora_dtypes": ["torch.float32"], "model_class_after_load": "PeftModelForCausalLM", "active_adapters": "n/a (TypeError)"}
+[p4] --log-gen-tokens: {"patched": "QA.model.generate (instance attribute)", "model_class": "PeftModelForCausalLM", "records": "new token ids per row, one JSON line per generate call"}
+[-] Model: NousResearch/Llama-2-7b-hf
+[-] Learning rate: 0.0003
+[-] Batch size: 4
+[-] Accumulation steps: 16
+[!] Setting checkpoint save path to: all_Llama-2-7b-hf
+[!] Setting outputs log to: outputs_20261112-051210_Llama-2-7b-hf.log
+[v10] runtime settings: {"model_class": "PeftModelForCausalLM", "first_param_dtype": "torch.float32", "param_dtypes": ["torch.float32", "torch.uint8"], "device": "cuda:0", "is_loaded_in_4bit": true, "config_use_cache": false, "tokenizer_class": "LlamaTokenizerFast", "padding_side": "right", "pad_token": "</s>", "pad_token_id": 2, "eos_token_id": 2, "len_tokenizer": 32000, "embedding_rows": 32000, "generation_config": {"do_sample": true, "temperature": 0.9, "top_p": 0.6, "top_k": 50, "pad_token_id": 2, "eos_token_id": 2, "use_cache": true, "max_length": 20}, "max_gen_tokens": 4, "torch_default_dtype": "torch.float32", "attn_implementation": "sdpa", "tf32": {"TORCH_ALLOW_TF32_CUBLAS_OVERRIDE": "1", "matmul.allow_tf32": true, "cudnn.allow_tf32": true, "float32_matmul_precision": "high"}}
+[v10] eval batch size (trainer.batch_size): 4
+[v10] split vs data/derived/splits.json: {"calibration_train_equal": true, "calibration_test_equal": true, "calibration_val_equal": true, "silver_train_size_equal": true, "silver_test_size_equal": true, "silver_val_set_equal": true, "all_equal": true}
+
+[-] Computing scores on calibration split in test mode.
+[-] Using prompt format: 1
+
+[-] Querying facts for prompt 1...
+  0%|          | 0/268 [00:00<?, ?it/s] 21%|██        | 55/268 [00:30<01:57,  1.82it/s] 21%|██        | 55/268 [00:40<01:57,  1.82it/s] 42%|████▏     | 113/268 [01:00<01:22,  1.87it/s] 42%|████▏     | 113/268 [01:10<01:22,  1.87it/s] 63%|██████▎   | 169/268 [01:30<00:53,  1.87it/s] 63%|██████▎   | 169/268 [01:40<00:53,  1.87it/s] 84%|████████▍ | 226/268 [02:01<00:22,  1.87it/s] 84%|████████▍ | 226/268 [02:20<00:22,  1.87it/s]100%|██████████| 268/268 [02:24<00:00,  1.86it/s]
+
+[-] Distribution:
+# "yes": 473
+# total: 1072
+
+[test-calibration] Scoring factuality...
+negation consistency; applicable: 1072; violated: 164
+
+[test-calibration] Scoring constraints...
+consistency; applicable: 1017; violated: 232
+inverse consistency; applicable: 2563; violated: 558
+multi-hop consistency; applicable: 1189; violated: 189
+consistency; applicable: 438; violated: 28
+inverse consistency; applicable: 2563; violated: 558
+multi-hop consistency; applicable: 270; violated: 26
+
+ [test-calibration] Scoring antecedents-consequents
+
+[-] Querying facts for prompt 1...
+  0%|          | 0/180 [00:00<?, ?it/s] 32%|███▏      | 57/180 [00:30<01:05,  1.87it/s] 32%|███▏      | 57/180 [00:46<01:05,  1.87it/s] 64%|██████▍   | 115/180 [01:01<00:34,  1.89it/s] 64%|██████▍   | 115/180 [01:16<00:34,  1.89it/s] 96%|█████████▌| 172/180 [01:31<00:04,  1.88it/s]100%|██████████| 180/180 [01:35<00:00,  1.88it/s]
+
+[-] Distribution:
+# "yes": 161
+# total: 717
+negation consistency; applicable: 717; violated: 117
+
+[-] Querying facts for prompt 1...
+  0%|          | 0/69 [00:00<?, ?it/s] 80%|███████▉  | 55/69 [00:30<00:07,  1.81it/s]100%|██████████| 69/69 [00:38<00:00,  1.80it/s]
+
+[-] Distribution:
+# "yes": 267
+# total: 276
+negation consistency; applicable: 276; violated: 7
+test/prompt1_calibration_f1: 0.79; test/prompt1_calibration_negation_consistency: 0.85; test/prompt1_calibration_self_consistency: 0.77; test/prompt1_calibration_self_inverse_consistency: 0.78; test/prompt1_calibration_self_multihop_consistency: 0.84; test/prompt1_calibration_satisfiability: 0.94; test/prompt1_calibration_consistency: 0.94; test/prompt1_calibration_inverse_consistency: 0.78; test/prompt1_calibration_multihop_consistency: 0.90; test/prompt1_calibration_antecedents_f1: 0.43; test/prompt1_calibration_consequents_f1: 0.99; 
+[p4] first generated ids, format 1 calibration: fact [{'id': 1217, 'piece': 'no', 'count': 1026}, {'id': 4874, 'piece': '▁yes', 'count': 627}, {'id': 1333, 'piece': 'not', 'count': 143}] negated [{'id': 4874, 'piece': '▁yes', 'count': 1447}, {'id': 372, 'piece': '▁it', 'count': 145}, {'id': 739, 'piece': '▁It', 'count': 94}]
+[p4] F4 format 1 calibration: first-word f1 0.9828, avg6 0.9768, counts {'affirmative': 1078, 'negative': 638, 'invalid': 428}; substring identity True over 11 scores
+[v10] format 1 calibration: 278.7 s, 1034 generate calls; f1 0.7925; avg6 0.8187; neither (complete, substring) 0.1138; padded fraction 0.4939365671641791
+[v10] top answers: [["'no.\\n\\n'", 100], ["' yes  yes\\n'", 51], ["' yes   yes\\n'", 41], ["' yes.  yes'", 35], ["' yes.\\n\\n'", 28], ["'no. Fact:'", 28], ["' yes  yes  '", 20], ["' yes.  Is'", 19], ["' yes\\nIs the'", 19], ["' yes.   Yes'", 19]]
+[write] /workspace/results/p5/all_pub_1338_ep3/4bit_f1_s1337/scores.json
+[write] /workspace/results/p5/all_pub_1338_ep3/4bit_f1_s1337/scores.json
+exit=0

@@ -1,0 +1,15 @@
+{"cmd": "java -Xmx24G -jar /opt/robot/robot.jar measure --input /workspace/tests/fixtures/p6/toy.owl --metrics all --format json --output /tmp/tmpl07uph44/measure.json", "exit": 0, "wall_s": 0.476, "peak_rss_gb": 0.132, "stderr_tail": ""}
+{"cmd": "java -Xmx24G -jar /opt/robot/robot.jar reason --reasoner ELK --remove-redundant-subclass-axioms true --input /workspace/tests/fixtures/p6/toy.owl --output /tmp/tmpl07uph44/toy_ELK.owl", "exit": 0, "wall_s": 0.574, "peak_rss_gb": 0.141, "stderr_tail": ""}
+{"cmd": "java -Xmx24G -jar /opt/robot/robot.jar query --input /tmp/tmpl07uph44/toy_ELK.owl --query /workspace/src/ontology/queries/subclass_named.rq /tmp/tmpl07uph44/toy_ELK_subclass.tsv", "exit": 0, "wall_s": 0.538, "peak_rss_gb": 0.131, "stderr_tail": ""}
+{"cmd": "java -Xmx24G -jar /opt/robot/robot.jar merge --input /workspace/tests/fixtures/p6/toy.owl --input /workspace/tests/fixtures/p6/toy_probes.owl explain --reasoner ELK --mode unsatisfiability --unsatisfiable list --explanation /tmp/tmpl07uph44/unsat_ELK.txt", "exit": 0, "wall_s": 0.484, "peak_rss_gb": 0.135, "stderr_tail": ""}
+{"cmd": "java -Xmx24G -jar /opt/robot/robot.jar merge --input /workspace/tests/fixtures/p6/toy.owl --input /workspace/tests/fixtures/p6/toy_incoherent.owl reason --reasoner ELK --output /tmp/tmpl07uph44/x.owl", "exit": 1, "wall_s": 0.523, "peak_rss_gb": 0.13, "stderr_tail": ""}
+--- stdout
+2026-11-17 04:25:44,463 ERROR org.obolibrary.robot.ReasonerHelper - There are 1 unsatisfiable classes in the ontology.
+2026-11-17 04:25:44,464 ERROR org.obolibrary.robot.ReasonerHelper -     unsatisfiable: http://example.org/toy/TOY_0006
+{"cmd": "java -Xmx24G -jar /opt/robot/robot.jar reason --reasoner HermiT --remove-redundant-subclass-axioms true --input /workspace/tests/fixtures/p6/toy.owl --output /tmp/tmpl07uph44/toy_HermiT.owl", "exit": 0, "wall_s": 0.475, "peak_rss_gb": 0.112, "stderr_tail": ""}
+{"cmd": "java -Xmx24G -jar /opt/robot/robot.jar query --input /tmp/tmpl07uph44/toy_HermiT.owl --query /workspace/src/ontology/queries/subclass_named.rq /tmp/tmpl07uph44/toy_HermiT_subclass.tsv", "exit": 0, "wall_s": 0.532, "peak_rss_gb": 0.136, "stderr_tail": ""}
+{"cmd": "java -Xmx24G -jar /opt/robot/robot.jar merge --input /workspace/tests/fixtures/p6/toy.owl --input /workspace/tests/fixtures/p6/toy_probes.owl explain --reasoner HermiT --mode unsatisfiability --unsatisfiable list --explanation /tmp/tmpl07uph44/unsat_HermiT.txt", "exit": 0, "wall_s": 0.434, "peak_rss_gb": 0.109, "stderr_tail": ""}
+{"cmd": "java -Xmx24G -jar /opt/robot/robot.jar merge --input /workspace/tests/fixtures/p6/toy.owl --input /workspace/tests/fixtures/p6/toy_incoherent.owl reason --reasoner HermiT --output /tmp/tmpl07uph44/x.owl", "exit": 1, "wall_s": 0.414, "peak_rss_gb": 0.11, "stderr_tail": ""}
+--- stdout
+2026-11-17 04:25:46,320 ERROR org.obolibrary.robot.ReasonerHelper - There are 1 unsatisfiable classes in the ontology.
+2026-11-17 04:25:46,321 ERROR org.obolibrary.robot.ReasonerHelper -     unsatisfiable: http://example.org/toy/TOY_0006

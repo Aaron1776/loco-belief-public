@@ -1,0 +1,46 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.pinned-hf
+#1 transferring dockerfile: 3.26kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/pysdd-0211:latest
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/8] FROM docker.io/library/pysdd-0211:latest
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 93B done
+#5 DONE 0.0s
+
+#6 [2/8] COPY constraints-pinned-hf.txt requirements-pinned-hf.txt /opt/loco/
+#6 CACHED
+
+#7 [4/8] RUN pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cu130 torch==2.10.0+cu130
+#7 CACHED
+
+#8 [3/8] RUN pip install --no-cache-dir pip==24.2
+#8 CACHED
+
+#9 [5/8] RUN pip install --no-cache-dir -c /opt/loco/constraints-pinned-hf.txt -r /opt/loco/requirements-pinned-hf.txt
+#9 CACHED
+
+#10 [6/8] RUN groupadd -g 1000 loco && useradd -u 1000 -g 1000 -m -s /bin/bash loco
+#10 DONE 0.3s
+
+#11 [7/8] RUN python -c "import sys, torch, transformers, tokenizers, peft, accelerate, bitsandbytes, pysdd.sdd; from importlib.metadata import version as v; print('python', sys.version.split()[0], 'torch', torch.__version__, 'cuda', torch.version.cuda, 'transformers', transformers.__version__, 'tokenizers', tokenizers.__version__, 'peft', peft.__version__, 'accelerate', accelerate.__version__, 'bitsandbytes', v('bitsandbytes'), 'pysdd', v('pysdd'))"
+#11 1.503 /usr/local/lib/python3.10/site-packages/transformers/utils/generic.py:260: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+#11 1.503   torch.utils._pytree._register_pytree_node(
+#11 2.441 python 3.10.13 torch 2.10.0+cu130 cuda 13.0 transformers 4.32.0 tokenizers 0.13.3 peft 0.9.0 accelerate 0.28.0 bitsandbytes 0.50.2 pysdd 0.2.11
+#11 DONE 3.4s
+
+#12 exporting to image
+#12 exporting layers 0.1s done
+#12 writing image sha256:418abf173e316856ba490b56c537e55416e20e4c1e15ad55090fb8ff43dc7d86 done
+#12 naming to docker.io/library/loco-belief:pinned-hf done
+#12 DONE 0.1s

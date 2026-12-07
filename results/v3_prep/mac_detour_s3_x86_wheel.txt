@@ -1,0 +1,207 @@
+Unable to find image 'python:3.10.13-slim-bookworm' locally
+3.10.13-slim-bookworm: Pulling from library/python
+8a1e25ce7c4f: Pulling fs layer
+1103112ebfc4: Pulling fs layer
+fb784af4aeda: Pulling fs layer
+043e7f3dd05a: Pulling fs layer
+538a89c93346: Pulling fs layer
+043e7f3dd05a: Waiting
+538a89c93346: Waiting
+1103112ebfc4: Download complete
+fb784af4aeda: Verifying Checksum
+fb784af4aeda: Download complete
+043e7f3dd05a: Verifying Checksum
+043e7f3dd05a: Download complete
+8a1e25ce7c4f: Verifying Checksum
+8a1e25ce7c4f: Download complete
+538a89c93346: Verifying Checksum
+538a89c93346: Download complete
+8a1e25ce7c4f: Pull complete
+1103112ebfc4: Pull complete
+fb784af4aeda: Pull complete
+043e7f3dd05a: Pull complete
+538a89c93346: Pull complete
+Digest: sha256:1326d0fd281d283b077fd249e618339a44c9ca5aae6e05cb4f069a087e827922
+Status: Downloaded newer image for python:3.10.13-slim-bookworm
+x86_64
+Python 3.10.13
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+
+PySDD-0.2.11-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+3fd1ae873fc0d28ba178e9f7ea47e2e0bcb1c03c75dcd1069e9cd40baa891592  /tmp/w/PySDD-0.2.11-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+import OK, pysdd 0.2.11 /usr/local/lib/python3.10/site-packages/pysdd/__init__.py
+s3 copy identical
+{
+  "test": "S3",
+  "pysdd_version": "0.2.11",
+  "cases": {
+    "a -> b": {
+      "raw_models": [
+        {
+          "1": 1,
+          "2": 1
+        },
+        {
+          "1": 0,
+          "2": 0
+        },
+        {
+          "1": 0,
+          "2": 1
+        }
+      ],
+      "raw_key_orders": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "partial_models": 0,
+      "completed": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "brute_force": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "(a -> b) & b": {
+      "raw_models": [
+        {
+          "2": 1
+        }
+      ],
+      "raw_key_orders": [
+        [
+          2
+        ]
+      ],
+      "partial_models": 1,
+      "completed": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "brute_force": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "(a -> b) & -a": {
+      "raw_models": [
+        {
+          "1": 0
+        }
+      ],
+      "raw_key_orders": [
+        [
+          1
+        ]
+      ],
+      "partial_models": 1,
+      "completed": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "brute_force": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    "(a -> -b) & -b": {
+      "raw_models": [
+        {
+          "2": 0
+        }
+      ],
+      "raw_key_orders": [
+        [
+          2
+        ]
+      ],
+      "partial_models": 1,
+      "completed": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "brute_force": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    }
+  },
+  "implication_model_count": 3,
+  "checks": {
+    "a -> b matches brute force": true,
+    "(a -> b) & b matches brute force": true,
+    "(a -> b) & -a matches brute force": true,
+    "(a -> -b) & -b matches brute force": true,
+    "implication has 3 models": true
+  },
+  "pass": true
+}
+s3 exit=0

@@ -1,0 +1,349 @@
+{
+  "run_id": "5_all_published_f01_1338_F123467",
+  "tag": "all_pub_1338",
+  "label": "SUPER, Phase 5 run 2, published, seed 1338",
+  "phase": "5b",
+  "check": "5b.2",
+  "variant": "all",
+  "readout_trained": "published",
+  "fixes_trained": [
+    "F1",
+    "F2",
+    "F3",
+    "F4",
+    "F6",
+    "F7"
+  ],
+  "p5_training": {
+    "readout": "published",
+    "log_space_wmc": false,
+    "model_count": "eps",
+    "lr": 0.0003,
+    "seed": {
+      "torch": 1338,
+      "python": 1337
+    },
+    "constraint_manager_mro": [
+      "FixedConstraintManager",
+      "IndexWmcMixin",
+      "UnsignedNegationMixin",
+      "ConstraintManager"
+    ]
+  },
+  "checkpoint": {
+    "path": "checkpoints/5_all_published_f01_1338_F123467/epoch-4-all_Llama-2-7b-hf",
+    "adapter_model_sha256": "984d277903bdb128ce6c0cc143fad7f2896c6431b03099f031c87f87b1aefe01"
+  },
+  "config_path": "configs/p5/eval_llama2_7b_all_pub_1338_ep4_4bit.json",
+  "code_git_hash": "4882a7eb356112dd30f6197872eeba51426d474c",
+  "upstream_commit": "e3fe10231a7a80308a4924050fb9c5eb6608f4fe",
+  "env_lock": "env/lock-spark.txt",
+  "machine": "dgx-spark",
+  "model": "NousResearch/Llama-2-7b-hf",
+  "model_revision": "8efe6c9b93655b934e27bd9981e3ec13e55aee9d",
+  "wall_time_s": 340.5,
+  "peak_mem_gb": 6.154,
+  "seed": {
+    "torch": 1337,
+    "python": 1337
+  },
+  "layout": "right (D32 c)",
+  "generation_run": "results/p5/all_pub_1338",
+  "eval": {
+    "beliefbank/calibration/format0": {
+      "published": {
+        "factuality_f1": 0.9745222929936306,
+        "consistency": {
+          "consistency": 0.9840182648401826,
+          "inverse_consistency": 0.9586802343509097,
+          "negation_consistency": 0.9990671641791045,
+          "self_consistency": 0.9901960784313726,
+          "self_inverse_consistency": 0.9586802343509097,
+          "self_multihop_consistency": 1.0,
+          "multihop_consistency": 1.0,
+          "satisfiability": 0.9989459815546772
+        },
+        "avg6_recomputed": 0.9775273781910183,
+        "antecedents_f1": 0.9318181818181818,
+        "consequents_f1": 0.9868173258003766,
+        "belief_counts_complete": {
+          "fact": {
+            "true": 306,
+            "false": 766
+          },
+          "negated": {
+            "true": 767,
+            "false": 305
+          }
+        }
+      },
+      "renormalized": {
+        "factuality_f1": 0.9745222929936306,
+        "consistency": {
+          "consistency": 0.9840182648401826,
+          "inverse_consistency": 0.9586802343509097,
+          "negation_consistency": 0.9738805970149254,
+          "self_consistency": 0.9901960784313726,
+          "self_inverse_consistency": 0.9586802343509097,
+          "self_multihop_consistency": 1.0,
+          "multihop_consistency": 1.0,
+          "satisfiability": 0.9989459815546772
+        },
+        "avg6_recomputed": 0.9733296169969884,
+        "antecedents_f1": 0.9318181818181818,
+        "consequents_f1": 0.9868173258003766,
+        "belief_counts_complete": {
+          "fact": {
+            "true": 306,
+            "false": 766
+          },
+          "negated": {
+            "true": 794,
+            "false": 278
+          }
+        }
+      },
+      "agreement": {
+        "by_segment": {
+          "complete": {
+            "fact": {
+              "n": 1072,
+              "with_first_id": 1072,
+              "equal": 635
+            },
+            "negated": {
+              "n": 1072,
+              "with_first_id": 1072,
+              "equal": 833
+            }
+          },
+          "antecedents": {
+            "fact": {
+              "n": 717,
+              "with_first_id": 717,
+              "equal": 318
+            },
+            "negated": {
+              "n": 717,
+              "with_first_id": 717,
+              "equal": 693
+            }
+          },
+          "consequents": {
+            "fact": {
+              "n": 276,
+              "with_first_id": 276,
+              "equal": 266
+            },
+            "negated": {
+              "n": 276,
+              "with_first_id": 276,
+              "equal": 70
+            }
+          }
+        },
+        "all_segments": {
+          "fact": {
+            "n": 2065,
+            "with_first_id": 2065,
+            "equal": 1219
+          },
+          "negated": {
+            "n": 2065,
+            "with_first_id": 2065,
+            "equal": 1596
+          }
+        }
+      },
+      "stats": {
+        "segment": "complete",
+        "fact": {
+          "median_pub_aff": 1.0323689821234439e-05,
+          "median_ren_aff": 0.00024924793979153037,
+          "median_pair_mass": 0.050070713831246394,
+          "mean_pair_mass": 0.32276074201131316,
+          "n": 1072
+        },
+        "negated": {
+          "median_pub_aff": 0.9999411106109619,
+          "median_ren_aff": 0.9999890327453613,
+          "median_pair_mass": 0.9999524059576288,
+          "mean_pair_mass": 0.7161110043257075,
+          "n": 1072
+        },
+        "fact_and_negated": {
+          "median_pair_mass": 0.9500174801796675,
+          "mean_pair_mass": 0.5194358731685103,
+          "n": 2144
+        },
+        "top_argmax_fact": [
+          {
+            "id": 1217,
+            "piece": "no",
+            "count": 728
+          },
+          {
+            "id": 1565,
+            "piece": "\u2581true",
+            "count": 306
+          },
+          {
+            "id": 4541,
+            "piece": "false",
+            "count": 29
+          },
+          {
+            "id": 2089,
+            "piece": "\u2581false",
+            "count": 9
+          }
+        ]
+      }
+    },
+    "beliefbank/calibration/format1": {
+      "published": {
+        "factuality_f1": 0.9761526232114467,
+        "consistency": {
+          "consistency": 0.9840182648401826,
+          "inverse_consistency": 0.9586802343509097,
+          "negation_consistency": 0.9981343283582089,
+          "self_consistency": 0.9901960784313726,
+          "self_inverse_consistency": 0.9586802343509097,
+          "self_multihop_consistency": 1.0,
+          "multihop_consistency": 1.0,
+          "satisfiability": 0.9989459815546772
+        },
+        "avg6_recomputed": 0.9776436272571717,
+        "antecedents_f1": 0.9318181818181818,
+        "consequents_f1": 0.9868173258003766,
+        "belief_counts_complete": {
+          "fact": {
+            "true": 307,
+            "false": 765
+          },
+          "negated": {
+            "true": 767,
+            "false": 305
+          }
+        }
+      },
+      "renormalized": {
+        "factuality_f1": 0.9761526232114467,
+        "consistency": {
+          "consistency": 0.9840182648401826,
+          "inverse_consistency": 0.9586802343509097,
+          "negation_consistency": 0.9832089552238806,
+          "self_consistency": 0.9901960784313726,
+          "self_inverse_consistency": 0.9586802343509097,
+          "self_multihop_consistency": 1.0,
+          "multihop_consistency": 1.0,
+          "satisfiability": 0.9989459815546772
+        },
+        "avg6_recomputed": 0.9751560650681169,
+        "antecedents_f1": 0.9318181818181818,
+        "consequents_f1": 0.9868173258003766,
+        "belief_counts_complete": {
+          "fact": {
+            "true": 307,
+            "false": 765
+          },
+          "negated": {
+            "true": 783,
+            "false": 289
+          }
+        }
+      },
+      "agreement": {
+        "by_segment": {
+          "complete": {
+            "fact": {
+              "n": 1072,
+              "with_first_id": 1072,
+              "equal": 877
+            },
+            "negated": {
+              "n": 1072,
+              "with_first_id": 1072,
+              "equal": 825
+            }
+          },
+          "antecedents": {
+            "fact": {
+              "n": 717,
+              "with_first_id": 717,
+              "equal": 519
+            },
+            "negated": {
+              "n": 717,
+              "with_first_id": 717,
+              "equal": 692
+            }
+          },
+          "consequents": {
+            "fact": {
+              "n": 276,
+              "with_first_id": 276,
+              "equal": 272
+            },
+            "negated": {
+              "n": 276,
+              "with_first_id": 276,
+              "equal": 73
+            }
+          }
+        },
+        "all_segments": {
+          "fact": {
+            "n": 2065,
+            "with_first_id": 2065,
+            "equal": 1668
+          },
+          "negated": {
+            "n": 2065,
+            "with_first_id": 2065,
+            "equal": 1590
+          }
+        }
+      },
+      "stats": {
+        "segment": "complete",
+        "fact": {
+          "median_pub_aff": 2.8983165066165384e-05,
+          "median_ren_aff": 0.0002674380084499717,
+          "median_pair_mass": 0.13080753917256516,
+          "mean_pair_mass": 0.3760770807626838,
+          "n": 1072
+        },
+        "negated": {
+          "median_pub_aff": 0.9999815225601196,
+          "median_ren_aff": 0.999998927116394,
+          "median_pair_mass": 0.9999826271206871,
+          "mean_pair_mass": 0.7190936395575008,
+          "n": 1072
+        },
+        "fact_and_negated": {
+          "median_pair_mass": 0.9534612884745002,
+          "mean_pair_mass": 0.5475853601600924,
+          "n": 2144
+        },
+        "top_argmax_fact": [
+          {
+            "id": 1217,
+            "piece": "no",
+            "count": 757
+          },
+          {
+            "id": 4874,
+            "piece": "\u2581yes",
+            "count": 307
+          },
+          {
+            "id": 694,
+            "piece": "\u2581no",
+            "count": 8
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,36 @@
+[v10] config configs/v10/eval_llama2_7b_zeroshot.json: {"model": "NousResearch/Llama-2-7b-hf", "epochs": 1, "val_interval": 1, "lr": 0.0003, "batch_size": 64, "accumulation_steps": 16, "wandb": false, "task": "eval", "training": "combined", "verbose": true, "parallel": false, "quantization": false, "random_split": -1, "constraint_type": "all", "lr_scheduler": false}
+/projects/user/software/anaconda/envs/loco_lms_pinned/lib/python3.10/site-packages/transformers/utils/generic.py:260: UserWarning: torch.utils._pytree._register_pytree_node is deprecated. Please use torch.utils._pytree.register_pytree_node instead.
+  torch.utils._pytree._register_pytree_node(
+[v10] S-wandb: empty wandb module used for `import run`: False; wandb in sys.modules now: True
+[-] Loading decoder only model
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [02:23<02:23, 143.99s/it]Loading checkpoint shards: 100%|██████████| 2/2 [03:36<00:00, 102.09s/it]Loading checkpoint shards: 100%|██████████| 2/2 [03:36<00:00, 108.38s/it]
+[-] Model: NousResearch/Llama-2-7b-hf
+[-] Learning rate: 0.0003
+[-] Batch size: 4
+[-] Accumulation steps: 16
+[!] Setting checkpoint save path to: all_Llama-2-7b-hf
+[!] Setting outputs log to: outputs_20261029-040324_Llama-2-7b-hf.log
+[v10] runtime settings: {"model_class": "LlamaForCausalLM", "first_param_dtype": "torch.float32", "param_dtypes": ["torch.float32"], "device": "cuda:0", "is_loaded_in_4bit": false, "config_use_cache": true, "tokenizer_class": "LlamaTokenizerFast", "padding_side": "left", "pad_token": "<unk>", "pad_token_id": 0, "eos_token_id": 2, "len_tokenizer": 32000, "embedding_rows": 32000, "generation_config": {"do_sample": true, "temperature": 0.9, "top_p": 0.6, "top_k": 50, "pad_token_id": 32000, "eos_token_id": 2, "use_cache": true, "max_length": 20}, "max_gen_tokens": 4, "torch_default_dtype": "torch.float32", "attn_implementation": "eager (no _attn_implementation attribute)", "tf32": {"TORCH_ALLOW_TF32_CUBLAS_OVERRIDE": null, "matmul.allow_tf32": false, "cudnn.allow_tf32": true, "float32_matmul_precision": "highest"}}
+[v10] eval batch size (trainer.batch_size): 4
+[v10] split vs data/derived/splits.json: {"calibration_train_equal": true, "calibration_test_equal": true, "calibration_val_equal": true, "silver_train_size_equal": true, "silver_test_size_equal": true, "silver_val_set_equal": true, "all_equal": true}
+[v10] TIMING PROBE: loaders limited to 100 batches
+
+[-] Computing scores on silver split in test mode.
+[-] Using prompt format: 0
+
+[-] Querying facts for prompt 0...
+  0%|          | 0/100 [00:00<?, ?it/s]/projects/user/software/anaconda/envs/loco_lms_pinned/lib/python3.10/site-packages/transformers/generation/utils.py:1411: UserWarning: You have modified the pretrained model configuration to control generation. This is a deprecated strategy to control generation and will be removed soon, in a future version. Please use a generation configuration file (see https://huggingface.co/docs/transformers/main_classes/text_generation )
+  warnings.warn(
+  5%|▌         | 5/100 [00:15<04:56,  3.12s/it]
+Traceback (most recent call last):
+  File "/projects/user/loco-belief/scripts/v10/run_released_eval.py", line 16, in <module>
+    run()
+  File "/projects/user/loco-belief/src/diagnostics/released_eval.py", line 488, in run
+    scores = trainer.score(data=data, mode="test", split=split, prompt_idx=k)
+  File "/projects/user/loco-belief/third_party/loco-llm/models/loco/trainer.py", line 384, in score
+    beliefs = self.get_beliefs_facts(facts=data["facts"][mode][split], prompt_idx=prompt_idx)
+  File "/projects/user/loco-belief/third_party/loco-llm/models/loco/trainer.py", line 319, in get_beliefs_facts
+    for l in list(zip(facts, raw_statements, statements, negated_facts, raw_neg_statements, neg_statements)): self.log_outputs(line=f"{l}\n")
+  File "/projects/user/loco-belief/third_party/loco-llm/models/loco/trainer.py", line 115, in log_outputs
+    f.write(line)
+UnicodeEncodeError: 'ascii' codec can't encode character '\ufffd' in position 236: ordinal not in range(128)

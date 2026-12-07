@@ -1,0 +1,65 @@
+# CPU-only image with pysdd 0.2.11 (the upstream pin) for task V3, built on aarch64 (DGX Spark).
+#
+# Why this is not a plain `pip install pysdd==0.2.11` (see VERIFICATION_LOG.md, entry "V3 prep"):
+#   1. PyPI has no aarch64 Linux wheel for 0.2.11, only the sdist. Building the sdist in pip's
+#      isolated build env pulls the newest Cython (3.2), which cannot compile sdd.pyx.
+#      Fix: install Cython 0.29.37 first and build with --no-build-isolation.
+#   2. setup.py links the prebuilt pysdd/lib/sdd-2.0/lib/Linux/libsdd.a on any Linux machine,
+#      and that archive is x86-64 only. Fix: compile the SDD 2.0 C sources bundled in the same
+#      sdist (pysdd/lib/libsdd-2.0) into an aarch64 libsdd.a and put it in that path.
+#   3. Those sources define sdd_vtree_is_sub, hit_rate and ave_lookup_cost as C99 `inline`
+#      functions in include/sdd.h, so no linkable copy is emitted and `import pysdd.sdd` fails
+#      with "undefined symbol: sdd_vtree_is_sub". Fix: one extra translation unit that declares
+#      the three functions `extern` (standard C99 way to emit the external definition; the
+#      function bodies are unchanged).
+#
+# Deviation from upstream: the authors (Python 3.10.13 per environment.yml) most likely installed
+# the prebuilt cp310 manylinux x86-64 wheel, which links the prebuilt libsdd.a [UNVERIFIED]. Here libsdd is
+# compiled from the bundled source of the same SDD release (2.0). On an x86-64 host, the plain
+# wheel install (`pip install pysdd==0.2.11` on Python 3.10) is the more faithful route.
+#
+# Evidence: on 2026-10-13 smoke test S3 on this image gave output identical to the x86-64 wheel
+# (raw models, key orders, model order). The wheel run was a one-off Mac detour under emulation;
+# nothing here depends on it. See VERIFICATION_LOG.md "V3 prep" and results/v3_prep/.
+#
+# Build on the Spark (no context files needed):
+#   docker build -t pysdd-0211 - < env/Dockerfile.pysdd-0211
+# Contents: Python 3.10.13, pysdd 0.2.11, Cython 0.29.37, setuptools 68.2.2, wheel 0.41.2. No torch:
+# upstream utils/constraints.py does `import torch` (upstream pins pytorch 2.2.1), so the E1 test
+# for V3 needs torch added or a torch-free harness; that choice belongs to V3's design.
+
+FROM python:3.10.13-slim-bookworm
+
+ARG PYSDD_URL=https://files.pythonhosted.org/packages/e2/eb/26991dfeb4a9e6ffb5f2c51673e492b407a10de066836eb302cedd528d76/PySDD-0.2.11.tar.gz
+ARG PYSDD_SHA256=c1ab11c8e3ce98fb415bb233a87834bfb57c5c50c12a509e4cbf2e496117363d
+
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends gcc libc6-dev \
+ && rm -rf /var/lib/apt/lists/*
+
+# Build tools: Cython below 3 (sdd.pyx uses the compile-time IF statement that Cython 3.1+ rejects);
+# setuptools and wheel as pinned in upstream environment.yml.
+RUN pip install --no-cache-dir cython==0.29.37 setuptools==68.2.2 wheel==0.41.2
+
+WORKDIR /build
+RUN python -c "import urllib.request as u; u.urlretrieve('${PYSDD_URL}', 'PySDD-0.2.11.tar.gz')" \
+ && echo "${PYSDD_SHA256}  PySDD-0.2.11.tar.gz" | sha256sum -c - \
+ && tar xzf PySDD-0.2.11.tar.gz
+
+WORKDIR /build/PySDD-0.2.11
+RUN set -e; L=pysdd/lib/libsdd-2.0; mkdir -p /build/obj; \
+    printf '%s\n' '#include "sdd.h"' \
+      'extern int sdd_vtree_is_sub(const Vtree* vtree1, const Vtree* vtree2);' \
+      'extern float hit_rate(SddHash* hash);' \
+      'extern float ave_lookup_cost(SddHash* hash);' > /build/extern_inlines.c; \
+    for f in $(find $L/src -name '*.c' | sort) /build/extern_inlines.c; do \
+      gcc -O2 -std=c99 -fPIC -w -I$L -I$L/include -c "$f" -o "/build/obj/$(echo "$f" | tr '/' '_').o"; \
+    done; \
+    rm pysdd/lib/sdd-2.0/lib/Linux/libsdd.a; \
+    ar rcs pysdd/lib/sdd-2.0/lib/Linux/libsdd.a /build/obj/*.o; \
+    pip install --no-cache-dir --no-build-isolation .
+
+# Import check from / (inside the source tree the local pysdd/ folder would shadow the install).
+WORKDIR /
+RUN python -c "import pysdd.sdd, Cython, setuptools, sys; from importlib.metadata import version; \
+print('python', sys.version.split()[0], 'pysdd', version('pysdd'), 'cython', Cython.__version__, 'setuptools', setuptools.__version__)"

@@ -1,0 +1,441 @@
+{
+ "run_id": "v4_20261014-063437",
+ "phase": "2",
+ "check": "V4",
+ "variant": [
+  "implication",
+  "negation",
+  "all"
+ ],
+ "readout": null,
+ "fixes": [],
+ "train_format": null,
+ "seed": 1337,
+ "config_path": null,
+ "code_git_hash": "46dc1398a96ca5c7ddea6244954f254f7434ce26",
+ "upstream_commit": "e3fe10231a7a80308a4924050fb9c5eb6608f4fe",
+ "env_lock": "env/lock-pysdd-0211-torch.txt",
+ "machine": "dgx-spark",
+ "environment": {
+  "python": "3.10.13",
+  "pysdd": "0.2.11",
+  "torch": "2.2.1",
+  "numpy": "1.26.4",
+  "machine": "aarch64",
+  "upstream_commit": "e3fe10231a7a80308a4924050fb9c5eb6608f4fe"
+ },
+ "split_file": {
+  "path": "/workspace/data/derived/splits.json",
+  "source": "mod/p2-core@0f214d8",
+  "sha256": "3ad2e1c349e780a7ce6cf74b623b3ecdc14cf6f8a84fc07381c60d41470f387b",
+  "calibration_train_size": 717
+ },
+ "data_files_sha256": {
+  "constraints_v2.json": "3ff7d64eb381c696f0e73decf9324342fd61f4a3f1a388e8e5ad7a3c22ed4123",
+  "calibration_facts.json": "abf95f8ce5ee8fba1b68c14f35c9ea037e280ac068afc6ca9af4bf1370214214"
+ },
+ "data": {
+  "constraints_path": "/workspace/data/raw/beliefbank/constraints_v2.json",
+  "facts_path": "/workspace/data/raw/beliefbank/calibration_facts.json",
+  "n_links_forward": 2224,
+  "n_train_facts": 717,
+  "n_training_constraints": 12633
+ },
+ "probability_vectors": {
+  "per_constraint": 8,
+  "distribution": "uniform[0.05, 0.95]",
+  "rng": "numpy default_rng(1337), restarted per variant, drawn in constraint order"
+ },
+ "tolerance": {
+  "rel": 1e-09,
+  "abs": 1e-12
+ },
+ "variables": {
+  "1": "antecedent",
+  "2": "consequent",
+  "3": "neg_antecedent_statement",
+  "4": "neg_consequent_statement"
+ },
+ "push_legend": "per variable 1..n: '+' gradient step raises p_j, '-' lowers it, '0' no gradient",
+ "branches": {
+  "counts": {
+   "antecedent_only": 9736,
+   "both": 2814,
+   "consequent_only": 83
+  },
+  "by_sign_pair": {
+   "antecedent_only/s10": 228,
+   "antecedent_only/s11": 9508,
+   "both/s10": 2249,
+   "both/s11": 565,
+   "consequent_only/s11": 83
+  },
+  "by_grounding_values": {
+   "antecedent_only/g0-1": 9471,
+   "antecedent_only/g1-1": 265,
+   "both/g00": 2546,
+   "both/g01": 137,
+   "both/g10": 107,
+   "both/g11": 24,
+   "consequent_only/g-10": 73,
+   "consequent_only/g-11": 10
+  }
+ },
+ "eval": {
+  "implication": {
+   "summary": {
+    "n_training_constraints": 12633,
+    "upstream_raises": 0,
+    "mismatch_R1": 10,
+    "mismatch_R2": 10,
+    "signed_negation_clause_C29": 0,
+    "sign0_fact_in_trainer_inputs": 2477,
+    "upstream_raises_fraction": 0.0,
+    "mismatch_R1_fraction": 0.0007915776141850709,
+    "mismatch_R2_fraction": 0.0007915776141850709,
+    "signed_negation_clause_C29_fraction": 0.0,
+    "mismatch_R1_by_branch": {
+     "consequent_only": 10
+    },
+    "mismatch_R1_cases_all_or_none": true,
+    "mismatch_R2_cases_all_or_none": true
+   },
+   "cases": {
+    "implication-s10-g00": {
+     "n_constraints": 2103,
+     "upstream_raises": 0,
+     "mismatch_R1": 0,
+     "mismatch_R2": 0,
+     "branch": {
+      "both": 2103
+     },
+     "push_patterns_R1": {},
+     "push_patterns_R2": {}
+    },
+    "implication-s10-g01": {
+     "n_constraints": 39,
+     "upstream_raises": 0,
+     "mismatch_R1": 0,
+     "mismatch_R2": 0,
+     "branch": {
+      "both": 39
+     },
+     "push_patterns_R1": {},
+     "push_patterns_R2": {}
+    },
+    "implication-s10-g0x": {
+     "n_constraints": 219,
+     "upstream_raises": 0,
+     "mismatch_R1": 0,
+     "mismatch_R2": 0,
+     "branch": {
+      "antecedent_only": 219
+     },
+     "push_patterns_R1": {},
+     "push_patterns_R2": {}
+    },
+    "implication-s10-g10": {
+     "n_constraints": 107,
+     "upstream_raises": 0,
+     "mismatch_R1": 0,
+     "mismatch_R2": 0,
+     "branch": {
+      "both": 107
+     },
+     "push_patterns_R1": {},
+     "push_patterns_R2": {}
+    },
+    "implication-s10-g1x": {
+     "n_constraints": 9,
+     "upstream_raises": 0,
+     "mismatch_R1": 0,
+     "mismatch_R2": 0,
+     "branch": {
+      "antecedent_only": 9
+     },
+     "push_patterns_R1": {},
+     "push_patterns_R2": {}
+    },
+    "implication-s11-g00": {
+     "n_constraints": 443,
+     "upstream_raises": 0,
+     "mismatch_R1": 0,
+     "mismatch_R2": 0,
+     "branch": {
+      "both": 443
+     },
+     "push_patterns_R1": {},
+     "push_patterns_R2": {}
+    },
+    "implication-s11-g01": {
+     "n_constraints": 98,
+     "upstream_raises": 0,
+     "mismatch_R1": 0,
+     "mismatch_R2": 0,
+     "branch": {
+      "both": 98
+     },
+     "push_patterns_R1": {},
+     "push_patterns_R2": {}
+    },
+    "implication-s11-g0x": {
+     "n_constraints": 9252,
+     "upstream_raises": 0,
+     "mismatch_R1": 0,
+     "mismatch_R2": 0,
+     "branch": {
+      "antecedent_only": 9252
+     },
+     "push_patterns_R1": {},
+     "push_patterns_R2": {}
+    },
+    "implication-s11-g11": {
+     "n_constraints": 24,
+     "upstream_raises": 0,
+     "mismatch_R1": 0,
+     "mismatch_R2": 0,
+     "branch": {
+      "both": 24
+     },
+     "push_patterns_R1": {},
+     "push_patterns_R2": {}
+    },
+    "implication-s11-g1x": {
+     "n_constraints": 256,
+     "upstream_raises": 0,
+     "mismatch_R1": 0,
+     "mismatch_R2": 0,
+     "branch": {
+      "antecedent_only": 256
+     },
+     "push_patterns_R1": {},
+     "push_patterns_R2": {}
+    },
+    "implication-s11-gx0": {
+     "n_constraints": 73,
+     "upstream_raises": 0,
+     "mismatch_R1": 0,
+     "mismatch_R2": 0,
+     "branch": {
+      "consequent_only": 73
+     },
+     "push_patterns_R1": {},
+     "push_patterns_R2": {}
+    },
+    "implication-s11-gx1": {
+     "n_constraints": 10,
+     "upstream_raises": 0,
+     "mismatch_R1": 10,
+     "mismatch_R2": 10,
+     "branch": {
+      "consequent_only": 10
+     },
+     "push_patterns_R1": {
+      "upstream +0 | R1 0+": 80
+     },
+     "push_patterns_R2": {
+      "upstream +0 | R2 0+": 80
+     }
+    }
+   }
+  },
+  "negation": {
+   "summary": {
+    "n_training_constraints": 12633,
+    "upstream_raises": 0,
+    "mismatch_R1": 0,
+    "mismatch_R2": 0,
+    "signed_negation_clause_C29": 0,
+    "sign0_fact_in_trainer_inputs": 0,
+    "upstream_raises_fraction": 0.0,
+    "mismatch_R1_fraction": 0.0,
+    "mismatch_R2_fraction": 0.0,
+    "signed_negation_clause_C29_fraction": 0.0,
+    "mismatch_R1_by_branch": {},
+    "mismatch_R1_cases_all_or_none": true,
+    "mismatch_R2_cases_all_or_none": true
+   },
+   "cases": {
+    "negation-s11-gnone": {
+     "n_constraints": 12633,
+     "upstream_raises": 0,
+     "mismatch_R1": 0,
+     "mismatch_R2": 0,
+     "branch": {
+      "antecedent_only": 9736,
+      "both": 2814,
+      "consequent_only": 83
+     },
+     "push_patterns_R1": {},
+     "push_patterns_R2": {}
+    }
+   }
+  },
+  "all": {
+   "summary": {
+    "n_training_constraints": 12633,
+    "upstream_raises": 0,
+    "mismatch_R1": 0,
+    "mismatch_R2": 2477,
+    "signed_negation_clause_C29": 2477,
+    "sign0_fact_in_trainer_inputs": 2477,
+    "upstream_raises_fraction": 0.0,
+    "mismatch_R1_fraction": 0.0,
+    "mismatch_R2_fraction": 0.19607377503364204,
+    "signed_negation_clause_C29_fraction": 0.19607377503364204,
+    "mismatch_R1_by_branch": {},
+    "mismatch_R1_cases_all_or_none": true,
+    "mismatch_R2_cases_all_or_none": true
+   },
+   "cases": {
+    "all-s10-g00": {
+     "n_constraints": 2103,
+     "upstream_raises": 0,
+     "mismatch_R1": 0,
+     "mismatch_R2": 2103,
+     "branch": {
+      "both": 2103
+     },
+     "push_patterns_R1": {},
+     "push_patterns_R2": {
+      "upstream --+- | R2 --++": 16824
+     }
+    },
+    "all-s10-g01": {
+     "n_constraints": 39,
+     "upstream_raises": 0,
+     "mismatch_R1": 0,
+     "mismatch_R2": 39,
+     "branch": {
+      "both": 39
+     },
+     "push_patterns_R1": {},
+     "push_patterns_R2": {
+      "upstream -+++ | R2 -++-": 312
+     }
+    },
+    "all-s10-g0x": {
+     "n_constraints": 219,
+     "upstream_raises": 0,
+     "mismatch_R1": 0,
+     "mismatch_R2": 219,
+     "branch": {
+      "antecedent_only": 219
+     },
+     "push_patterns_R1": {},
+     "push_patterns_R2": {
+      "upstream --+- | R2 -+++": 470,
+      "upstream --++ | R2 -++-": 423,
+      "upstream -+++ | R2 --+-": 444,
+      "upstream -++- | R2 --++": 415
+     }
+    },
+    "all-s10-g10": {
+     "n_constraints": 107,
+     "upstream_raises": 0,
+     "mismatch_R1": 0,
+     "mismatch_R2": 107,
+     "branch": {
+      "both": 107
+     },
+     "push_patterns_R1": {},
+     "push_patterns_R2": {
+      "upstream +--- | R2 +--+": 856
+     }
+    },
+    "all-s10-g1x": {
+     "n_constraints": 9,
+     "upstream_raises": 0,
+     "mismatch_R1": 0,
+     "mismatch_R2": 9,
+     "branch": {
+      "antecedent_only": 9
+     },
+     "push_patterns_R1": {},
+     "push_patterns_R2": {
+      "upstream +--- | R2 +--+": 72
+     }
+    },
+    "all-s11-g00": {
+     "n_constraints": 443,
+     "upstream_raises": 0,
+     "mismatch_R1": 0,
+     "mismatch_R2": 0,
+     "branch": {
+      "both": 443
+     },
+     "push_patterns_R1": {},
+     "push_patterns_R2": {}
+    },
+    "all-s11-g01": {
+     "n_constraints": 98,
+     "upstream_raises": 0,
+     "mismatch_R1": 0,
+     "mismatch_R2": 0,
+     "branch": {
+      "both": 98
+     },
+     "push_patterns_R1": {},
+     "push_patterns_R2": {}
+    },
+    "all-s11-g0x": {
+     "n_constraints": 9252,
+     "upstream_raises": 0,
+     "mismatch_R1": 0,
+     "mismatch_R2": 0,
+     "branch": {
+      "antecedent_only": 9252
+     },
+     "push_patterns_R1": {},
+     "push_patterns_R2": {}
+    },
+    "all-s11-g11": {
+     "n_constraints": 24,
+     "upstream_raises": 0,
+     "mismatch_R1": 0,
+     "mismatch_R2": 0,
+     "branch": {
+      "both": 24
+     },
+     "push_patterns_R1": {},
+     "push_patterns_R2": {}
+    },
+    "all-s11-g1x": {
+     "n_constraints": 256,
+     "upstream_raises": 0,
+     "mismatch_R1": 0,
+     "mismatch_R2": 0,
+     "branch": {
+      "antecedent_only": 256
+     },
+     "push_patterns_R1": {},
+     "push_patterns_R2": {}
+    },
+    "all-s11-gx0": {
+     "n_constraints": 73,
+     "upstream_raises": 0,
+     "mismatch_R1": 0,
+     "mismatch_R2": 0,
+     "branch": {
+      "consequent_only": 73
+     },
+     "push_patterns_R1": {},
+     "push_patterns_R2": {}
+    },
+    "all-s11-gx1": {
+     "n_constraints": 10,
+     "upstream_raises": 0,
+     "mismatch_R1": 0,
+     "mismatch_R2": 0,
+     "branch": {
+      "consequent_only": 10
+     },
+     "push_patterns_R1": {},
+     "push_patterns_R2": {}
+    }
+   }
+  }
+ },
+ "wall_time_s": 115.64,
+ "peak_mem_gb": 0.202
+}

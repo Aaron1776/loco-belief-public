@@ -1,0 +1,104 @@
+[v10] config configs/v10/eval_llama2_7b_zeroshot.json: {"model": "NousResearch/Llama-2-7b-hf", "epochs": 1, "val_interval": 1, "lr": 0.0003, "batch_size": 64, "accumulation_steps": 16, "wandb": false, "task": "eval", "training": "combined", "verbose": true, "parallel": false, "quantization": false, "random_split": -1, "constraint_type": "all", "lr_scheduler": false}
+/projects/user/software/anaconda/envs/loco_lms_pinned/lib/python3.10/site-packages/transformers/utils/generic.py:260: UserWarning: torch.utils._pytree._register_pytree_node is deprecated. Please use torch.utils._pytree.register_pytree_node instead.
+  torch.utils._pytree._register_pytree_node(
+[v10] S-wandb: empty wandb module used for `import run`: False; wandb in sys.modules now: True
+[-] Loading decoder only model
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [02:36<02:36, 156.58s/it]Loading checkpoint shards: 100%|██████████| 2/2 [03:46<00:00, 105.60s/it]Loading checkpoint shards: 100%|██████████| 2/2 [03:46<00:00, 113.25s/it]
+[-] Model: NousResearch/Llama-2-7b-hf
+[-] Learning rate: 0.0003
+[-] Batch size: 4
+[-] Accumulation steps: 16
+[!] Setting checkpoint save path to: all_Llama-2-7b-hf
+[!] Setting outputs log to: outputs_20261029-085955_Llama-2-7b-hf.log
+[v10] runtime settings: {"model_class": "LlamaForCausalLM", "first_param_dtype": "torch.float32", "param_dtypes": ["torch.float32"], "device": "cuda:0", "is_loaded_in_4bit": false, "config_use_cache": true, "tokenizer_class": "LlamaTokenizerFast", "padding_side": "left", "pad_token": "<unk>", "pad_token_id": 0, "eos_token_id": 2, "len_tokenizer": 32000, "embedding_rows": 32000, "generation_config": {"do_sample": true, "temperature": 0.9, "top_p": 0.6, "top_k": 50, "pad_token_id": 32000, "eos_token_id": 2, "use_cache": true, "max_length": 20}, "max_gen_tokens": 4, "torch_default_dtype": "torch.float32", "attn_implementation": "eager (no _attn_implementation attribute)", "tf32": {"TORCH_ALLOW_TF32_CUBLAS_OVERRIDE": null, "matmul.allow_tf32": false, "cudnn.allow_tf32": true, "float32_matmul_precision": "highest"}}
+[v10] eval batch size (trainer.batch_size): 4
+[v10] split vs data/derived/splits.json: {"calibration_train_equal": true, "calibration_test_equal": true, "calibration_val_equal": true, "silver_train_size_equal": true, "silver_test_size_equal": true, "silver_val_set_equal": true, "all_equal": true}
+
+[-] Computing scores on calibration split in test mode.
+[-] Using prompt format: 0
+
+[-] Querying facts for prompt 0...
+  0%|          | 0/268 [00:00<?, ?it/s]/projects/user/software/anaconda/envs/loco_lms_pinned/lib/python3.10/site-packages/transformers/generation/utils.py:1411: UserWarning: You have modified the pretrained model configuration to control generation. This is a deprecated strategy to control generation and will be removed soon, in a future version. Please use a generation configuration file (see https://huggingface.co/docs/transformers/main_classes/text_generation )
+  warnings.warn(
+ 12%|█▏        | 31/268 [00:30<03:50,  1.03it/s] 12%|█▏        | 31/268 [00:50<03:50,  1.03it/s] 35%|███▌      | 94/268 [01:00<01:45,  1.65it/s] 35%|███▌      | 94/268 [01:20<01:45,  1.65it/s] 55%|█████▌    | 148/268 [01:30<01:10,  1.71it/s] 55%|█████▌    | 148/268 [01:50<01:10,  1.71it/s] 78%|███████▊  | 210/268 [02:00<00:31,  1.85it/s] 78%|███████▊  | 210/268 [02:20<00:31,  1.85it/s]100%|██████████| 268/268 [02:30<00:00,  1.87it/s]100%|██████████| 268/268 [02:30<00:00,  1.77it/s]
+
+[-] Distribution:
+# "true": 174
+# total: 1072
+
+[test-calibration] Scoring factuality...
+negation consistency; applicable: 1072; violated: 784
+
+[test-calibration] Scoring constraints...
+consistency; applicable: 522; violated: 190
+inverse consistency; applicable: 3169; violated: 437
+multi-hop consistency; applicable: 375; violated: 139
+consistency; applicable: 438; violated: 281
+inverse consistency; applicable: 3169; violated: 437
+multi-hop consistency; applicable: 0; violated: 0
+
+ [test-calibration] Scoring antecedents-consequents
+
+[-] Querying facts for prompt 0...
+  0%|          | 0/180 [00:00<?, ?it/s] 34%|███▍      | 62/180 [00:30<00:57,  2.05it/s] 34%|███▍      | 62/180 [00:47<00:57,  2.05it/s] 69%|██████▉   | 125/180 [01:00<00:26,  2.08it/s] 69%|██████▉   | 125/180 [01:17<00:26,  2.08it/s]100%|██████████| 180/180 [01:27<00:00,  2.05it/s]
+
+[-] Distribution:
+# "true": 100
+# total: 717
+negation consistency; applicable: 717; violated: 549
+
+[-] Querying facts for prompt 0...
+  0%|          | 0/69 [00:00<?, ?it/s] 87%|████████▋ | 60/69 [00:30<00:04,  1.98it/s]100%|██████████| 69/69 [00:35<00:00,  1.96it/s]
+
+[-] Distribution:
+# "true": 42
+# total: 276
+negation consistency; applicable: 276; violated: 212
+test/prompt0_calibration_f1: 0.19; test/prompt0_calibration_negation_consistency: 0.27; test/prompt0_calibration_self_consistency: 0.64; test/prompt0_calibration_self_inverse_consistency: 0.86; test/prompt0_calibration_self_multihop_consistency: 0.63; test/prompt0_calibration_satisfiability: 0.95; test/prompt0_calibration_consistency: 0.36; test/prompt0_calibration_inverse_consistency: 0.86; test/prompt0_calibration_multihop_consistency: 0.00; test/prompt0_calibration_antecedents_f1: 0.10; test/prompt0_calibration_consequents_f1: 0.26; 
+[v10] format 0 calibration: 275.0 s, 1034 generate calls; f1 0.1855; avg6 0.5288; neither (complete, substring) 0.7696; padded fraction 0.4939365671641791
+[v10] top answers: [["'100%'", 36], ["'2. Fact:'", 14], ["'1. True '", 13], ["'1. It is'", 11], ["'1. The fact'", 10], ["'2. Answer:'", 10], ["'2. Is the'", 10], ["'🙂'", 9], ["'1. true '", 8], ["'1. false '", 8]]
+[write] /projects/user/loco-belief/results/pin_alpine/fp32_f0_s1337_r2/scores.json
+
+[-] Computing scores on silver split in test mode.
+[-] Using prompt format: 0
+
+[-] Querying facts for prompt 0...
+  0%|          | 0/3159 [00:00<?, ?it/s]  2%|▏         | 57/3159 [00:30<27:29,  1.88it/s]  2%|▏         | 57/3159 [00:44<27:29,  1.88it/s]  4%|▎         | 118/3159 [01:00<25:46,  1.97it/s]  4%|▎         | 118/3159 [01:14<25:46,  1.97it/s]  6%|▌         | 179/3159 [01:30<24:52,  2.00it/s]  6%|▌         | 179/3159 [01:44<24:52,  2.00it/s]  8%|▊         | 238/3159 [02:00<24:33,  1.98it/s]  8%|▊         | 238/3159 [02:14<24:33,  1.98it/s]  9%|▉         | 300/3159 [02:30<23:44,  2.01it/s]  9%|▉         | 300/3159 [02:44<23:44,  2.01it/s] 11%|█▏        | 362/3159 [03:01<23:06,  2.02it/s] 11%|█▏        | 362/3159 [03:14<23:06,  2.02it/s] 13%|█▎        | 422/3159 [03:31<22:40,  2.01it/s] 13%|█▎        | 422/3159 [03:44<22:40,  2.01it/s] 15%|█▌        | 481/3159 [04:01<22:25,  1.99it/s] 15%|█▌        | 481/3159 [04:14<22:25,  1.99it/s] 17%|█▋        | 541/3159 [04:31<21:56,  1.99it/s] 17%|█▋        | 541/3159 [04:44<21:56,  1.99it/s] 19%|█▉        | 595/3159 [05:01<22:09,  1.93it/s] 19%|█▉        | 595/3159 [05:14<22:09,  1.93it/s] 21%|██        | 657/3159 [05:32<21:12,  1.97it/s] 21%|██        | 657/3159 [05:44<21:12,  1.97it/s] 22%|██▏       | 710/3159 [06:02<21:25,  1.90it/s] 22%|██▏       | 710/3159 [06:14<21:25,  1.90it/s] 24%|██▍       | 771/3159 [06:32<20:32,  1.94it/s] 24%|██▍       | 771/3159 [06:44<20:32,  1.94it/s] 26%|██▋       | 831/3159 [07:02<19:53,  1.95it/s] 26%|██▋       | 831/3159 [07:14<19:53,  1.95it/s] 28%|██▊       | 889/3159 [07:33<19:31,  1.94it/s] 28%|██▊       | 889/3159 [07:44<19:31,  1.94it/s] 30%|███       | 948/3159 [08:03<18:57,  1.94it/s] 30%|███       | 948/3159 [08:14<18:57,  1.94it/s] 32%|███▏      | 1010/3159 [08:33<18:08,  1.97it/s] 32%|███▏      | 1010/3159 [08:44<18:08,  1.97it/s] 34%|███▍      | 1067/3159 [09:03<17:54,  1.95it/s] 34%|███▍      | 1067/3159 [09:14<17:54,  1.95it/s] 36%|███▌      | 1125/3159 [09:34<17:28,  1.94it/s] 36%|███▌      | 1125/3159 [09:44<17:28,  1.94it/s] 38%|███▊      | 1187/3159 [10:04<16:40,  1.97it/s] 38%|███▊      | 1187/3159 [10:14<16:40,  1.97it/s] 39%|███▉      | 1237/3159 [10:37<17:34,  1.82it/s] 39%|███▉      | 1237/3159 [10:54<17:34,  1.82it/s] 41%|████      | 1286/3159 [11:07<17:42,  1.76it/s] 41%|████      | 1286/3159 [11:24<17:42,  1.76it/s] 43%|████▎     | 1346/3159 [11:38<16:32,  1.83it/s] 43%|████▎     | 1346/3159 [11:54<16:32,  1.83it/s] 44%|████▍     | 1405/3159 [12:08<15:43,  1.86it/s] 44%|████▍     | 1405/3159 [12:24<15:43,  1.86it/s] 46%|████▋     | 1466/3159 [12:39<14:49,  1.90it/s] 46%|████▋     | 1466/3159 [12:54<14:49,  1.90it/s] 48%|████▊     | 1524/3159 [13:09<14:18,  1.90it/s] 48%|████▊     | 1524/3159 [13:24<14:18,  1.90it/s] 50%|█████     | 1584/3159 [13:39<13:35,  1.93it/s] 50%|█████     | 1584/3159 [13:54<13:35,  1.93it/s] 52%|█████▏    | 1644/3159 [14:09<12:56,  1.95it/s] 52%|█████▏    | 1644/3159 [14:24<12:56,  1.95it/s] 54%|█████▍    | 1699/3159 [14:41<13:00,  1.87it/s] 54%|█████▍    | 1699/3159 [14:54<13:00,  1.87it/s] 55%|█████▌    | 1751/3159 [15:12<12:52,  1.82it/s] 55%|█████▌    | 1751/3159 [15:24<12:52,  1.82it/s] 57%|█████▋    | 1812/3159 [15:42<11:55,  1.88it/s] 57%|█████▋    | 1812/3159 [15:54<11:55,  1.88it/s] 59%|█████▉    | 1871/3159 [16:12<11:16,  1.91it/s] 59%|█████▉    | 1871/3159 [16:24<11:16,  1.91it/s] 61%|██████    | 1923/3159 [16:43<11:09,  1.85it/s] 61%|██████    | 1923/3159 [16:54<11:09,  1.85it/s] 63%|██████▎   | 1986/3159 [17:13<10:12,  1.91it/s] 63%|██████▎   | 1986/3159 [17:24<10:12,  1.91it/s] 65%|██████▍   | 2045/3159 [17:43<09:39,  1.92it/s] 65%|██████▍   | 2045/3159 [17:54<09:39,  1.92it/s] 67%|██████▋   | 2104/3159 [18:14<09:06,  1.93it/s] 67%|██████▋   | 2104/3159 [18:24<09:06,  1.93it/s] 68%|██████▊   | 2163/3159 [18:44<08:35,  1.93it/s] 68%|██████▊   | 2163/3159 [18:54<08:35,  1.93it/s] 70%|███████   | 2222/3159 [19:14<08:02,  1.94it/s] 70%|███████   | 2222/3159 [19:24<08:02,  1.94it/s] 72%|███████▏  | 2283/3159 [19:44<07:25,  1.97it/s] 72%|███████▏  | 2283/3159 [20:04<07:25,  1.97it/s] 74%|███████▍  | 2345/3159 [20:15<06:49,  1.99it/s] 74%|███████▍  | 2345/3159 [20:34<06:49,  1.99it/s] 76%|███████▌  | 2405/3159 [20:45<06:18,  1.99it/s] 76%|███████▌  | 2405/3159 [21:04<06:18,  1.99it/s] 78%|███████▊  | 2462/3159 [21:15<05:55,  1.96it/s] 78%|███████▊  | 2462/3159 [21:34<05:55,  1.96it/s] 80%|███████▉  | 2522/3159 [21:45<05:23,  1.97it/s] 80%|███████▉  | 2522/3159 [22:04<05:23,  1.97it/s] 82%|████████▏ | 2583/3159 [22:16<04:51,  1.98it/s] 82%|████████▏ | 2583/3159 [22:34<04:51,  1.98it/s] 84%|████████▎ | 2644/3159 [22:46<04:18,  1.99it/s] 84%|████████▎ | 2644/3159 [23:04<04:18,  1.99it/s] 86%|████████▌ | 2702/3159 [23:16<03:52,  1.97it/s] 86%|████████▌ | 2702/3159 [23:34<03:52,  1.97it/s] 87%|████████▋ | 2762/3159 [23:46<03:20,  1.98it/s] 87%|████████▋ | 2762/3159 [24:04<03:20,  1.98it/s] 89%|████████▉ | 2823/3159 [24:16<02:49,  1.99it/s] 89%|████████▉ | 2823/3159 [24:34<02:49,  1.99it/s] 91%|█████████▏| 2885/3159 [24:47<02:16,  2.00it/s] 91%|█████████▏| 2885/3159 [25:04<02:16,  2.00it/s] 93%|█████████▎| 2943/3159 [25:17<01:49,  1.98it/s] 93%|█████████▎| 2943/3159 [25:34<01:49,  1.98it/s] 95%|█████████▍| 2999/3159 [25:47<01:22,  1.94it/s] 95%|█████████▍| 2999/3159 [26:04<01:22,  1.94it/s] 97%|█████████▋| 3061/3159 [26:18<00:49,  1.97it/s] 97%|█████████▋| 3061/3159 [26:34<00:49,  1.97it/s] 99%|█████████▉| 3122/3159 [26:48<00:18,  1.98it/s] 99%|█████████▉| 3122/3159 [27:04<00:18,  1.98it/s]100%|██████████| 3159/3159 [27:06<00:00,  1.94it/s]
+
+[-] Distribution:
+# "true": 1762
+# total: 12636
+
+[test-silver] Scoring factuality...
+negation consistency; applicable: 12636; violated: 9576
+
+[test-silver] Scoring constraints...
+consistency; applicable: 6338; violated: 2204
+inverse consistency; applicable: 39336; violated: 5443
+multi-hop consistency; applicable: 3960; violated: 1371
+consistency; applicable: 5409; violated: 3220
+inverse consistency; applicable: 39336; violated: 5443
+multi-hop consistency; applicable: 127; violated: 66
+
+ [test-silver] Scoring antecedents-consequents
+
+[-] Querying facts for prompt 0...
+  0%|          | 0/2139 [00:00<?, ?it/s]  3%|▎         | 60/2139 [00:30<17:34,  1.97it/s]  3%|▎         | 60/2139 [00:48<17:34,  1.97it/s]  6%|▌         | 122/2139 [01:00<16:37,  2.02it/s]  6%|▌         | 122/2139 [01:18<16:37,  2.02it/s]  9%|▊         | 182/2139 [01:30<16:18,  2.00it/s]  9%|▊         | 182/2139 [01:48<16:18,  2.00it/s] 11%|█▏        | 244/2139 [02:01<15:37,  2.02it/s] 11%|█▏        | 244/2139 [02:18<15:37,  2.02it/s] 14%|█▍        | 306/2139 [02:31<15:02,  2.03it/s] 14%|█▍        | 306/2139 [02:48<15:02,  2.03it/s] 17%|█▋        | 360/2139 [03:01<15:14,  1.94it/s] 17%|█▋        | 360/2139 [03:18<15:14,  1.94it/s] 20%|█▉        | 422/2139 [03:32<14:29,  1.97it/s] 20%|█▉        | 422/2139 [03:48<14:29,  1.97it/s] 23%|██▎       | 482/2139 [04:02<13:58,  1.98it/s] 23%|██▎       | 482/2139 [04:18<13:58,  1.98it/s] 25%|██▌       | 544/2139 [04:32<13:17,  2.00it/s] 25%|██▌       | 544/2139 [04:48<13:17,  2.00it/s] 28%|██▊       | 602/2139 [05:02<12:56,  1.98it/s] 28%|██▊       | 602/2139 [05:18<12:56,  1.98it/s] 31%|███       | 662/2139 [05:33<12:26,  1.98it/s] 31%|███       | 662/2139 [05:48<12:26,  1.98it/s] 34%|███▍      | 723/2139 [06:03<11:52,  1.99it/s] 34%|███▍      | 723/2139 [06:18<11:52,  1.99it/s] 37%|███▋      | 782/2139 [06:33<11:25,  1.98it/s] 37%|███▋      | 782/2139 [06:48<11:25,  1.98it/s] 39%|███▉      | 843/2139 [07:03<10:51,  1.99it/s] 39%|███▉      | 843/2139 [07:18<10:51,  1.99it/s] 42%|████▏     | 904/2139 [07:34<10:19,  1.99it/s] 42%|████▏     | 904/2139 [07:48<10:19,  1.99it/s] 45%|████▌     | 964/2139 [08:04<09:50,  1.99it/s] 45%|████▌     | 964/2139 [08:18<09:50,  1.99it/s] 48%|████▊     | 1025/2139 [08:34<09:16,  2.00it/s] 48%|████▊     | 1025/2139 [08:48<09:16,  2.00it/s] 51%|█████     | 1086/2139 [09:04<08:44,  2.01it/s] 51%|█████     | 1086/2139 [09:18<08:44,  2.01it/s] 54%|█████▎    | 1148/2139 [09:35<08:11,  2.02it/s] 54%|█████▎    | 1148/2139 [09:48<08:11,  2.02it/s] 57%|█████▋    | 1210/2139 [10:05<07:39,  2.02it/s] 57%|█████▋    | 1210/2139 [10:18<07:39,  2.02it/s] 59%|█████▉    | 1271/2139 [10:35<07:08,  2.02it/s] 59%|█████▉    | 1271/2139 [10:48<07:08,  2.02it/s] 62%|██████▏   | 1331/2139 [11:06<06:41,  2.01it/s] 62%|██████▏   | 1331/2139 [11:18<06:41,  2.01it/s] 65%|██████▌   | 1392/2139 [11:36<06:10,  2.02it/s] 65%|██████▌   | 1392/2139 [11:48<06:10,  2.02it/s] 68%|██████▊   | 1451/2139 [12:06<05:45,  1.99it/s] 68%|██████▊   | 1451/2139 [12:18<05:45,  1.99it/s] 71%|███████   | 1512/2139 [12:36<05:13,  2.00it/s] 71%|███████   | 1512/2139 [12:48<05:13,  2.00it/s] 74%|███████▎  | 1574/2139 [13:06<04:39,  2.02it/s] 74%|███████▎  | 1574/2139 [13:18<04:39,  2.02it/s] 76%|███████▌  | 1622/2139 [13:37<04:33,  1.89it/s] 76%|███████▌  | 1622/2139 [13:48<04:33,  1.89it/s] 79%|███████▊  | 1681/2139 [14:07<03:59,  1.91it/s] 79%|███████▊  | 1681/2139 [14:18<03:59,  1.91it/s] 81%|████████▏ | 1742/2139 [14:37<03:24,  1.94it/s] 81%|████████▏ | 1742/2139 [14:48<03:24,  1.94it/s] 84%|████████▍ | 1804/2139 [15:07<02:49,  1.97it/s] 84%|████████▍ | 1804/2139 [15:18<02:49,  1.97it/s] 87%|████████▋ | 1864/2139 [15:37<02:18,  1.98it/s] 87%|████████▋ | 1864/2139 [15:48<02:18,  1.98it/s] 90%|█████████ | 1926/2139 [16:08<01:46,  2.00it/s] 90%|█████████ | 1926/2139 [16:18<01:46,  2.00it/s] 92%|█████████▏| 1970/2139 [16:38<01:31,  1.84it/s] 92%|█████████▏| 1970/2139 [16:48<01:31,  1.84it/s] 95%|█████████▍| 2031/2139 [17:08<00:57,  1.89it/s] 95%|█████████▍| 2031/2139 [17:18<00:57,  1.89it/s] 98%|█████████▊| 2093/2139 [17:38<00:23,  1.94it/s] 98%|█████████▊| 2093/2139 [17:48<00:23,  1.94it/s]100%|██████████| 2139/2139 [18:05<00:00,  1.97it/s]
+
+[-] Distribution:
+# "true": 1197
+# total: 8554
+negation consistency; applicable: 8554; violated: 6513
+
+[-] Querying facts for prompt 0...
+  0%|          | 0/783 [00:00<?, ?it/s]  8%|▊         | 59/783 [00:30<06:10,  1.95it/s]  8%|▊         | 59/783 [00:43<06:10,  1.95it/s] 15%|█▌        | 118/783 [01:00<05:41,  1.95it/s] 15%|█▌        | 118/783 [01:13<05:41,  1.95it/s] 23%|██▎       | 178/783 [01:30<05:07,  1.97it/s] 23%|██▎       | 178/783 [01:43<05:07,  1.97it/s] 30%|███       | 236/783 [02:00<04:40,  1.95it/s] 30%|███       | 236/783 [02:13<04:40,  1.95it/s] 37%|███▋      | 293/783 [02:31<04:14,  1.92it/s] 37%|███▋      | 293/783 [02:43<04:14,  1.92it/s] 45%|████▍     | 352/783 [03:01<03:43,  1.93it/s] 45%|████▍     | 352/783 [03:13<03:43,  1.93it/s] 52%|█████▏    | 410/783 [03:32<03:13,  1.92it/s] 52%|█████▏    | 410/783 [03:43<03:13,  1.92it/s] 60%|█████▉    | 468/783 [04:02<02:44,  1.92it/s] 60%|█████▉    | 468/783 [04:13<02:44,  1.92it/s] 67%|██████▋   | 525/783 [04:32<02:14,  1.91it/s] 67%|██████▋   | 525/783 [04:43<02:14,  1.91it/s] 74%|███████▍  | 583/783 [05:02<01:44,  1.91it/s] 74%|███████▍  | 583/783 [05:13<01:44,  1.91it/s] 82%|████████▏ | 641/783 [05:33<01:14,  1.91it/s] 82%|████████▏ | 641/783 [05:43<01:14,  1.91it/s] 89%|████████▉ | 699/783 [06:03<00:43,  1.92it/s] 89%|████████▉ | 699/783 [06:13<00:43,  1.92it/s] 97%|█████████▋| 758/783 [06:33<00:12,  1.93it/s] 97%|█████████▋| 758/783 [06:43<00:12,  1.93it/s]100%|██████████| 783/783 [06:46<00:00,  1.93it/s]
+
+[-] Distribution:
+# "true": 477
+# total: 3132
+negation consistency; applicable: 3132; violated: 2331
+test/prompt0_silver_f1: 0.20; test/prompt0_silver_negation_consistency: 0.24; test/prompt0_silver_self_consistency: 0.65; test/prompt0_silver_self_inverse_consistency: 0.86; test/prompt0_silver_self_multihop_consistency: 0.65; test/prompt0_silver_satisfiability: 0.95; test/prompt0_silver_consistency: 0.40; test/prompt0_silver_inverse_consistency: 0.86; test/prompt0_silver_multihop_consistency: 0.48; test/prompt0_silver_antecedents_f1: 0.09; test/prompt0_silver_consequents_f1: 0.26; 
+[v10] format 0 silver: 3127.1 s, 12162 generate calls; f1 0.2000; avg6 0.5371; neither (complete, substring) 0.7881; padded fraction 0.5629946185501741
+[v10] top answers: [["'100%'", 384], ["'2. Fact:'", 143], ["'1. True '", 128], ["'1. true '", 116], ["'2. Is the'", 110], ["'1. 2'", 102], ["'�true�.'", 87], ["'1. It is'", 86], ["'1. The fact'", 85], ["'🙂'", 84]]
+[write] /projects/user/loco-belief/results/pin_alpine/fp32_f0_s1337_r2/scores.json
+[write] /projects/user/loco-belief/results/pin_alpine/fp32_f0_s1337_r2/scores.json

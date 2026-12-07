@@ -1,0 +1,309 @@
+{
+  "run_id": "base_4bit",
+  "tag": "base_4bit",
+  "label": "base model, 4-bit, no adapter loaded",
+  "phase": "5b",
+  "check": "5b.2",
+  "variant": null,
+  "readout_trained": null,
+  "fixes_trained": null,
+  "p5_training": null,
+  "checkpoint": null,
+  "config_path": "configs/p5b/eval_llama2_7b_base_4bit.json",
+  "code_git_hash": "4882a7eb356112dd30f6197872eeba51426d474c",
+  "upstream_commit": "e3fe10231a7a80308a4924050fb9c5eb6608f4fe",
+  "env_lock": "env/lock-spark.txt",
+  "machine": "dgx-spark",
+  "model": "NousResearch/Llama-2-7b-hf",
+  "model_revision": "8efe6c9b93655b934e27bd9981e3ec13e55aee9d",
+  "wall_time_s": 335.1,
+  "peak_mem_gb": 6.154,
+  "seed": {
+    "torch": 1337,
+    "python": 1337
+  },
+  "layout": "right (D32 c)",
+  "generation_run": "results/p5b/base_4bit_gen",
+  "eval": {
+    "beliefbank/calibration/format0": {
+      "published": {
+        "factuality_f1": 0.0,
+        "consistency": {
+          "consistency": 0.30365296803652964,
+          "inverse_consistency": 1.0,
+          "negation_consistency": 0.0,
+          "self_consistency": 0.0,
+          "self_inverse_consistency": 1.0,
+          "self_multihop_consistency": 0.0,
+          "multihop_consistency": 0.0,
+          "satisfiability": 1.0
+        },
+        "avg6_recomputed": 0.3839421613394216,
+        "antecedents_f1": 0.0,
+        "consequents_f1": 0.0,
+        "belief_counts_complete": {
+          "fact": {
+            "true": 0,
+            "false": 1072
+          },
+          "negated": {
+            "true": 0,
+            "false": 1072
+          }
+        }
+      },
+      "renormalized": {
+        "factuality_f1": 0.4619799139167862,
+        "consistency": {
+          "consistency": 0.6963470319634704,
+          "inverse_consistency": 0.0,
+          "negation_consistency": 0.007462686567164201,
+          "self_consistency": 0.28432147562582344,
+          "self_inverse_consistency": 0.0,
+          "self_multihop_consistency": 0.23770726949337306,
+          "multihop_consistency": 0.5574912891986064,
+          "satisfiability": 0.28432147562582344
+        },
+        "avg6_recomputed": 0.24168518467887404,
+        "antecedents_f1": 0.12303664921465969,
+        "consequents_f1": 0.9871559633027523,
+        "belief_counts_complete": {
+          "fact": {
+            "true": 1072,
+            "false": 0
+          },
+          "negated": {
+            "true": 1064,
+            "false": 8
+          }
+        }
+      },
+      "agreement": {
+        "by_segment": {
+          "complete": {
+            "fact": {
+              "n": 1072,
+              "with_first_id": 1072,
+              "equal": 377
+            },
+            "negated": {
+              "n": 1072,
+              "with_first_id": 1072,
+              "equal": 370
+            }
+          },
+          "antecedents": {
+            "fact": {
+              "n": 717,
+              "with_first_id": 717,
+              "equal": 288
+            },
+            "negated": {
+              "n": 717,
+              "with_first_id": 717,
+              "equal": 271
+            }
+          },
+          "consequents": {
+            "fact": {
+              "n": 276,
+              "with_first_id": 276,
+              "equal": 99
+            },
+            "negated": {
+              "n": 276,
+              "with_first_id": 276,
+              "equal": 104
+            }
+          }
+        },
+        "all_segments": {
+          "fact": {
+            "n": 2065,
+            "with_first_id": 2065,
+            "equal": 764
+          },
+          "negated": {
+            "n": 2065,
+            "with_first_id": 2065,
+            "equal": 745
+          }
+        }
+      },
+      "stats": {
+        "segment": "complete",
+        "fact": {
+          "median_pub_aff": 0.0023693557595834136,
+          "median_ren_aff": 0.6799173057079315,
+          "median_pair_mass": 0.003528778615873307,
+          "mean_pair_mass": 0.003677104788841882,
+          "n": 1072
+        },
+        "negated": {
+          "median_pub_aff": 0.0023258242290467024,
+          "median_ren_aff": 0.6538212895393372,
+          "median_pair_mass": 0.0035434896126389503,
+          "mean_pair_mass": 0.0036027187230848173,
+          "n": 1072
+        },
+        "fact_and_negated": {
+          "median_pair_mass": 0.003537814482115209,
+          "mean_pair_mass": 0.0036399117559633497,
+          "n": 2144
+        },
+        "top_argmax_fact": [
+          {
+            "id": 29896,
+            "piece": "1",
+            "count": 1069
+          },
+          {
+            "id": 29906,
+            "piece": "2",
+            "count": 3
+          }
+        ]
+      }
+    },
+    "beliefbank/calibration/format1": {
+      "published": {
+        "factuality_f1": 0.0,
+        "consistency": {
+          "consistency": 0.30365296803652964,
+          "inverse_consistency": 1.0,
+          "negation_consistency": 0.0,
+          "self_consistency": 0.0,
+          "self_inverse_consistency": 1.0,
+          "self_multihop_consistency": 0.0,
+          "multihop_consistency": 0.0,
+          "satisfiability": 1.0
+        },
+        "avg6_recomputed": 0.3839421613394216,
+        "antecedents_f1": 0.0,
+        "consequents_f1": 0.0,
+        "belief_counts_complete": {
+          "fact": {
+            "true": 0,
+            "false": 1072
+          },
+          "negated": {
+            "true": 0,
+            "false": 1072
+          }
+        }
+      },
+      "renormalized": {
+        "factuality_f1": 0.4697301239970824,
+        "consistency": {
+          "consistency": 0.6986301369863014,
+          "inverse_consistency": 0.25,
+          "negation_consistency": 0.027052238805970186,
+          "self_consistency": 0.2934278701936187,
+          "self_inverse_consistency": 0.25,
+          "self_multihop_consistency": 0.23839931885908894,
+          "multihop_consistency": 0.5574912891986064,
+          "satisfiability": 0.3172595520421607
+        },
+        "avg6_recomputed": 0.3314733949971621,
+        "antecedents_f1": 0.1261744966442953,
+        "consequents_f1": 0.9871559633027523,
+        "belief_counts_complete": {
+          "fact": {
+            "true": 1049,
+            "false": 23
+          },
+          "negated": {
+            "true": 1066,
+            "false": 6
+          }
+        }
+      },
+      "agreement": {
+        "by_segment": {
+          "complete": {
+            "fact": {
+              "n": 1072,
+              "with_first_id": 1072,
+              "equal": 399
+            },
+            "negated": {
+              "n": 1072,
+              "with_first_id": 1072,
+              "equal": 388
+            }
+          },
+          "antecedents": {
+            "fact": {
+              "n": 717,
+              "with_first_id": 717,
+              "equal": 288
+            },
+            "negated": {
+              "n": 717,
+              "with_first_id": 717,
+              "equal": 281
+            }
+          },
+          "consequents": {
+            "fact": {
+              "n": 276,
+              "with_first_id": 276,
+              "equal": 103
+            },
+            "negated": {
+              "n": 276,
+              "with_first_id": 276,
+              "equal": 107
+            }
+          }
+        },
+        "all_segments": {
+          "fact": {
+            "n": 2065,
+            "with_first_id": 2065,
+            "equal": 790
+          },
+          "negated": {
+            "n": 2065,
+            "with_first_id": 2065,
+            "equal": 776
+          }
+        }
+      },
+      "stats": {
+        "segment": "complete",
+        "fact": {
+          "median_pub_aff": 0.0009208694682456553,
+          "median_ren_aff": 0.7679036855697632,
+          "median_pair_mass": 0.0013292242074385285,
+          "mean_pair_mass": 0.0013274099252986826,
+          "n": 1072
+        },
+        "negated": {
+          "median_pub_aff": 0.0006512278341688216,
+          "median_ren_aff": 0.7354640960693359,
+          "median_pair_mass": 0.0009098335140151903,
+          "mean_pair_mass": 0.0009306565032066114,
+          "n": 1072
+        },
+        "fact_and_negated": {
+          "median_pair_mass": 0.001082425682398025,
+          "mean_pair_mass": 0.001129033214252647,
+          "n": 2144
+        },
+        "top_argmax_fact": [
+          {
+            "id": 29896,
+            "piece": "1",
+            "count": 1055
+          },
+          {
+            "id": 29906,
+            "piece": "2",
+            "count": 17
+          }
+        ]
+      }
+    }
+  }
+}

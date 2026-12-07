@@ -1,0 +1,25 @@
+job 35023450 on c3gpu-c2-u15 start 2026-10-29T03:56:33-06:00; account ucb-general partition aa100 qos gpu-normal gres 2 TresPerNode=gres/gpu:a100-40gb:1
+code b2972db94bd2e86953765c7f71022276a7746a96; src/scripts clean: yes
+upstream e3fe10231a7a80308a4924050fb9c5eb6608f4fe; submodule clean: yes
+env /projects/user/software/anaconda/envs/loco_lms_pinned; module miniforge/24.11.3-0; python Python 3.10.13
+RUN_ID=probe_fp32_f0 CONFIG=configs/v10/eval_llama2_7b_zeroshot.json FORMATS=0 SPLITS=silver EXTRA=--limit-batches 100
+Thu Oct 29 03:56:34 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 590.48.01              Driver Version: 590.48.01      CUDA Version: 13.1     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA A100-PCIE-40GB          On  |   00000000:E2:00.0 Off |                    0 |
+| N/A   29C    P0             32W /  250W |       0MiB /  40960MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+

@@ -1,0 +1,139 @@
+{
+  "run_id": "5b.1_gpu_check",
+  "phase": "5b",
+  "check": "5b.1-gpu",
+  "variant": null,
+  "readout": "published",
+  "fixes": [],
+  "train_format": null,
+  "seed": 1337,
+  "config_path": "configs/repro/train_llama2_7b_implication.json",
+  "code_git_hash": "4882a7eb356112dd30f6197872eeba51426d474c",
+  "upstream_commit": "e3fe10231a7a80308a4924050fb9c5eb6608f4fe",
+  "env_lock": "env/lock-spark.txt",
+  "machine": "dgx-spark",
+  "slurm": null,
+  "model": "NousResearch/Llama-2-7b-hf",
+  "model_revision": "8efe6c9b93655b934e27bd9981e3ec13e55aee9d",
+  "versions": {
+    "python": "3.12.3",
+    "torch": "2.10.0a0+b558c986e8.nv25.11",
+    "transformers": "4.57.6",
+    "tokenizers": "0.22.1",
+    "bitsandbytes": "0.50.2",
+    "peft": "0.21.0",
+    "accelerate": "1.15.0",
+    "huggingface_hub": "0.36.2",
+    "pysdd": "1.0.6"
+  },
+  "wall_time_s": 111.9,
+  "peak_mem_gb": 6.154,
+  "eval": {},
+  "mode": "eval, torch.no_grad",
+  "reference_run": "results/p4/4_implication_published_f01_1337_F123467_r2/results.json",
+  "shims": {
+    "S-wandb": true,
+    "S-gen-pad": {
+      "applied": true,
+      "pad_token_id_old_new": [
+        32000,
+        2
+      ]
+    }
+  },
+  "padding_side": "right",
+  "split_check": {
+    "calibration_train_equal": true,
+    "calibration_test_equal": true,
+    "calibration_val_equal": true,
+    "silver_train_size_equal": true,
+    "silver_test_size_equal": true,
+    "silver_val_set_equal": true,
+    "all_equal": true
+  },
+  "python_state_after_setup_equals_recorded": true,
+  "input_reconstruction": {
+    "reference_run": "4_implication_published_f01_1337_F123467_r2",
+    "epoch": 0,
+    "epochs": {
+      "0": {
+        "torch_seed_draws_to_reach_recorded_state": 44,
+        "python_state_equals_recorded": true
+      }
+    },
+    "verified": true,
+    "loader_wrapped_in": "tqdm.asyncio.tqdm_asyncio"
+  },
+  "batch_format": 0,
+  "labels": [
+    "true",
+    "false"
+  ],
+  "lists": {
+    "antecedent": {
+      "rows": 64,
+      "equal": {
+        "published": true,
+        "renormalized": true,
+        "log_label": true,
+        "log_partner": true
+      },
+      "finite": true,
+      "gathered_ids": [
+        1565,
+        2089
+      ],
+      "max_abs_diff_published": 0.0,
+      "max_abs_diff_renormalized": 0.0
+    },
+    "consequent": {
+      "rows": 64,
+      "equal": {
+        "published": true,
+        "renormalized": true,
+        "log_label": true,
+        "log_partner": true
+      },
+      "finite": true,
+      "gathered_ids": [
+        1565,
+        2089
+      ],
+      "max_abs_diff_published": 0.0,
+      "max_abs_diff_renormalized": 0.0
+    },
+    "neg_antecedent": {
+      "rows": 64,
+      "equal": {
+        "published": true,
+        "renormalized": true,
+        "log_label": true,
+        "log_partner": true
+      },
+      "finite": true,
+      "gathered_ids": [
+        1565,
+        2089
+      ],
+      "max_abs_diff_published": 0.0,
+      "max_abs_diff_renormalized": 0.0
+    },
+    "neg_consequent": {
+      "rows": 64,
+      "equal": {
+        "published": true,
+        "renormalized": true,
+        "log_label": true,
+        "log_partner": true
+      },
+      "finite": true,
+      "gathered_ids": [
+        1565,
+        2089
+      ],
+      "max_abs_diff_published": 0.0,
+      "max_abs_diff_renormalized": 0.0
+    }
+  },
+  "all_equal": true
+}

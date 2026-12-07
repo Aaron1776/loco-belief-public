@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<!-- Probe classes for toy.owl (6.1). A probe Q EquivalentTo (X and Y) is unsatisfiable exactly
+     when X and Y are entailed disjoint; this is the false-label check of 6.4, in EL only.
+       PRB_1 = T4 viral disease and T7 monogenic disease   expected unsatisfiable (T2 disjoint T3)
+       PRB_2 = T10 viral pneumonia and T5 bacterial disease expected unsatisfiable (T10 under T4; T4, T5 disjoint)
+       PRB_3 = T9 pneumonia and T7 monogenic disease        expected satisfiable (no disjointness) -->
+<rdf:RDF xml:base="http://example.org/probe"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
+    <owl:Ontology rdf:about="http://example.org/probe.owl"/>
+    <owl:Class rdf:about="http://example.org/probe/PRB_1">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://example.org/toy/TOY_0004"/>
+                    <rdf:Description rdf:about="http://example.org/toy/TOY_0007"/>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+    <owl:Class rdf:about="http://example.org/probe/PRB_2">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://example.org/toy/TOY_0010"/>
+                    <rdf:Description rdf:about="http://example.org/toy/TOY_0005"/>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+    <owl:Class rdf:about="http://example.org/probe/PRB_3">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://example.org/toy/TOY_0009"/>
+                    <rdf:Description rdf:about="http://example.org/toy/TOY_0007"/>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+</rdf:RDF>

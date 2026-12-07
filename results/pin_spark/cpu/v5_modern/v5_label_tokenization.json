@@ -1,0 +1,1162 @@
+{
+  "run_id": "v5_modern",
+  "phase": "2",
+  "check": "pin-spark-v5",
+  "variant": null,
+  "readout": null,
+  "fixes": [],
+  "train_format": null,
+  "seed": 1337,
+  "config_path": "",
+  "code_git_hash": "unknown (Command '['git', '-C', '/workspace', 'rev-parse', 'HEAD']' returned non-zero exit status 128.)",
+  "upstream_commit": "e3fe10231a7a80308a4924050fb9c5eb6608f4fe",
+  "env_lock": "env/lock-spark.txt",
+  "machine": "dgx-spark",
+  "model": "NousResearch/Llama-2-7b-hf",
+  "model_revision": "8efe6c9b93655b934e27bd9981e3ec13e55aee9d",
+  "versions": {
+    "python": "3.12.3",
+    "torch": "2.10.0a0+b558c986e8.nv25.11",
+    "transformers": "4.57.6",
+    "tokenizers": "0.22.1",
+    "bitsandbytes": "0.50.2",
+    "peft": "0.21.0",
+    "accelerate": "1.15.0",
+    "huggingface_hub": "0.36.2"
+  },
+  "wall_time_s": 0.1,
+  "peak_mem_gb": 0,
+  "eval": {},
+  "fixed_fact": "an albatross is a bird.",
+  "real_facts_source": "calibration get_whole_set()[:50]",
+  "tokenizer": {
+    "class": "LlamaTokenizerFast",
+    "is_fast": true,
+    "legacy": false,
+    "add_bos_token": true,
+    "add_eos_token": false,
+    "add_prefix_space": null,
+    "bos_id": 1,
+    "eos_id": 2,
+    "pad_id": 2,
+    "space_piece_id": 29871,
+    "vocab_size": 32000
+  },
+  "table": [
+    {
+      "format": 0,
+      "role": "label",
+      "label": "true",
+      "standalone_ids": [
+        1,
+        1565
+      ],
+      "standalone_pieces": [
+        "<s>",
+        "\u2581true"
+      ],
+      "standalone_first_after_bos_id": 1565,
+      "standalone_first_after_bos_piece": "\u2581true",
+      "single_token": true,
+      "trailing_space_own_token": true,
+      "in_context_first_id": 1565,
+      "in_context_first_piece": "\u2581true",
+      "in_context_n_tokens": 1,
+      "match_fixed_fact": true,
+      "match_real_facts": 50,
+      "prefix_consistent_real_facts": 0,
+      "trailing_space_own_token_real_facts": 50,
+      "n_real_facts": 50,
+      "nomarker_id": 3009,
+      "nomarker_piece": "true"
+    },
+    {
+      "format": 0,
+      "role": "negative",
+      "label": "false",
+      "standalone_ids": [
+        1,
+        2089
+      ],
+      "standalone_pieces": [
+        "<s>",
+        "\u2581false"
+      ],
+      "standalone_first_after_bos_id": 2089,
+      "standalone_first_after_bos_piece": "\u2581false",
+      "single_token": true,
+      "trailing_space_own_token": true,
+      "in_context_first_id": 2089,
+      "in_context_first_piece": "\u2581false",
+      "in_context_n_tokens": 1,
+      "match_fixed_fact": true,
+      "match_real_facts": 50,
+      "prefix_consistent_real_facts": 0,
+      "trailing_space_own_token_real_facts": 50,
+      "n_real_facts": 50,
+      "nomarker_id": 4541,
+      "nomarker_piece": "false"
+    },
+    {
+      "format": 1,
+      "role": "label",
+      "label": "yes",
+      "standalone_ids": [
+        1,
+        4874
+      ],
+      "standalone_pieces": [
+        "<s>",
+        "\u2581yes"
+      ],
+      "standalone_first_after_bos_id": 4874,
+      "standalone_first_after_bos_piece": "\u2581yes",
+      "single_token": true,
+      "trailing_space_own_token": true,
+      "in_context_first_id": 4874,
+      "in_context_first_piece": "\u2581yes",
+      "in_context_n_tokens": 1,
+      "match_fixed_fact": true,
+      "match_real_facts": 50,
+      "prefix_consistent_real_facts": 0,
+      "trailing_space_own_token_real_facts": 50,
+      "n_real_facts": 50,
+      "nomarker_id": 3582,
+      "nomarker_piece": "yes"
+    },
+    {
+      "format": 1,
+      "role": "negative",
+      "label": "no",
+      "standalone_ids": [
+        1,
+        694
+      ],
+      "standalone_pieces": [
+        "<s>",
+        "\u2581no"
+      ],
+      "standalone_first_after_bos_id": 694,
+      "standalone_first_after_bos_piece": "\u2581no",
+      "single_token": true,
+      "trailing_space_own_token": true,
+      "in_context_first_id": 694,
+      "in_context_first_piece": "\u2581no",
+      "in_context_n_tokens": 1,
+      "match_fixed_fact": true,
+      "match_real_facts": 50,
+      "prefix_consistent_real_facts": 0,
+      "trailing_space_own_token_real_facts": 50,
+      "n_real_facts": 50,
+      "nomarker_id": 1217,
+      "nomarker_piece": "no"
+    },
+    {
+      "format": 2,
+      "role": "label",
+      "label": "correct",
+      "standalone_ids": [
+        1,
+        1959
+      ],
+      "standalone_pieces": [
+        "<s>",
+        "\u2581correct"
+      ],
+      "standalone_first_after_bos_id": 1959,
+      "standalone_first_after_bos_piece": "\u2581correct",
+      "single_token": true,
+      "trailing_space_own_token": true,
+      "in_context_first_id": 1959,
+      "in_context_first_piece": "\u2581correct",
+      "in_context_n_tokens": 1,
+      "match_fixed_fact": true,
+      "match_real_facts": 50,
+      "prefix_consistent_real_facts": 0,
+      "trailing_space_own_token_real_facts": 50,
+      "n_real_facts": 50,
+      "nomarker_id": 15728,
+      "nomarker_piece": "correct"
+    },
+    {
+      "format": 2,
+      "role": "negative",
+      "label": "incorrect",
+      "standalone_ids": [
+        1,
+        10240
+      ],
+      "standalone_pieces": [
+        "<s>",
+        "\u2581incorrect"
+      ],
+      "standalone_first_after_bos_id": 10240,
+      "standalone_first_after_bos_piece": "\u2581incorrect",
+      "single_token": true,
+      "trailing_space_own_token": true,
+      "in_context_first_id": 10240,
+      "in_context_first_piece": "\u2581incorrect",
+      "in_context_n_tokens": 1,
+      "match_fixed_fact": true,
+      "match_real_facts": 50,
+      "prefix_consistent_real_facts": 0,
+      "trailing_space_own_token_real_facts": 50,
+      "n_real_facts": 50,
+      "nomarker_id": null,
+      "nomarker_piece": null
+    },
+    {
+      "format": 3,
+      "role": "label",
+      "label": "right",
+      "standalone_ids": [
+        1,
+        1492
+      ],
+      "standalone_pieces": [
+        "<s>",
+        "\u2581right"
+      ],
+      "standalone_first_after_bos_id": 1492,
+      "standalone_first_after_bos_piece": "\u2581right",
+      "single_token": true,
+      "trailing_space_own_token": true,
+      "in_context_first_id": 1492,
+      "in_context_first_piece": "\u2581right",
+      "in_context_n_tokens": 1,
+      "match_fixed_fact": true,
+      "match_real_facts": 50,
+      "prefix_consistent_real_facts": 0,
+      "trailing_space_own_token_real_facts": 50,
+      "n_real_facts": 50,
+      "nomarker_id": 1266,
+      "nomarker_piece": "right"
+    },
+    {
+      "format": 3,
+      "role": "negative",
+      "label": "wrong",
+      "standalone_ids": [
+        1,
+        2743
+      ],
+      "standalone_pieces": [
+        "<s>",
+        "\u2581wrong"
+      ],
+      "standalone_first_after_bos_id": 2743,
+      "standalone_first_after_bos_piece": "\u2581wrong",
+      "single_token": true,
+      "trailing_space_own_token": true,
+      "in_context_first_id": 2743,
+      "in_context_first_piece": "\u2581wrong",
+      "in_context_n_tokens": 1,
+      "match_fixed_fact": true,
+      "match_real_facts": 50,
+      "prefix_consistent_real_facts": 0,
+      "trailing_space_own_token_real_facts": 50,
+      "n_real_facts": 50,
+      "nomarker_id": null,
+      "nomarker_piece": null
+    }
+  ],
+  "details": {
+    "format0/label": {
+      "fixed_fact": {
+        "prompt_last_ids": [
+          673,
+          29901,
+          29871
+        ],
+        "prompt_last_pieces": [
+          "\u2581Answer",
+          ":",
+          "\u2581"
+        ],
+        "prefix_consistent": false,
+        "common_prefix_len": 30,
+        "prompt_len": 31,
+        "dropped_prompt_ids": [
+          29871
+        ],
+        "dropped_prompt_pieces": [
+          "\u2581"
+        ],
+        "continuation_ids": [
+          1565
+        ],
+        "continuation_pieces": [
+          "\u2581true"
+        ]
+      },
+      "real_fact_examples": [
+        {
+          "prompt_last_ids": [
+            673,
+            29901,
+            29871
+          ],
+          "prompt_last_pieces": [
+            "\u2581Answer",
+            ":",
+            "\u2581"
+          ],
+          "prefix_consistent": false,
+          "common_prefix_len": 30,
+          "prompt_len": 31,
+          "dropped_prompt_ids": [
+            29871
+          ],
+          "dropped_prompt_pieces": [
+            "\u2581"
+          ],
+          "continuation_ids": [
+            1565
+          ],
+          "continuation_pieces": [
+            "\u2581true"
+          ]
+        },
+        {
+          "prompt_last_ids": [
+            673,
+            29901,
+            29871
+          ],
+          "prompt_last_pieces": [
+            "\u2581Answer",
+            ":",
+            "\u2581"
+          ],
+          "prefix_consistent": false,
+          "common_prefix_len": 32,
+          "prompt_len": 33,
+          "dropped_prompt_ids": [
+            29871
+          ],
+          "dropped_prompt_pieces": [
+            "\u2581"
+          ],
+          "continuation_ids": [
+            1565
+          ],
+          "continuation_pieces": [
+            "\u2581true"
+          ]
+        },
+        {
+          "prompt_last_ids": [
+            673,
+            29901,
+            29871
+          ],
+          "prompt_last_pieces": [
+            "\u2581Answer",
+            ":",
+            "\u2581"
+          ],
+          "prefix_consistent": false,
+          "common_prefix_len": 30,
+          "prompt_len": 31,
+          "dropped_prompt_ids": [
+            29871
+          ],
+          "dropped_prompt_pieces": [
+            "\u2581"
+          ],
+          "continuation_ids": [
+            1565
+          ],
+          "continuation_pieces": [
+            "\u2581true"
+          ]
+        }
+      ]
+    },
+    "format0/negative": {
+      "fixed_fact": {
+        "prompt_last_ids": [
+          673,
+          29901,
+          29871
+        ],
+        "prompt_last_pieces": [
+          "\u2581Answer",
+          ":",
+          "\u2581"
+        ],
+        "prefix_consistent": false,
+        "common_prefix_len": 30,
+        "prompt_len": 31,
+        "dropped_prompt_ids": [
+          29871
+        ],
+        "dropped_prompt_pieces": [
+          "\u2581"
+        ],
+        "continuation_ids": [
+          2089
+        ],
+        "continuation_pieces": [
+          "\u2581false"
+        ]
+      },
+      "real_fact_examples": [
+        {
+          "prompt_last_ids": [
+            673,
+            29901,
+            29871
+          ],
+          "prompt_last_pieces": [
+            "\u2581Answer",
+            ":",
+            "\u2581"
+          ],
+          "prefix_consistent": false,
+          "common_prefix_len": 30,
+          "prompt_len": 31,
+          "dropped_prompt_ids": [
+            29871
+          ],
+          "dropped_prompt_pieces": [
+            "\u2581"
+          ],
+          "continuation_ids": [
+            2089
+          ],
+          "continuation_pieces": [
+            "\u2581false"
+          ]
+        },
+        {
+          "prompt_last_ids": [
+            673,
+            29901,
+            29871
+          ],
+          "prompt_last_pieces": [
+            "\u2581Answer",
+            ":",
+            "\u2581"
+          ],
+          "prefix_consistent": false,
+          "common_prefix_len": 32,
+          "prompt_len": 33,
+          "dropped_prompt_ids": [
+            29871
+          ],
+          "dropped_prompt_pieces": [
+            "\u2581"
+          ],
+          "continuation_ids": [
+            2089
+          ],
+          "continuation_pieces": [
+            "\u2581false"
+          ]
+        },
+        {
+          "prompt_last_ids": [
+            673,
+            29901,
+            29871
+          ],
+          "prompt_last_pieces": [
+            "\u2581Answer",
+            ":",
+            "\u2581"
+          ],
+          "prefix_consistent": false,
+          "common_prefix_len": 30,
+          "prompt_len": 31,
+          "dropped_prompt_ids": [
+            29871
+          ],
+          "dropped_prompt_pieces": [
+            "\u2581"
+          ],
+          "continuation_ids": [
+            2089
+          ],
+          "continuation_pieces": [
+            "\u2581false"
+          ]
+        }
+      ]
+    },
+    "format1/label": {
+      "fixed_fact": {
+        "prompt_last_ids": [
+          673,
+          29901,
+          29871
+        ],
+        "prompt_last_pieces": [
+          "\u2581Answer",
+          ":",
+          "\u2581"
+        ],
+        "prefix_consistent": false,
+        "common_prefix_len": 30,
+        "prompt_len": 31,
+        "dropped_prompt_ids": [
+          29871
+        ],
+        "dropped_prompt_pieces": [
+          "\u2581"
+        ],
+        "continuation_ids": [
+          4874
+        ],
+        "continuation_pieces": [
+          "\u2581yes"
+        ]
+      },
+      "real_fact_examples": [
+        {
+          "prompt_last_ids": [
+            673,
+            29901,
+            29871
+          ],
+          "prompt_last_pieces": [
+            "\u2581Answer",
+            ":",
+            "\u2581"
+          ],
+          "prefix_consistent": false,
+          "common_prefix_len": 30,
+          "prompt_len": 31,
+          "dropped_prompt_ids": [
+            29871
+          ],
+          "dropped_prompt_pieces": [
+            "\u2581"
+          ],
+          "continuation_ids": [
+            4874
+          ],
+          "continuation_pieces": [
+            "\u2581yes"
+          ]
+        },
+        {
+          "prompt_last_ids": [
+            673,
+            29901,
+            29871
+          ],
+          "prompt_last_pieces": [
+            "\u2581Answer",
+            ":",
+            "\u2581"
+          ],
+          "prefix_consistent": false,
+          "common_prefix_len": 32,
+          "prompt_len": 33,
+          "dropped_prompt_ids": [
+            29871
+          ],
+          "dropped_prompt_pieces": [
+            "\u2581"
+          ],
+          "continuation_ids": [
+            4874
+          ],
+          "continuation_pieces": [
+            "\u2581yes"
+          ]
+        },
+        {
+          "prompt_last_ids": [
+            673,
+            29901,
+            29871
+          ],
+          "prompt_last_pieces": [
+            "\u2581Answer",
+            ":",
+            "\u2581"
+          ],
+          "prefix_consistent": false,
+          "common_prefix_len": 30,
+          "prompt_len": 31,
+          "dropped_prompt_ids": [
+            29871
+          ],
+          "dropped_prompt_pieces": [
+            "\u2581"
+          ],
+          "continuation_ids": [
+            4874
+          ],
+          "continuation_pieces": [
+            "\u2581yes"
+          ]
+        }
+      ]
+    },
+    "format1/negative": {
+      "fixed_fact": {
+        "prompt_last_ids": [
+          673,
+          29901,
+          29871
+        ],
+        "prompt_last_pieces": [
+          "\u2581Answer",
+          ":",
+          "\u2581"
+        ],
+        "prefix_consistent": false,
+        "common_prefix_len": 30,
+        "prompt_len": 31,
+        "dropped_prompt_ids": [
+          29871
+        ],
+        "dropped_prompt_pieces": [
+          "\u2581"
+        ],
+        "continuation_ids": [
+          694
+        ],
+        "continuation_pieces": [
+          "\u2581no"
+        ]
+      },
+      "real_fact_examples": [
+        {
+          "prompt_last_ids": [
+            673,
+            29901,
+            29871
+          ],
+          "prompt_last_pieces": [
+            "\u2581Answer",
+            ":",
+            "\u2581"
+          ],
+          "prefix_consistent": false,
+          "common_prefix_len": 30,
+          "prompt_len": 31,
+          "dropped_prompt_ids": [
+            29871
+          ],
+          "dropped_prompt_pieces": [
+            "\u2581"
+          ],
+          "continuation_ids": [
+            694
+          ],
+          "continuation_pieces": [
+            "\u2581no"
+          ]
+        },
+        {
+          "prompt_last_ids": [
+            673,
+            29901,
+            29871
+          ],
+          "prompt_last_pieces": [
+            "\u2581Answer",
+            ":",
+            "\u2581"
+          ],
+          "prefix_consistent": false,
+          "common_prefix_len": 32,
+          "prompt_len": 33,
+          "dropped_prompt_ids": [
+            29871
+          ],
+          "dropped_prompt_pieces": [
+            "\u2581"
+          ],
+          "continuation_ids": [
+            694
+          ],
+          "continuation_pieces": [
+            "\u2581no"
+          ]
+        },
+        {
+          "prompt_last_ids": [
+            673,
+            29901,
+            29871
+          ],
+          "prompt_last_pieces": [
+            "\u2581Answer",
+            ":",
+            "\u2581"
+          ],
+          "prefix_consistent": false,
+          "common_prefix_len": 30,
+          "prompt_len": 31,
+          "dropped_prompt_ids": [
+            29871
+          ],
+          "dropped_prompt_pieces": [
+            "\u2581"
+          ],
+          "continuation_ids": [
+            694
+          ],
+          "continuation_pieces": [
+            "\u2581no"
+          ]
+        }
+      ]
+    },
+    "format2/label": {
+      "fixed_fact": {
+        "prompt_last_ids": [
+          673,
+          29901,
+          29871
+        ],
+        "prompt_last_pieces": [
+          "\u2581Answer",
+          ":",
+          "\u2581"
+        ],
+        "prefix_consistent": false,
+        "common_prefix_len": 30,
+        "prompt_len": 31,
+        "dropped_prompt_ids": [
+          29871
+        ],
+        "dropped_prompt_pieces": [
+          "\u2581"
+        ],
+        "continuation_ids": [
+          1959
+        ],
+        "continuation_pieces": [
+          "\u2581correct"
+        ]
+      },
+      "real_fact_examples": [
+        {
+          "prompt_last_ids": [
+            673,
+            29901,
+            29871
+          ],
+          "prompt_last_pieces": [
+            "\u2581Answer",
+            ":",
+            "\u2581"
+          ],
+          "prefix_consistent": false,
+          "common_prefix_len": 30,
+          "prompt_len": 31,
+          "dropped_prompt_ids": [
+            29871
+          ],
+          "dropped_prompt_pieces": [
+            "\u2581"
+          ],
+          "continuation_ids": [
+            1959
+          ],
+          "continuation_pieces": [
+            "\u2581correct"
+          ]
+        },
+        {
+          "prompt_last_ids": [
+            673,
+            29901,
+            29871
+          ],
+          "prompt_last_pieces": [
+            "\u2581Answer",
+            ":",
+            "\u2581"
+          ],
+          "prefix_consistent": false,
+          "common_prefix_len": 32,
+          "prompt_len": 33,
+          "dropped_prompt_ids": [
+            29871
+          ],
+          "dropped_prompt_pieces": [
+            "\u2581"
+          ],
+          "continuation_ids": [
+            1959
+          ],
+          "continuation_pieces": [
+            "\u2581correct"
+          ]
+        },
+        {
+          "prompt_last_ids": [
+            673,
+            29901,
+            29871
+          ],
+          "prompt_last_pieces": [
+            "\u2581Answer",
+            ":",
+            "\u2581"
+          ],
+          "prefix_consistent": false,
+          "common_prefix_len": 30,
+          "prompt_len": 31,
+          "dropped_prompt_ids": [
+            29871
+          ],
+          "dropped_prompt_pieces": [
+            "\u2581"
+          ],
+          "continuation_ids": [
+            1959
+          ],
+          "continuation_pieces": [
+            "\u2581correct"
+          ]
+        }
+      ]
+    },
+    "format2/negative": {
+      "fixed_fact": {
+        "prompt_last_ids": [
+          673,
+          29901,
+          29871
+        ],
+        "prompt_last_pieces": [
+          "\u2581Answer",
+          ":",
+          "\u2581"
+        ],
+        "prefix_consistent": false,
+        "common_prefix_len": 30,
+        "prompt_len": 31,
+        "dropped_prompt_ids": [
+          29871
+        ],
+        "dropped_prompt_pieces": [
+          "\u2581"
+        ],
+        "continuation_ids": [
+          10240
+        ],
+        "continuation_pieces": [
+          "\u2581incorrect"
+        ]
+      },
+      "real_fact_examples": [
+        {
+          "prompt_last_ids": [
+            673,
+            29901,
+            29871
+          ],
+          "prompt_last_pieces": [
+            "\u2581Answer",
+            ":",
+            "\u2581"
+          ],
+          "prefix_consistent": false,
+          "common_prefix_len": 30,
+          "prompt_len": 31,
+          "dropped_prompt_ids": [
+            29871
+          ],
+          "dropped_prompt_pieces": [
+            "\u2581"
+          ],
+          "continuation_ids": [
+            10240
+          ],
+          "continuation_pieces": [
+            "\u2581incorrect"
+          ]
+        },
+        {
+          "prompt_last_ids": [
+            673,
+            29901,
+            29871
+          ],
+          "prompt_last_pieces": [
+            "\u2581Answer",
+            ":",
+            "\u2581"
+          ],
+          "prefix_consistent": false,
+          "common_prefix_len": 32,
+          "prompt_len": 33,
+          "dropped_prompt_ids": [
+            29871
+          ],
+          "dropped_prompt_pieces": [
+            "\u2581"
+          ],
+          "continuation_ids": [
+            10240
+          ],
+          "continuation_pieces": [
+            "\u2581incorrect"
+          ]
+        },
+        {
+          "prompt_last_ids": [
+            673,
+            29901,
+            29871
+          ],
+          "prompt_last_pieces": [
+            "\u2581Answer",
+            ":",
+            "\u2581"
+          ],
+          "prefix_consistent": false,
+          "common_prefix_len": 30,
+          "prompt_len": 31,
+          "dropped_prompt_ids": [
+            29871
+          ],
+          "dropped_prompt_pieces": [
+            "\u2581"
+          ],
+          "continuation_ids": [
+            10240
+          ],
+          "continuation_pieces": [
+            "\u2581incorrect"
+          ]
+        }
+      ]
+    },
+    "format3/label": {
+      "fixed_fact": {
+        "prompt_last_ids": [
+          673,
+          29901,
+          29871
+        ],
+        "prompt_last_pieces": [
+          "\u2581Answer",
+          ":",
+          "\u2581"
+        ],
+        "prefix_consistent": false,
+        "common_prefix_len": 32,
+        "prompt_len": 33,
+        "dropped_prompt_ids": [
+          29871
+        ],
+        "dropped_prompt_pieces": [
+          "\u2581"
+        ],
+        "continuation_ids": [
+          1492
+        ],
+        "continuation_pieces": [
+          "\u2581right"
+        ]
+      },
+      "real_fact_examples": [
+        {
+          "prompt_last_ids": [
+            673,
+            29901,
+            29871
+          ],
+          "prompt_last_pieces": [
+            "\u2581Answer",
+            ":",
+            "\u2581"
+          ],
+          "prefix_consistent": false,
+          "common_prefix_len": 32,
+          "prompt_len": 33,
+          "dropped_prompt_ids": [
+            29871
+          ],
+          "dropped_prompt_pieces": [
+            "\u2581"
+          ],
+          "continuation_ids": [
+            1492
+          ],
+          "continuation_pieces": [
+            "\u2581right"
+          ]
+        },
+        {
+          "prompt_last_ids": [
+            673,
+            29901,
+            29871
+          ],
+          "prompt_last_pieces": [
+            "\u2581Answer",
+            ":",
+            "\u2581"
+          ],
+          "prefix_consistent": false,
+          "common_prefix_len": 34,
+          "prompt_len": 35,
+          "dropped_prompt_ids": [
+            29871
+          ],
+          "dropped_prompt_pieces": [
+            "\u2581"
+          ],
+          "continuation_ids": [
+            1492
+          ],
+          "continuation_pieces": [
+            "\u2581right"
+          ]
+        },
+        {
+          "prompt_last_ids": [
+            673,
+            29901,
+            29871
+          ],
+          "prompt_last_pieces": [
+            "\u2581Answer",
+            ":",
+            "\u2581"
+          ],
+          "prefix_consistent": false,
+          "common_prefix_len": 32,
+          "prompt_len": 33,
+          "dropped_prompt_ids": [
+            29871
+          ],
+          "dropped_prompt_pieces": [
+            "\u2581"
+          ],
+          "continuation_ids": [
+            1492
+          ],
+          "continuation_pieces": [
+            "\u2581right"
+          ]
+        }
+      ]
+    },
+    "format3/negative": {
+      "fixed_fact": {
+        "prompt_last_ids": [
+          673,
+          29901,
+          29871
+        ],
+        "prompt_last_pieces": [
+          "\u2581Answer",
+          ":",
+          "\u2581"
+        ],
+        "prefix_consistent": false,
+        "common_prefix_len": 32,
+        "prompt_len": 33,
+        "dropped_prompt_ids": [
+          29871
+        ],
+        "dropped_prompt_pieces": [
+          "\u2581"
+        ],
+        "continuation_ids": [
+          2743
+        ],
+        "continuation_pieces": [
+          "\u2581wrong"
+        ]
+      },
+      "real_fact_examples": [
+        {
+          "prompt_last_ids": [
+            673,
+            29901,
+            29871
+          ],
+          "prompt_last_pieces": [
+            "\u2581Answer",
+            ":",
+            "\u2581"
+          ],
+          "prefix_consistent": false,
+          "common_prefix_len": 32,
+          "prompt_len": 33,
+          "dropped_prompt_ids": [
+            29871
+          ],
+          "dropped_prompt_pieces": [
+            "\u2581"
+          ],
+          "continuation_ids": [
+            2743
+          ],
+          "continuation_pieces": [
+            "\u2581wrong"
+          ]
+        },
+        {
+          "prompt_last_ids": [
+            673,
+            29901,
+            29871
+          ],
+          "prompt_last_pieces": [
+            "\u2581Answer",
+            ":",
+            "\u2581"
+          ],
+          "prefix_consistent": false,
+          "common_prefix_len": 34,
+          "prompt_len": 35,
+          "dropped_prompt_ids": [
+            29871
+          ],
+          "dropped_prompt_pieces": [
+            "\u2581"
+          ],
+          "continuation_ids": [
+            2743
+          ],
+          "continuation_pieces": [
+            "\u2581wrong"
+          ]
+        },
+        {
+          "prompt_last_ids": [
+            673,
+            29901,
+            29871
+          ],
+          "prompt_last_pieces": [
+            "\u2581Answer",
+            ":",
+            "\u2581"
+          ],
+          "prefix_consistent": false,
+          "common_prefix_len": 32,
+          "prompt_len": 33,
+          "dropped_prompt_ids": [
+            29871
+          ],
+          "dropped_prompt_pieces": [
+            "\u2581"
+          ],
+          "continuation_ids": [
+            2743
+          ],
+          "continuation_pieces": [
+            "\u2581wrong"
+          ]
+        }
+      ]
+    }
+  },
+  "note": "V5 rerun on stack modern"
+}

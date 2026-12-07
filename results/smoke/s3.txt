@@ -1,0 +1,173 @@
+{
+  "test": "S3",
+  "pysdd_version": "1.0.6",
+  "cases": {
+    "a -> b": {
+      "raw_models": [
+        {
+          "1": 1,
+          "2": 1
+        },
+        {
+          "1": 0,
+          "2": 0
+        },
+        {
+          "1": 0,
+          "2": 1
+        }
+      ],
+      "raw_key_orders": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "partial_models": 0,
+      "completed": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "brute_force": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "(a -> b) & b": {
+      "raw_models": [
+        {
+          "2": 1
+        }
+      ],
+      "raw_key_orders": [
+        [
+          2
+        ]
+      ],
+      "partial_models": 1,
+      "completed": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "brute_force": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "(a -> b) & -a": {
+      "raw_models": [
+        {
+          "1": 0
+        }
+      ],
+      "raw_key_orders": [
+        [
+          1
+        ]
+      ],
+      "partial_models": 1,
+      "completed": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "brute_force": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    "(a -> -b) & -b": {
+      "raw_models": [
+        {
+          "2": 0
+        }
+      ],
+      "raw_key_orders": [
+        [
+          2
+        ]
+      ],
+      "partial_models": 1,
+      "completed": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "brute_force": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    }
+  },
+  "implication_model_count": 3,
+  "checks": {
+    "a -> b matches brute force": true,
+    "(a -> b) & b matches brute force": true,
+    "(a -> b) & -a matches brute force": true,
+    "(a -> -b) & -b matches brute force": true,
+    "implication has 3 models": true
+  },
+  "pass": true
+}

@@ -1,0 +1,71 @@
+The cache for model files in Transformers v4.22.0 has been updated. Migrating your old cache. This is a one-time only operation. You can interrupt this and resume the migration later on by calling `transformers.utils.move_cache()`.
+[v10] config configs/v10/eval_llama2_7b_zeroshot.json: {"model": "NousResearch/Llama-2-7b-hf", "epochs": 1, "val_interval": 1, "lr": 0.0003, "batch_size": 64, "accumulation_steps": 16, "wandb": false, "task": "eval", "training": "combined", "verbose": true, "parallel": false, "quantization": false, "random_split": -1, "constraint_type": "all", "lr_scheduler": false}
+0it [00:00, ?it/s]0it [00:00, ?it/s]
+There was a problem when trying to write in your cache folder (/hf_cache/hub). You should set the environment variable TRANSFORMERS_CACHE to a writable directory.
+/usr/local/lib/python3.10/site-packages/transformers/utils/generic.py:260: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  torch.utils._pytree._register_pytree_node(
+/usr/local/lib/python3.10/site-packages/torch/cuda/__init__.py:435: UserWarning: 
+    Found GPU0 NVIDIA GB10 which is of cuda capability 12.1.
+    Minimum and Maximum cuda capability supported by this version of PyTorch is
+    (8.0) - (12.0)
+    
+  queued_call()
+[v10] S-wandb: empty wandb module used for `import run`: True; wandb in sys.modules now: False
+[-] Loading decoder only model
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  2.70it/s]
+[-] Model: NousResearch/Llama-2-7b-hf
+[-] Learning rate: 0.0003
+[-] Batch size: 4
+[-] Accumulation steps: 16
+[!] Setting checkpoint save path to: all_Llama-2-7b-hf
+[!] Setting outputs log to: outputs_20261028-173456_Llama-2-7b-hf.log
+[v10] runtime settings: {"model_class": "LlamaForCausalLM", "first_param_dtype": "torch.float32", "param_dtypes": ["torch.float32"], "device": "cuda:0", "is_loaded_in_4bit": false, "config_use_cache": true, "tokenizer_class": "LlamaTokenizerFast", "padding_side": "left", "pad_token": "<unk>", "pad_token_id": 0, "eos_token_id": 2, "len_tokenizer": 32000, "embedding_rows": 32000, "generation_config": {"do_sample": true, "temperature": 0.9, "top_p": 0.6, "top_k": 50, "pad_token_id": 32000, "eos_token_id": 2, "use_cache": true, "max_length": 20}, "max_gen_tokens": 4, "torch_default_dtype": "torch.float32", "attn_implementation": "eager (no _attn_implementation attribute)", "tf32": {"TORCH_ALLOW_TF32_CUBLAS_OVERRIDE": "1", "matmul.allow_tf32": true, "cudnn.allow_tf32": true, "float32_matmul_precision": "high"}}
+[v10] eval batch size (trainer.batch_size): 4
+[v10] split vs data/derived/splits.json: {"calibration_train_equal": true, "calibration_test_equal": true, "calibration_val_equal": true, "silver_train_size_equal": true, "silver_test_size_equal": true, "silver_val_set_equal": true, "all_equal": true}
+
+[-] Computing scores on calibration split in test mode.
+[-] Using prompt format: 0
+
+[-] Querying facts for prompt 0...
+  0%|          | 0/268 [00:00<?, ?it/s]/usr/local/lib/python3.10/site-packages/transformers/generation/utils.py:1411: UserWarning: You have modified the pretrained model configuration to control generation. This is a deprecated strategy to control generation and will be removed soon, in a future version. Please use a generation configuration file (see https://huggingface.co/docs/transformers/main_classes/text_generation )
+  warnings.warn(
+  9%|▊         | 23/268 [00:30<05:26,  1.33s/it]  9%|▊         | 23/268 [00:42<05:26,  1.33s/it] 17%|█▋        | 46/268 [01:00<04:52,  1.32s/it] 17%|█▋        | 46/268 [01:12<04:52,  1.32s/it] 26%|██▌       | 70/268 [01:31<04:18,  1.31s/it] 26%|██▌       | 70/268 [01:42<04:18,  1.31s/it] 35%|███▌      | 94/268 [02:02<03:46,  1.30s/it] 35%|███▌      | 94/268 [02:22<03:46,  1.30s/it] 44%|████▍     | 118/268 [02:33<03:14,  1.30s/it] 44%|████▍     | 118/268 [02:52<03:14,  1.30s/it] 53%|█████▎    | 142/268 [03:04<02:43,  1.30s/it] 53%|█████▎    | 142/268 [03:22<02:43,  1.30s/it] 62%|██████▏   | 166/268 [03:35<02:12,  1.30s/it] 62%|██████▏   | 166/268 [03:52<02:12,  1.30s/it] 71%|███████   | 190/268 [04:07<01:41,  1.30s/it] 71%|███████   | 190/268 [04:22<01:41,  1.30s/it] 80%|███████▉  | 214/268 [04:38<01:10,  1.30s/it] 80%|███████▉  | 214/268 [04:52<01:10,  1.30s/it] 89%|████████▉ | 238/268 [05:09<00:38,  1.30s/it] 89%|████████▉ | 238/268 [05:22<00:38,  1.30s/it] 97%|█████████▋| 261/268 [05:39<00:09,  1.30s/it]100%|██████████| 268/268 [05:48<00:00,  1.30s/it]
+
+[-] Distribution:
+# "true": 160
+# total: 1072
+
+[test-calibration] Scoring factuality...
+negation consistency; applicable: 1072; violated: 784
+
+[test-calibration] Scoring constraints...
+consistency; applicable: 524; violated: 151
+inverse consistency; applicable: 3282; violated: 448
+multi-hop consistency; applicable: 322; violated: 95
+consistency; applicable: 438; violated: 274
+inverse consistency; applicable: 3282; violated: 448
+multi-hop consistency; applicable: 0; violated: 0
+
+ [test-calibration] Scoring antecedents-consequents
+
+[-] Querying facts for prompt 0...
+  0%|          | 0/180 [00:00<?, ?it/s] 13%|█▎        | 24/180 [00:31<03:22,  1.30s/it] 13%|█▎        | 24/180 [00:43<03:22,  1.30s/it] 27%|██▋       | 48/180 [01:02<02:50,  1.29s/it] 27%|██▋       | 48/180 [01:13<02:50,  1.29s/it] 40%|████      | 72/180 [01:33<02:19,  1.29s/it] 40%|████      | 72/180 [01:43<02:19,  1.29s/it] 53%|█████▎    | 96/180 [02:03<01:48,  1.29s/it] 53%|█████▎    | 96/180 [02:23<01:48,  1.29s/it] 67%|██████▋   | 120/180 [02:34<01:17,  1.29s/it] 67%|██████▋   | 120/180 [02:53<01:17,  1.29s/it] 80%|████████  | 144/180 [03:05<00:46,  1.29s/it] 80%|████████  | 144/180 [03:23<00:46,  1.29s/it] 93%|█████████▎| 168/180 [03:36<00:15,  1.29s/it]100%|██████████| 180/180 [03:52<00:00,  1.29s/it]
+
+[-] Distribution:
+# "true": 103
+# total: 717
+negation consistency; applicable: 717; violated: 546
+
+[-] Querying facts for prompt 0...
+  0%|          | 0/69 [00:00<?, ?it/s] 33%|███▎      | 23/69 [00:30<01:00,  1.31s/it] 33%|███▎      | 23/69 [00:40<01:00,  1.31s/it] 68%|██████▊   | 47/69 [01:01<00:28,  1.30s/it] 68%|██████▊   | 47/69 [01:20<00:28,  1.30s/it]100%|██████████| 69/69 [01:30<00:00,  1.30s/it]
+
+[-] Distribution:
+# "true": 39
+# total: 276
+negation consistency; applicable: 276; violated: 214
+test/prompt0_calibration_f1: 0.20; test/prompt0_calibration_negation_consistency: 0.27; test/prompt0_calibration_self_consistency: 0.71; test/prompt0_calibration_self_inverse_consistency: 0.86; test/prompt0_calibration_self_multihop_consistency: 0.70; test/prompt0_calibration_satisfiability: 0.96; test/prompt0_calibration_consistency: 0.37; test/prompt0_calibration_inverse_consistency: 0.86; test/prompt0_calibration_multihop_consistency: 0.00; test/prompt0_calibration_antecedents_f1: 0.12; test/prompt0_calibration_consequents_f1: 0.25; 
+[v10] format 0 calibration: 671.9 s, 1034 generate calls; f1 0.1950; avg6 0.5462; neither (complete, substring) 0.7771; padded fraction 0.4939365671641791
+[v10] top answers: [["'100%'", 32], ["'🙂'", 11], ["'2. Is the'", 11], ["'2. Fact:'", 10], ["'1) True '", 10], ["'1. true '", 9], ["'1. Fact:'", 9], ["'1. True '", 8], ["'1. It is'", 8], ["'2. What is'", 8]]
+[write] /workspace/results/pin_spark/fp32_f0_cal_tf32_s1337/scores.json
+[write] /workspace/results/pin_spark/fp32_f0_cal_tf32_s1337/scores.json
+exit=0

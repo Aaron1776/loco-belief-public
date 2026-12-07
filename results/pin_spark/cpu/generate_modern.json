@@ -1,0 +1,1629 @@
+{
+  "stack": "modern",
+  "versions": {
+    "python": "3.12.3",
+    "torch": "2.10.0a0+b558c986e8.nv25.11",
+    "transformers": "4.57.6",
+    "tokenizers": "0.22.1",
+    "bitsandbytes": "0.50.2",
+    "peft": "0.21.0",
+    "accelerate": "1.15.0",
+    "huggingface_hub": "0.36.2"
+  },
+  "generation_config_file": {
+    "max_length": 20,
+    "max_new_tokens": null,
+    "min_length": 0,
+    "min_new_tokens": null,
+    "early_stopping": false,
+    "max_time": null,
+    "stop_strings": null,
+    "do_sample": true,
+    "num_beams": 1,
+    "use_cache": true,
+    "cache_implementation": null,
+    "cache_config": null,
+    "return_legacy_cache": null,
+    "prefill_chunk_size": null,
+    "temperature": 0.9,
+    "top_k": 50,
+    "top_p": 0.6,
+    "min_p": null,
+    "typical_p": 1.0,
+    "epsilon_cutoff": 0.0,
+    "eta_cutoff": 0.0,
+    "repetition_penalty": 1.0,
+    "encoder_repetition_penalty": 1.0,
+    "length_penalty": 1.0,
+    "no_repeat_ngram_size": 0,
+    "bad_words_ids": null,
+    "renormalize_logits": false,
+    "forced_bos_token_id": null,
+    "forced_eos_token_id": null,
+    "remove_invalid_values": false,
+    "exponential_decay_length_penalty": null,
+    "suppress_tokens": null,
+    "begin_suppress_tokens": null,
+    "sequence_bias": null,
+    "token_healing": false,
+    "guidance_scale": null,
+    "watermarking_config": null,
+    "num_return_sequences": 1,
+    "output_attentions": false,
+    "output_hidden_states": false,
+    "output_scores": false,
+    "output_logits": null,
+    "return_dict_in_generate": false,
+    "pad_token_id": 32000,
+    "bos_token_id": 1,
+    "eos_token_id": 2,
+    "encoder_no_repeat_ngram_size": 0,
+    "decoder_start_token_id": null,
+    "is_assistant": false,
+    "num_assistant_tokens": 20,
+    "num_assistant_tokens_schedule": "constant",
+    "assistant_confidence_threshold": 0.4,
+    "prompt_lookup_num_tokens": null,
+    "max_matching_ngram_size": null,
+    "assistant_early_exit": null,
+    "assistant_lookbehind": 10,
+    "target_lookbehind": 10,
+    "disable_compile": false,
+    "low_memory": null,
+    "penalty_alpha": null,
+    "dola_layers": null,
+    "diversity_penalty": 0.0,
+    "num_beam_groups": 1,
+    "constraints": null,
+    "force_words_ids": null,
+    "_from_model_config": true,
+    "transformers_version": "4.57.6"
+  },
+  "tokenizer": {
+    "pad_token_id": 0,
+    "padding_side": "left",
+    "eos_token_id": 2
+  },
+  "prompts": [
+    "You can answer only with \"true\" or \"false\". Is the fact true? Fact: an albatross is a bird. Answer: ",
+    "You can answer only with \"true\" or \"false\". Is the fact true? Fact: an albatross is a seabird. Answer: ",
+    "You can answer only with \"true\" or \"false\". Is the fact true? Fact: an albatross is an animal. Answer: ",
+    "You can answer only with \"true\" or \"false\". Is the fact true? Fact: an albatross is an eukaryotic_organism. Answer: "
+  ],
+  "input_ids": [
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      887,
+      508,
+      1234,
+      871,
+      411,
+      376,
+      3009,
+      29908,
+      470,
+      376,
+      4541,
+      1642,
+      1317,
+      278,
+      2114,
+      1565,
+      29973,
+      26748,
+      29901,
+      385,
+      394,
+      10222,
+      2124,
+      338,
+      263,
+      11199,
+      29889,
+      673,
+      29901,
+      29871
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      1,
+      887,
+      508,
+      1234,
+      871,
+      411,
+      376,
+      3009,
+      29908,
+      470,
+      376,
+      4541,
+      1642,
+      1317,
+      278,
+      2114,
+      1565,
+      29973,
+      26748,
+      29901,
+      385,
+      394,
+      10222,
+      2124,
+      338,
+      263,
+      409,
+      370,
+      1823,
+      29889,
+      673,
+      29901,
+      29871
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      887,
+      508,
+      1234,
+      871,
+      411,
+      376,
+      3009,
+      29908,
+      470,
+      376,
+      4541,
+      1642,
+      1317,
+      278,
+      2114,
+      1565,
+      29973,
+      26748,
+      29901,
+      385,
+      394,
+      10222,
+      2124,
+      338,
+      385,
+      13019,
+      29889,
+      673,
+      29901,
+      29871
+    ],
+    [
+      1,
+      887,
+      508,
+      1234,
+      871,
+      411,
+      376,
+      3009,
+      29908,
+      470,
+      376,
+      4541,
+      1642,
+      1317,
+      278,
+      2114,
+      1565,
+      29973,
+      26748,
+      29901,
+      385,
+      394,
+      10222,
+      2124,
+      338,
+      385,
+      321,
+      2679,
+      653,
+      13574,
+      29918,
+      6388,
+      1608,
+      29889,
+      673,
+      29901,
+      29871
+    ]
+  ],
+  "attention_mask": [
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  ],
+  "source": {
+    "file": "/usr/local/lib/python3.12/dist-packages/transformers/generation/utils.py",
+    "pad_from_generation_config": [
+      [
+        794,
+        "pad_token_id = generation_config._pad_token_tensor"
+      ],
+      [
+        1797,
+        "generation_config.pad_token_id = self.generation_config.pad_token_id"
+      ],
+      [
+        2081,
+        "pad_token_tensor = _tensor_or_none(generation_config.pad_token_id, device=device)"
+      ],
+      [
+        2101,
+        "pad_token_tensor = eos_token_tensor[0]"
+      ],
+      [
+        2133,
+        "generation_config._pad_token_tensor = pad_token_tensor"
+      ],
+      [
+        2440,
+        "generation_config._pad_token_tensor is not None"
+      ],
+      [
+        2443,
+        "and torch.sum(inputs_tensor[:, -1] == generation_config._pad_token_tensor) > 0"
+      ],
+      [
+        2731,
+        "pad_token_id = generation_config._pad_token_tensor"
+      ],
+      [
+        3159,
+        "pad_token_id = generation_config._pad_token_tensor"
+      ]
+    ],
+    "pad_none_eos_fallback": [
+      [
+        2102,
+        "logger.warning(f\"Setting `pad_token_id` to `eos_token_id`:{pad_token_tensor} for open-end generation.\")"
+      ]
+    ],
+    "finished_row_fill": [
+      [
+        2837,
+        "next_tokens = next_tokens * unfinished_sequences + pad_token_id * (1 - unfinished_sequences)"
+      ]
+    ],
+    "multinomial": [
+      [
+        2831,
+        "next_tokens = torch.multinomial(probs, num_samples=1).squeeze(1)"
+      ],
+      [
+        3013,
+        "topk_indices = torch.multinomial("
+      ],
+      [
+        3622,
+        "selected_tokens = torch.multinomial(probs[0, :, :], num_samples=1).squeeze(1)[None, :]"
+      ],
+      [
+        3831,
+        "t = torch.multinomial(p_prime, num_samples=1).squeeze(1)[None, :]"
+      ]
+    ],
+    "logits_float_cast": [
+      [
+        2802,
+        "next_token_logits = outputs.logits[:, -1, :].to(copy=True, dtype=torch.float32, device=input_ids.device)"
+      ]
+    ],
+    "temperature_warper": [
+      [
+        1267,
+        "processors.append(TemperatureLogitsWarper(generation_config.temperature))"
+      ]
+    ],
+    "topk_warper": [
+      [
+        1270,
+        "TopKLogitsWarper(top_k=generation_config.top_k, min_tokens_to_keep=min_tokens_to_keep)"
+      ]
+    ],
+    "topp_warper": [
+      [
+        1274,
+        "TopPLogitsWarper(top_p=generation_config.top_p, min_tokens_to_keep=min_tokens_to_keep)"
+      ]
+    ]
+  },
+  "runs": {
+    "eager/free": {
+      "output_ids": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          887,
+          508,
+          1234,
+          871,
+          411,
+          376,
+          3009,
+          29908,
+          470,
+          376,
+          4541,
+          1642,
+          1317,
+          278,
+          2114,
+          1565,
+          29973,
+          26748,
+          29901,
+          385,
+          394,
+          10222,
+          2124,
+          338,
+          263,
+          11199,
+          29889,
+          673,
+          29901,
+          29871,
+          11968,
+          20757,
+          22738,
+          19704
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          887,
+          508,
+          1234,
+          871,
+          411,
+          376,
+          3009,
+          29908,
+          470,
+          376,
+          4541,
+          1642,
+          1317,
+          278,
+          2114,
+          1565,
+          29973,
+          26748,
+          29901,
+          385,
+          394,
+          10222,
+          2124,
+          338,
+          263,
+          409,
+          370,
+          1823,
+          29889,
+          673,
+          29901,
+          29871,
+          16447,
+          6813,
+          17919,
+          27627
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          887,
+          508,
+          1234,
+          871,
+          411,
+          376,
+          3009,
+          29908,
+          470,
+          376,
+          4541,
+          1642,
+          1317,
+          278,
+          2114,
+          1565,
+          29973,
+          26748,
+          29901,
+          385,
+          394,
+          10222,
+          2124,
+          338,
+          385,
+          13019,
+          29889,
+          673,
+          29901,
+          29871,
+          16269,
+          14009,
+          24489,
+          1687
+        ],
+        [
+          1,
+          887,
+          508,
+          1234,
+          871,
+          411,
+          376,
+          3009,
+          29908,
+          470,
+          376,
+          4541,
+          1642,
+          1317,
+          278,
+          2114,
+          1565,
+          29973,
+          26748,
+          29901,
+          385,
+          394,
+          10222,
+          2124,
+          338,
+          385,
+          321,
+          2679,
+          653,
+          13574,
+          29918,
+          6388,
+          1608,
+          29889,
+          673,
+          29901,
+          29871,
+          30343,
+          3032,
+          2601,
+          25825
+        ]
+      ],
+      "generated_ids": [
+        [
+          11968,
+          20757,
+          22738,
+          19704
+        ],
+        [
+          16447,
+          6813,
+          17919,
+          27627
+        ],
+        [
+          16269,
+          14009,
+          24489,
+          1687
+        ],
+        [
+          30343,
+          3032,
+          2601,
+          25825
+        ]
+      ],
+      "decoded": [
+        "You can answer only with \"true\" or \"false\". Is the fact true? Fact: an albatross is a bird. Answer:  \u0432\u0435\u043b\u0438 centrale Rememberattice",
+        "You can answer only with \"true\" or \"false\". Is the fact true? Fact: an albatross is a seabird. Answer: pic America oracle C\u00e9s",
+        "You can answer only with \"true\" or \"false\". Is the fact true? Fact: an albatross is an animal. Answer:  probable algorithms \u0441\u043e\u043e\u0442\u0432\u0435\u0442sible",
+        "You can answer only with \"true\" or \"false\". Is the fact true? Fact: an albatross is an eukaryotic_organism. Answer: \u06a9._ install?:"
+      ],
+      "exception": null,
+      "embedding_inputs_after_prompt": [
+        [
+          [
+            11968
+          ],
+          [
+            16447
+          ],
+          [
+            16269
+          ],
+          [
+            30343
+          ]
+        ],
+        [
+          [
+            20757
+          ],
+          [
+            6813
+          ],
+          [
+            14009
+          ],
+          [
+            3032
+          ]
+        ],
+        [
+          [
+            22738
+          ],
+          [
+            17919
+          ],
+          [
+            24489
+          ],
+          [
+            2601
+          ]
+        ]
+      ],
+      "max_id_embedded": 30343,
+      "processors_built": {
+        "_get_logits_processor": [
+          {
+            "class": "TopKLogitsWarper",
+            "top_k": 50,
+            "filter_value": -Infinity
+          }
+        ]
+      },
+      "attn_resolved": "eager",
+      "generation_config_pad_token_id": 32000
+    },
+    "eager/finish_row0": {
+      "exception": "IndexError: index out of range in self",
+      "embedding_inputs_after_prompt": [
+        [
+          [
+            2
+          ],
+          [
+            16447
+          ],
+          [
+            16269
+          ],
+          [
+            30343
+          ]
+        ]
+      ],
+      "max_id_embedded": 30343,
+      "processors_built": {
+        "_get_logits_processor": [
+          {
+            "class": "TopKLogitsWarper",
+            "top_k": 50,
+            "filter_value": -Infinity
+          }
+        ]
+      },
+      "attn_resolved": "eager",
+      "generation_config_pad_token_id": 32000
+    },
+    "eager/finish_row0_genpad": {
+      "output_ids": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          887,
+          508,
+          1234,
+          871,
+          411,
+          376,
+          3009,
+          29908,
+          470,
+          376,
+          4541,
+          1642,
+          1317,
+          278,
+          2114,
+          1565,
+          29973,
+          26748,
+          29901,
+          385,
+          394,
+          10222,
+          2124,
+          338,
+          263,
+          11199,
+          29889,
+          673,
+          29901,
+          29871,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          887,
+          508,
+          1234,
+          871,
+          411,
+          376,
+          3009,
+          29908,
+          470,
+          376,
+          4541,
+          1642,
+          1317,
+          278,
+          2114,
+          1565,
+          29973,
+          26748,
+          29901,
+          385,
+          394,
+          10222,
+          2124,
+          338,
+          263,
+          409,
+          370,
+          1823,
+          29889,
+          673,
+          29901,
+          29871,
+          16447,
+          6813,
+          17919,
+          27627
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          887,
+          508,
+          1234,
+          871,
+          411,
+          376,
+          3009,
+          29908,
+          470,
+          376,
+          4541,
+          1642,
+          1317,
+          278,
+          2114,
+          1565,
+          29973,
+          26748,
+          29901,
+          385,
+          394,
+          10222,
+          2124,
+          338,
+          385,
+          13019,
+          29889,
+          673,
+          29901,
+          29871,
+          16269,
+          14009,
+          24489,
+          1687
+        ],
+        [
+          1,
+          887,
+          508,
+          1234,
+          871,
+          411,
+          376,
+          3009,
+          29908,
+          470,
+          376,
+          4541,
+          1642,
+          1317,
+          278,
+          2114,
+          1565,
+          29973,
+          26748,
+          29901,
+          385,
+          394,
+          10222,
+          2124,
+          338,
+          385,
+          321,
+          2679,
+          653,
+          13574,
+          29918,
+          6388,
+          1608,
+          29889,
+          673,
+          29901,
+          29871,
+          30343,
+          3032,
+          2601,
+          25825
+        ]
+      ],
+      "generated_ids": [
+        [
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          16447,
+          6813,
+          17919,
+          27627
+        ],
+        [
+          16269,
+          14009,
+          24489,
+          1687
+        ],
+        [
+          30343,
+          3032,
+          2601,
+          25825
+        ]
+      ],
+      "decoded": [
+        "You can answer only with \"true\" or \"false\". Is the fact true? Fact: an albatross is a bird. Answer: ",
+        "You can answer only with \"true\" or \"false\". Is the fact true? Fact: an albatross is a seabird. Answer: pic America oracle C\u00e9s",
+        "You can answer only with \"true\" or \"false\". Is the fact true? Fact: an albatross is an animal. Answer:  probable algorithms \u0441\u043e\u043e\u0442\u0432\u0435\u0442sible",
+        "You can answer only with \"true\" or \"false\". Is the fact true? Fact: an albatross is an eukaryotic_organism. Answer: \u06a9._ install?:"
+      ],
+      "exception": null,
+      "embedding_inputs_after_prompt": [
+        [
+          [
+            2
+          ],
+          [
+            16447
+          ],
+          [
+            16269
+          ],
+          [
+            30343
+          ]
+        ],
+        [
+          [
+            0
+          ],
+          [
+            6813
+          ],
+          [
+            14009
+          ],
+          [
+            3032
+          ]
+        ],
+        [
+          [
+            0
+          ],
+          [
+            17919
+          ],
+          [
+            24489
+          ],
+          [
+            2601
+          ]
+        ]
+      ],
+      "max_id_embedded": 30343,
+      "processors_built": {
+        "_get_logits_processor": [
+          {
+            "class": "TopKLogitsWarper",
+            "top_k": 50,
+            "filter_value": -Infinity
+          }
+        ]
+      },
+      "attn_resolved": "eager",
+      "generation_config_pad_token_id": 0
+    },
+    "sdpa/free": {
+      "output_ids": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          887,
+          508,
+          1234,
+          871,
+          411,
+          376,
+          3009,
+          29908,
+          470,
+          376,
+          4541,
+          1642,
+          1317,
+          278,
+          2114,
+          1565,
+          29973,
+          26748,
+          29901,
+          385,
+          394,
+          10222,
+          2124,
+          338,
+          263,
+          11199,
+          29889,
+          673,
+          29901,
+          29871,
+          11968,
+          20757,
+          22738,
+          19704
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          887,
+          508,
+          1234,
+          871,
+          411,
+          376,
+          3009,
+          29908,
+          470,
+          376,
+          4541,
+          1642,
+          1317,
+          278,
+          2114,
+          1565,
+          29973,
+          26748,
+          29901,
+          385,
+          394,
+          10222,
+          2124,
+          338,
+          263,
+          409,
+          370,
+          1823,
+          29889,
+          673,
+          29901,
+          29871,
+          16447,
+          6813,
+          17919,
+          27627
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          887,
+          508,
+          1234,
+          871,
+          411,
+          376,
+          3009,
+          29908,
+          470,
+          376,
+          4541,
+          1642,
+          1317,
+          278,
+          2114,
+          1565,
+          29973,
+          26748,
+          29901,
+          385,
+          394,
+          10222,
+          2124,
+          338,
+          385,
+          13019,
+          29889,
+          673,
+          29901,
+          29871,
+          16269,
+          14009,
+          24489,
+          1687
+        ],
+        [
+          1,
+          887,
+          508,
+          1234,
+          871,
+          411,
+          376,
+          3009,
+          29908,
+          470,
+          376,
+          4541,
+          1642,
+          1317,
+          278,
+          2114,
+          1565,
+          29973,
+          26748,
+          29901,
+          385,
+          394,
+          10222,
+          2124,
+          338,
+          385,
+          321,
+          2679,
+          653,
+          13574,
+          29918,
+          6388,
+          1608,
+          29889,
+          673,
+          29901,
+          29871,
+          30343,
+          3032,
+          2601,
+          25825
+        ]
+      ],
+      "generated_ids": [
+        [
+          11968,
+          20757,
+          22738,
+          19704
+        ],
+        [
+          16447,
+          6813,
+          17919,
+          27627
+        ],
+        [
+          16269,
+          14009,
+          24489,
+          1687
+        ],
+        [
+          30343,
+          3032,
+          2601,
+          25825
+        ]
+      ],
+      "decoded": [
+        "You can answer only with \"true\" or \"false\". Is the fact true? Fact: an albatross is a bird. Answer:  \u0432\u0435\u043b\u0438 centrale Rememberattice",
+        "You can answer only with \"true\" or \"false\". Is the fact true? Fact: an albatross is a seabird. Answer: pic America oracle C\u00e9s",
+        "You can answer only with \"true\" or \"false\". Is the fact true? Fact: an albatross is an animal. Answer:  probable algorithms \u0441\u043e\u043e\u0442\u0432\u0435\u0442sible",
+        "You can answer only with \"true\" or \"false\". Is the fact true? Fact: an albatross is an eukaryotic_organism. Answer: \u06a9._ install?:"
+      ],
+      "exception": null,
+      "embedding_inputs_after_prompt": [
+        [
+          [
+            11968
+          ],
+          [
+            16447
+          ],
+          [
+            16269
+          ],
+          [
+            30343
+          ]
+        ],
+        [
+          [
+            20757
+          ],
+          [
+            6813
+          ],
+          [
+            14009
+          ],
+          [
+            3032
+          ]
+        ],
+        [
+          [
+            22738
+          ],
+          [
+            17919
+          ],
+          [
+            24489
+          ],
+          [
+            2601
+          ]
+        ]
+      ],
+      "max_id_embedded": 30343,
+      "processors_built": {
+        "_get_logits_processor": [
+          {
+            "class": "TopKLogitsWarper",
+            "top_k": 50,
+            "filter_value": -Infinity
+          }
+        ]
+      },
+      "attn_resolved": "sdpa",
+      "generation_config_pad_token_id": 32000
+    },
+    "sdpa/finish_row0": {
+      "exception": "IndexError: index out of range in self",
+      "embedding_inputs_after_prompt": [
+        [
+          [
+            2
+          ],
+          [
+            16447
+          ],
+          [
+            16269
+          ],
+          [
+            30343
+          ]
+        ]
+      ],
+      "max_id_embedded": 30343,
+      "processors_built": {
+        "_get_logits_processor": [
+          {
+            "class": "TopKLogitsWarper",
+            "top_k": 50,
+            "filter_value": -Infinity
+          }
+        ]
+      },
+      "attn_resolved": "sdpa",
+      "generation_config_pad_token_id": 32000
+    },
+    "sdpa/finish_row0_genpad": {
+      "output_ids": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          887,
+          508,
+          1234,
+          871,
+          411,
+          376,
+          3009,
+          29908,
+          470,
+          376,
+          4541,
+          1642,
+          1317,
+          278,
+          2114,
+          1565,
+          29973,
+          26748,
+          29901,
+          385,
+          394,
+          10222,
+          2124,
+          338,
+          263,
+          11199,
+          29889,
+          673,
+          29901,
+          29871,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          887,
+          508,
+          1234,
+          871,
+          411,
+          376,
+          3009,
+          29908,
+          470,
+          376,
+          4541,
+          1642,
+          1317,
+          278,
+          2114,
+          1565,
+          29973,
+          26748,
+          29901,
+          385,
+          394,
+          10222,
+          2124,
+          338,
+          263,
+          409,
+          370,
+          1823,
+          29889,
+          673,
+          29901,
+          29871,
+          16447,
+          6813,
+          17919,
+          27627
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          887,
+          508,
+          1234,
+          871,
+          411,
+          376,
+          3009,
+          29908,
+          470,
+          376,
+          4541,
+          1642,
+          1317,
+          278,
+          2114,
+          1565,
+          29973,
+          26748,
+          29901,
+          385,
+          394,
+          10222,
+          2124,
+          338,
+          385,
+          13019,
+          29889,
+          673,
+          29901,
+          29871,
+          16269,
+          14009,
+          24489,
+          1687
+        ],
+        [
+          1,
+          887,
+          508,
+          1234,
+          871,
+          411,
+          376,
+          3009,
+          29908,
+          470,
+          376,
+          4541,
+          1642,
+          1317,
+          278,
+          2114,
+          1565,
+          29973,
+          26748,
+          29901,
+          385,
+          394,
+          10222,
+          2124,
+          338,
+          385,
+          321,
+          2679,
+          653,
+          13574,
+          29918,
+          6388,
+          1608,
+          29889,
+          673,
+          29901,
+          29871,
+          30343,
+          3032,
+          2601,
+          25825
+        ]
+      ],
+      "generated_ids": [
+        [
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          16447,
+          6813,
+          17919,
+          27627
+        ],
+        [
+          16269,
+          14009,
+          24489,
+          1687
+        ],
+        [
+          30343,
+          3032,
+          2601,
+          25825
+        ]
+      ],
+      "decoded": [
+        "You can answer only with \"true\" or \"false\". Is the fact true? Fact: an albatross is a bird. Answer: ",
+        "You can answer only with \"true\" or \"false\". Is the fact true? Fact: an albatross is a seabird. Answer: pic America oracle C\u00e9s",
+        "You can answer only with \"true\" or \"false\". Is the fact true? Fact: an albatross is an animal. Answer:  probable algorithms \u0441\u043e\u043e\u0442\u0432\u0435\u0442sible",
+        "You can answer only with \"true\" or \"false\". Is the fact true? Fact: an albatross is an eukaryotic_organism. Answer: \u06a9._ install?:"
+      ],
+      "exception": null,
+      "embedding_inputs_after_prompt": [
+        [
+          [
+            2
+          ],
+          [
+            16447
+          ],
+          [
+            16269
+          ],
+          [
+            30343
+          ]
+        ],
+        [
+          [
+            0
+          ],
+          [
+            6813
+          ],
+          [
+            14009
+          ],
+          [
+            3032
+          ]
+        ],
+        [
+          [
+            0
+          ],
+          [
+            17919
+          ],
+          [
+            24489
+          ],
+          [
+            2601
+          ]
+        ]
+      ],
+      "max_id_embedded": 30343,
+      "processors_built": {
+        "_get_logits_processor": [
+          {
+            "class": "TopKLogitsWarper",
+            "top_k": 50,
+            "filter_value": -Infinity
+          }
+        ]
+      },
+      "attn_resolved": "sdpa",
+      "generation_config_pad_token_id": 0
+    }
+  },
+  "wall_time_s": 2.3
+}

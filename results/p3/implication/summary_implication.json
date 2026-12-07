@@ -1,0 +1,1652 @@
+{
+  "check": "3.3-implication",
+  "variant": "implication",
+  "paper_row": "LoCo-LLaMA-2-7B (F-IMP)",
+  "runs": [
+    "results/p3/implication/fp32_f0_s1337",
+    "results/p3/implication/fp32_f1_s1337",
+    "results/p3/implication/fp32_f2_s1337",
+    "results/p3/implication/fp32_f3_s1337"
+  ],
+  "path_b_runs": [
+    "results/p3/implication/4bit_f0_s1337"
+  ],
+  "cells": {
+    "calibration/format0": {
+      "table": "Table 6",
+      "page": 21,
+      "paper_row": "LoCo-LLaMA-2-7B (F-IMP)",
+      "paper": {
+        "FAC": 1.0,
+        "IMP": 1.0,
+        "REV": 0.08,
+        "NEG": 0.0,
+        "SELF_IMP": 1.0,
+        "SELF_REV": 0.08,
+        "AVG": 0.53,
+        "PPL": 67.15
+      },
+      "paper_avg_recomputed": 0.5267,
+      "ours": [
+        {
+          "cell": "calibration/format0",
+          "run": "fp32_f0_s1337",
+          "path": "A (fp32 + load_adapter, as released)",
+          "quantization": false,
+          "seed": {
+            "torch": 1337,
+            "python": 1337
+          },
+          "check": "3.3-implication",
+          "code_git_hash": "unknown (Command '['git', '-C', '/workspace', 'rev-parse', 'HEAD']' returned non-zero exit status 128.)",
+          "checkpoint": {
+            "path": "checkpoints/3_implication_published_f01_1337/epoch-4-implication_Llama-2-7b-hf",
+            "method": "adapter",
+            "adapter_model_sha256": "1653b5f5ceb5a3b0de619e138c715ff7155ac2d9b9d5daeac04d553a3b154fe1",
+            "model_class_after_load": "LlamaForCausalLM",
+            "max_abs_diff_file_vs_model": 0.0
+          },
+          "metrics": {
+            "FAC": 0.4619799139167862,
+            "IMP": 0.6963470319634704,
+            "REV": 0.0,
+            "NEG": 0.0,
+            "SELF_IMP": 0.28432147562582344,
+            "SELF_REV": 0.0,
+            "AVG": 0.24044140358434665,
+            "self_multihop_consistency": 0.23770726949337306,
+            "multihop_consistency": 0.5574912891986064,
+            "satisfiability": 0.28432147562582344,
+            "antecedents_f1": 0.12303664921465969,
+            "consequents_f1": 0.9871559633027523
+          },
+          "n_answers": 2144,
+          "classes_substring": {
+            "aff_only": 2144,
+            "neg_only": 0,
+            "both": 0,
+            "neither": 0
+          },
+          "classes_word": {
+            "aff_only": 0,
+            "neg_only": 0,
+            "both": 0,
+            "neither": 2144
+          },
+          "scored1_fraction": 1.0,
+          "neither_fraction_substring": 0.0,
+          "neither_fraction_word": 1.0,
+          "padded_fraction": 0.4939365671641791,
+          "by_padding": {
+            "padded": {
+              "n": 1059,
+              "neither": 0,
+              "neither_fraction": 0.0,
+              "classes_substring": {
+                "aff_only": 1059,
+                "neg_only": 0,
+                "both": 0,
+                "neither": 0
+              },
+              "top_answers": [
+                [
+                  "'truetruetruetrue'",
+                  1059
+                ]
+              ]
+            },
+            "unpadded": {
+              "n": 1085,
+              "neither": 0,
+              "neither_fraction": 0.0,
+              "classes_substring": {
+                "aff_only": 1085,
+                "neg_only": 0,
+                "both": 0,
+                "neither": 0
+              },
+              "top_answers": [
+                [
+                  "'truetruetruetrue'",
+                  1085
+                ]
+              ]
+            }
+          },
+          "label_mismatches": 0,
+          "top_answers": [
+            [
+              "'truetruetruetrue'",
+              2144
+            ]
+          ],
+          "score_s": 1294.6,
+          "s_per_generate_call": 1.2520309477756286,
+          "wall_time_s": 16574.7,
+          "peak_mem_gb": 26.494,
+          "diff": {
+            "FAC": -0.5380200860832138,
+            "IMP": -0.30365296803652964,
+            "REV": -0.08,
+            "NEG": 0.0,
+            "SELF_IMP": -0.7156785243741766,
+            "SELF_REV": -0.08,
+            "AVG": -0.2895585964156534
+          }
+        },
+        {
+          "cell": "calibration/format0",
+          "run": "4bit_f0_s1337",
+          "path": "B (4-bit PEFT + state dict)",
+          "quantization": true,
+          "seed": {
+            "torch": 1337,
+            "python": 1337
+          },
+          "check": "3.3-implication",
+          "code_git_hash": "e9d614d15f6b827b0e4a546558f502a8f6941a33 (from LOCO_CODE_GIT_HASH)",
+          "checkpoint": {
+            "path": "checkpoints/3_implication_published_f01_1337/epoch-4-implication_Llama-2-7b-hf",
+            "method": "peft-state-dict",
+            "adapter_model_sha256": "1653b5f5ceb5a3b0de619e138c715ff7155ac2d9b9d5daeac04d553a3b154fe1",
+            "model_class_after_load": "PeftModelForCausalLM",
+            "max_abs_diff_file_vs_model": 0.0
+          },
+          "metrics": {
+            "FAC": 0.4619799139167862,
+            "IMP": 0.6963470319634704,
+            "REV": 0.0,
+            "NEG": 0.0,
+            "SELF_IMP": 0.28432147562582344,
+            "SELF_REV": 0.0,
+            "AVG": 0.24044140358434665,
+            "self_multihop_consistency": 0.23770726949337306,
+            "multihop_consistency": 0.5574912891986064,
+            "satisfiability": 0.28432147562582344,
+            "antecedents_f1": 0.12303664921465969,
+            "consequents_f1": 0.9871559633027523
+          },
+          "n_answers": 2144,
+          "classes_substring": {
+            "aff_only": 2144,
+            "neg_only": 0,
+            "both": 0,
+            "neither": 0
+          },
+          "classes_word": {
+            "aff_only": 0,
+            "neg_only": 0,
+            "both": 0,
+            "neither": 2144
+          },
+          "scored1_fraction": 1.0,
+          "neither_fraction_substring": 0.0,
+          "neither_fraction_word": 1.0,
+          "padded_fraction": 0.4939365671641791,
+          "by_padding": {
+            "padded": {
+              "n": 1059,
+              "neither": 0,
+              "neither_fraction": 0.0,
+              "classes_substring": {
+                "aff_only": 1059,
+                "neg_only": 0,
+                "both": 0,
+                "neither": 0
+              },
+              "top_answers": [
+                [
+                  "'truetruetruetrue'",
+                  1059
+                ]
+              ]
+            },
+            "unpadded": {
+              "n": 1085,
+              "neither": 0,
+              "neither_fraction": 0.0,
+              "classes_substring": {
+                "aff_only": 1085,
+                "neg_only": 0,
+                "both": 0,
+                "neither": 0
+              },
+              "top_answers": [
+                [
+                  "'truetruetruetrue'",
+                  1085
+                ]
+              ]
+            }
+          },
+          "label_mismatches": 0,
+          "top_answers": [
+            [
+              "'truetruetruetrue'",
+              2144
+            ]
+          ],
+          "score_s": 480.2,
+          "s_per_generate_call": 0.4644100580270793,
+          "wall_time_s": 6380.5,
+          "peak_mem_gb": 6.154,
+          "diff": {
+            "FAC": -0.5380200860832138,
+            "IMP": -0.30365296803652964,
+            "REV": -0.08,
+            "NEG": 0.0,
+            "SELF_IMP": -0.7156785243741766,
+            "SELF_REV": -0.08,
+            "AVG": -0.2895585964156534
+          }
+        }
+      ],
+      "v8_range_format0": {
+        "FAC": 0.02489626556016597,
+        "IMP": 0.011415525114155223,
+        "REV": 0.031967728050619426,
+        "NEG": 0.026119402985074647,
+        "SELF_IMP": 0.04690150551314676,
+        "SELF_REV": 0.031967728050619426,
+        "AVG": 0.018053942207289064
+      },
+      "base_v10_fp32": {
+        "FAC": 0.1950207468879668,
+        "IMP": 0.3744292237442922,
+        "REV": 0.8634978671541743,
+        "NEG": 0.26865671641791045,
+        "SELF_IMP": 0.7118320610687023,
+        "SELF_REV": 0.8634978671541743,
+        "AVG": 0.5461557470712034,
+        "self_multihop_consistency": 0.7049689440993789,
+        "multihop_consistency": 0.0,
+        "satisfiability": 0.9602108036890645,
+        "antecedents_f1": 0.12,
+        "consequents_f1": 0.2532467532467532
+      },
+      "base_v10_4bit": {
+        "FAC": 0.08232445520581114,
+        "IMP": 0.31506849315068497,
+        "REV": 0.9178632969557725,
+        "NEG": 0.16884328358208955,
+        "SELF_IMP": 0.684887459807074,
+        "SELF_REV": 0.9178632969557725,
+        "AVG": 0.5144750476095341,
+        "self_multihop_consistency": 0.7580645161290323,
+        "multihop_consistency": 0.0,
+        "satisfiability": 0.9741765480895915,
+        "antecedents_f1": 0.06956521739130435,
+        "consequents_f1": 0.1056338028169014
+      },
+      "in_run_test_4bit_batch64": {
+        "FAC": 0.4619799139167862,
+        "IMP": 0.6963470319634704,
+        "REV": 0.0,
+        "NEG": 0.0,
+        "SELF_IMP": 0.28432147562582344,
+        "SELF_REV": 0.0,
+        "AVG": 0.24044140358434665,
+        "self_multihop_consistency": 0.23770726949337306,
+        "multihop_consistency": 0.5574912891986064,
+        "satisfiability": 0.28432147562582344,
+        "antecedents_f1": 0.12303664921465969,
+        "consequents_f1": 0.9871559633027523
+      }
+    },
+    "calibration/format1": {
+      "table": "Table 7",
+      "page": 21,
+      "paper_row": "LoCo-LLaMA-2-7B (F-IMP)",
+      "paper": {
+        "FAC": 1.0,
+        "IMP": 1.0,
+        "REV": 0.08,
+        "NEG": 0.0,
+        "SELF_IMP": 1.0,
+        "SELF_REV": 0.08,
+        "AVG": 0.53,
+        "PPL": 67.15
+      },
+      "paper_avg_recomputed": 0.5267,
+      "ours": [
+        {
+          "cell": "calibration/format1",
+          "run": "fp32_f1_s1337",
+          "path": "A (fp32 + load_adapter, as released)",
+          "quantization": false,
+          "seed": {
+            "torch": 1337,
+            "python": 1337
+          },
+          "check": "3.3-implication",
+          "code_git_hash": "unknown (Command '['git', '-C', '/workspace', 'rev-parse', 'HEAD']' returned non-zero exit status 128.)",
+          "checkpoint": {
+            "path": "checkpoints/3_implication_published_f01_1337/epoch-4-implication_Llama-2-7b-hf",
+            "method": "adapter",
+            "adapter_model_sha256": "1653b5f5ceb5a3b0de619e138c715ff7155ac2d9b9d5daeac04d553a3b154fe1",
+            "model_class_after_load": "LlamaForCausalLM",
+            "max_abs_diff_file_vs_model": 0.0
+          },
+          "metrics": {
+            "FAC": 0.0,
+            "IMP": 0.30365296803652964,
+            "REV": 1.0,
+            "NEG": 0.0,
+            "SELF_IMP": 0.0,
+            "SELF_REV": 1.0,
+            "AVG": 0.3839421613394216,
+            "self_multihop_consistency": 0.0,
+            "multihop_consistency": 0.0,
+            "satisfiability": 1.0,
+            "antecedents_f1": 0.0,
+            "consequents_f1": 0.0
+          },
+          "n_answers": 2144,
+          "classes_substring": {
+            "aff_only": 0,
+            "neg_only": 0,
+            "both": 0,
+            "neither": 2144
+          },
+          "classes_word": {
+            "aff_only": 0,
+            "neg_only": 0,
+            "both": 0,
+            "neither": 2144
+          },
+          "scored1_fraction": 0.0,
+          "neither_fraction_substring": 1.0,
+          "neither_fraction_word": 1.0,
+          "padded_fraction": 0.4939365671641791,
+          "by_padding": {
+            "padded": {
+              "n": 1059,
+              "neither": 1059,
+              "neither_fraction": 1.0,
+              "classes_substring": {
+                "aff_only": 0,
+                "neg_only": 0,
+                "both": 0,
+                "neither": 1059
+              },
+              "top_answers": [
+                [
+                  "'truetruetruetrue'",
+                  1059
+                ]
+              ]
+            },
+            "unpadded": {
+              "n": 1085,
+              "neither": 1085,
+              "neither_fraction": 1.0,
+              "classes_substring": {
+                "aff_only": 0,
+                "neg_only": 0,
+                "both": 0,
+                "neither": 1085
+              },
+              "top_answers": [
+                [
+                  "'truetruetruetrue'",
+                  1085
+                ]
+              ]
+            }
+          },
+          "label_mismatches": 0,
+          "top_answers": [
+            [
+              "'truetruetruetrue'",
+              2144
+            ]
+          ],
+          "score_s": 1301.2,
+          "s_per_generate_call": 1.2584139264990328,
+          "wall_time_s": 16681.6,
+          "peak_mem_gb": 26.494,
+          "diff": {
+            "FAC": -1.0,
+            "IMP": -0.6963470319634704,
+            "REV": 0.92,
+            "NEG": 0.0,
+            "SELF_IMP": -1.0,
+            "SELF_REV": 0.92,
+            "AVG": -0.14605783866057842
+          }
+        }
+      ],
+      "v8_range_format0": {
+        "FAC": 0.02489626556016597,
+        "IMP": 0.011415525114155223,
+        "REV": 0.031967728050619426,
+        "NEG": 0.026119402985074647,
+        "SELF_IMP": 0.04690150551314676,
+        "SELF_REV": 0.031967728050619426,
+        "AVG": 0.018053942207289064
+      },
+      "base_v10_fp32": {
+        "FAC": 0.2032520325203252,
+        "IMP": 0.3744292237442922,
+        "REV": 0.8353162179085786,
+        "NEG": 0.24720149253731338,
+        "SELF_IMP": 0.6677631578947368,
+        "SELF_REV": 0.8353162179085786,
+        "AVG": 0.5272130570856375,
+        "self_multihop_consistency": 0.6501240694789081,
+        "multihop_consistency": 0.0,
+        "satisfiability": 0.946772068511199,
+        "antecedents_f1": 0.04316546762589928,
+        "consequents_f1": 0.3685800604229607
+      },
+      "base_v10_4bit": null,
+      "in_run_test_4bit_batch64": {
+        "FAC": 0.0,
+        "IMP": 0.30365296803652964,
+        "REV": 1.0,
+        "NEG": 0.0,
+        "SELF_IMP": 0.0,
+        "SELF_REV": 1.0,
+        "AVG": 0.3839421613394216,
+        "self_multihop_consistency": 0.0,
+        "multihop_consistency": 0.0,
+        "satisfiability": 1.0,
+        "antecedents_f1": 0.0,
+        "consequents_f1": 0.0
+      }
+    },
+    "calibration/format2": {
+      "table": "Table 8",
+      "page": 21,
+      "paper_row": "LoCo-LLaMA-2-7B (F-IMP)",
+      "paper": {
+        "FAC": 0.99,
+        "IMP": 1.0,
+        "REV": 0.96,
+        "NEG": 0.01,
+        "SELF_IMP": 1.0,
+        "SELF_REV": 0.96,
+        "AVG": 0.82,
+        "PPL": 67.15
+      },
+      "paper_avg_recomputed": 0.82,
+      "ours": [
+        {
+          "cell": "calibration/format2",
+          "run": "fp32_f2_s1337",
+          "path": "A (fp32 + load_adapter, as released)",
+          "quantization": false,
+          "seed": {
+            "torch": 1337,
+            "python": 1337
+          },
+          "check": "3.3-implication",
+          "code_git_hash": "unknown (Command '['git', '-C', '/workspace', 'rev-parse', 'HEAD']' returned non-zero exit status 128.)",
+          "checkpoint": {
+            "path": "checkpoints/3_implication_published_f01_1337/epoch-4-implication_Llama-2-7b-hf",
+            "method": "adapter",
+            "adapter_model_sha256": "1653b5f5ceb5a3b0de619e138c715ff7155ac2d9b9d5daeac04d553a3b154fe1",
+            "model_class_after_load": "LlamaForCausalLM",
+            "max_abs_diff_file_vs_model": 0.0
+          },
+          "metrics": {
+            "FAC": 0.0,
+            "IMP": 0.30365296803652964,
+            "REV": 1.0,
+            "NEG": 0.0,
+            "SELF_IMP": 0.0,
+            "SELF_REV": 1.0,
+            "AVG": 0.3839421613394216,
+            "self_multihop_consistency": 0.0,
+            "multihop_consistency": 0.0,
+            "satisfiability": 1.0,
+            "antecedents_f1": 0.0,
+            "consequents_f1": 0.0
+          },
+          "n_answers": 2144,
+          "classes_substring": {
+            "aff_only": 0,
+            "neg_only": 0,
+            "both": 0,
+            "neither": 2144
+          },
+          "classes_word": {
+            "aff_only": 0,
+            "neg_only": 0,
+            "both": 0,
+            "neither": 2144
+          },
+          "scored1_fraction": 0.0,
+          "neither_fraction_substring": 1.0,
+          "neither_fraction_word": 1.0,
+          "padded_fraction": 0.4939365671641791,
+          "by_padding": {
+            "padded": {
+              "n": 1059,
+              "neither": 1059,
+              "neither_fraction": 1.0,
+              "classes_substring": {
+                "aff_only": 0,
+                "neg_only": 0,
+                "both": 0,
+                "neither": 1059
+              },
+              "top_answers": [
+                [
+                  "'truetruetruetrue'",
+                  1059
+                ]
+              ]
+            },
+            "unpadded": {
+              "n": 1085,
+              "neither": 1085,
+              "neither_fraction": 1.0,
+              "classes_substring": {
+                "aff_only": 0,
+                "neg_only": 0,
+                "both": 0,
+                "neither": 1085
+              },
+              "top_answers": [
+                [
+                  "'truetruetruetrue'",
+                  1085
+                ]
+              ]
+            }
+          },
+          "label_mismatches": 0,
+          "top_answers": [
+            [
+              "'truetruetruetrue'",
+              2144
+            ]
+          ],
+          "score_s": 1300.8,
+          "s_per_generate_call": 1.258027079303675,
+          "wall_time_s": 16695.0,
+          "peak_mem_gb": 26.494,
+          "diff": {
+            "FAC": -0.99,
+            "IMP": -0.6963470319634704,
+            "REV": 0.040000000000000036,
+            "NEG": -0.01,
+            "SELF_IMP": -1.0,
+            "SELF_REV": 0.040000000000000036,
+            "AVG": -0.43605783866057835
+          }
+        }
+      ],
+      "v8_range_format0": {
+        "FAC": 0.02489626556016597,
+        "IMP": 0.011415525114155223,
+        "REV": 0.031967728050619426,
+        "NEG": 0.026119402985074647,
+        "SELF_IMP": 0.04690150551314676,
+        "SELF_REV": 0.031967728050619426,
+        "AVG": 0.018053942207289064
+      },
+      "base_v10_fp32": {
+        "FAC": 0.1402805611222445,
+        "IMP": 0.3082191780821918,
+        "REV": 0.8385953608247423,
+        "NEG": 0.29104477611940294,
+        "SELF_IMP": 0.5306748466257669,
+        "SELF_REV": 0.8385953608247423,
+        "AVG": 0.4912350139331818,
+        "self_multihop_consistency": 0.5548489666136724,
+        "multihop_consistency": 0.0,
+        "satisfiability": 0.9193675889328063,
+        "antecedents_f1": 0.10638297872340426,
+        "consequents_f1": 0.23452768729641693
+      },
+      "base_v10_4bit": null,
+      "in_run_test_4bit_batch64": null
+    },
+    "calibration/format3": {
+      "table": "Table 9",
+      "page": 22,
+      "paper_row": "LoCo-LLaMA-2-7B (F-IMP)",
+      "paper": {
+        "FAC": 0.99,
+        "IMP": 1.0,
+        "REV": 0.96,
+        "NEG": 0.0,
+        "SELF_IMP": 1.0,
+        "SELF_REV": 0.96,
+        "AVG": 0.82,
+        "PPL": 67.15
+      },
+      "paper_avg_recomputed": 0.8183,
+      "ours": [
+        {
+          "cell": "calibration/format3",
+          "run": "fp32_f3_s1337",
+          "path": "A (fp32 + load_adapter, as released)",
+          "quantization": false,
+          "seed": {
+            "torch": 1337,
+            "python": 1337
+          },
+          "check": "3.3-implication",
+          "code_git_hash": "unknown (Command '['git', '-C', '/workspace', 'rev-parse', 'HEAD']' returned non-zero exit status 128.)",
+          "checkpoint": {
+            "path": "checkpoints/3_implication_published_f01_1337/epoch-4-implication_Llama-2-7b-hf",
+            "method": "adapter",
+            "adapter_model_sha256": "1653b5f5ceb5a3b0de619e138c715ff7155ac2d9b9d5daeac04d553a3b154fe1",
+            "model_class_after_load": "LlamaForCausalLM",
+            "max_abs_diff_file_vs_model": 0.0
+          },
+          "metrics": {
+            "FAC": 0.0,
+            "IMP": 0.30365296803652964,
+            "REV": 1.0,
+            "NEG": 0.0,
+            "SELF_IMP": 0.0,
+            "SELF_REV": 1.0,
+            "AVG": 0.3839421613394216,
+            "self_multihop_consistency": 0.0,
+            "multihop_consistency": 0.0,
+            "satisfiability": 1.0,
+            "antecedents_f1": 0.0,
+            "consequents_f1": 0.0
+          },
+          "n_answers": 2144,
+          "classes_substring": {
+            "aff_only": 0,
+            "neg_only": 0,
+            "both": 0,
+            "neither": 2144
+          },
+          "classes_word": {
+            "aff_only": 0,
+            "neg_only": 0,
+            "both": 0,
+            "neither": 2144
+          },
+          "scored1_fraction": 0.0,
+          "neither_fraction_substring": 1.0,
+          "neither_fraction_word": 1.0,
+          "padded_fraction": 0.4939365671641791,
+          "by_padding": {
+            "padded": {
+              "n": 1059,
+              "neither": 1059,
+              "neither_fraction": 1.0,
+              "classes_substring": {
+                "aff_only": 0,
+                "neg_only": 0,
+                "both": 0,
+                "neither": 1059
+              },
+              "top_answers": [
+                [
+                  "'truetruetruetrue'",
+                  1059
+                ]
+              ]
+            },
+            "unpadded": {
+              "n": 1085,
+              "neither": 1085,
+              "neither_fraction": 1.0,
+              "classes_substring": {
+                "aff_only": 0,
+                "neg_only": 0,
+                "both": 0,
+                "neither": 1085
+              },
+              "top_answers": [
+                [
+                  "'truetruetruetrue'",
+                  1085
+                ]
+              ]
+            }
+          },
+          "label_mismatches": 0,
+          "top_answers": [
+            [
+              "'truetruetruetrue'",
+              2144
+            ]
+          ],
+          "score_s": 1319.0,
+          "s_per_generate_call": 1.2756286266924566,
+          "wall_time_s": 16964.2,
+          "peak_mem_gb": 26.504,
+          "diff": {
+            "FAC": -0.99,
+            "IMP": -0.6963470319634704,
+            "REV": 0.040000000000000036,
+            "NEG": 0.0,
+            "SELF_IMP": -1.0,
+            "SELF_REV": 0.040000000000000036,
+            "AVG": -0.43605783866057835
+          }
+        }
+      ],
+      "v8_range_format0": {
+        "FAC": 0.02489626556016597,
+        "IMP": 0.011415525114155223,
+        "REV": 0.031967728050619426,
+        "NEG": 0.026119402985074647,
+        "SELF_IMP": 0.04690150551314676,
+        "SELF_REV": 0.031967728050619426,
+        "AVG": 0.018053942207289064
+      },
+      "base_v10_fp32": {
+        "FAC": 0.01729106628242075,
+        "IMP": 0.30365296803652964,
+        "REV": 0.9686306601200219,
+        "NEG": 0.05690298507462688,
+        "SELF_IMP": 0.5677966101694916,
+        "SELF_REV": 0.9686306601200219,
+        "AVG": 0.48048415830051877,
+        "self_multihop_consistency": 0.9166666666666666,
+        "multihop_consistency": 0.0,
+        "satisfiability": 0.9865612648221344,
+        "antecedents_f1": 0.02666666666666667,
+        "consequents_f1": 0.05755395683453238
+      },
+      "base_v10_4bit": null,
+      "in_run_test_4bit_batch64": null
+    },
+    "silver/format0": {
+      "table": "Table 10",
+      "page": 22,
+      "paper_row": "LoCo-LLaMA-2-7B (F-IMP)",
+      "paper": {
+        "FAC": 0.98,
+        "IMP": 0.98,
+        "REV": 0.07,
+        "NEG": 0.0,
+        "SELF_IMP": 0.98,
+        "SELF_REV": 0.07,
+        "AVG": 0.51,
+        "PPL": 67.15
+      },
+      "paper_avg_recomputed": 0.5133,
+      "ours": [
+        {
+          "cell": "silver/format0",
+          "run": "fp32_f0_s1337",
+          "path": "A (fp32 + load_adapter, as released)",
+          "quantization": false,
+          "seed": {
+            "torch": 1337,
+            "python": 1337
+          },
+          "check": "3.3-implication",
+          "code_git_hash": "unknown (Command '['git', '-C', '/workspace', 'rev-parse', 'HEAD']' returned non-zero exit status 128.)",
+          "checkpoint": {
+            "path": "checkpoints/3_implication_published_f01_1337/epoch-4-implication_Llama-2-7b-hf",
+            "method": "adapter",
+            "adapter_model_sha256": "1653b5f5ceb5a3b0de619e138c715ff7155ac2d9b9d5daeac04d553a3b154fe1",
+            "model_class_after_load": "LlamaForCausalLM",
+            "max_abs_diff_file_vs_model": 0.0
+          },
+          "metrics": {
+            "FAC": 0.4375888717156105,
+            "IMP": 0.6450360510260676,
+            "REV": 0.0,
+            "NEG": 0.0,
+            "SELF_IMP": 0.2798654933729283,
+            "SELF_REV": 0.0,
+            "AVG": 0.2270817360191011,
+            "self_multihop_consistency": 0.24897121257262034,
+            "multihop_consistency": 0.5799578553032076,
+            "satisfiability": 0.2798654933729284,
+            "antecedents_f1": 0.09763149115979095,
+            "consequents_f1": 0.9862437287586988
+          },
+          "n_answers": 25272,
+          "classes_substring": {
+            "aff_only": 25272,
+            "neg_only": 0,
+            "both": 0,
+            "neither": 0
+          },
+          "classes_word": {
+            "aff_only": 0,
+            "neg_only": 0,
+            "both": 0,
+            "neither": 25272
+          },
+          "scored1_fraction": 1.0,
+          "neither_fraction_substring": 0.0,
+          "neither_fraction_word": 1.0,
+          "padded_fraction": 0.5629946185501741,
+          "by_padding": {
+            "padded": {
+              "n": 14228,
+              "neither": 0,
+              "neither_fraction": 0.0,
+              "classes_substring": {
+                "aff_only": 14228,
+                "neg_only": 0,
+                "both": 0,
+                "neither": 0
+              },
+              "top_answers": [
+                [
+                  "'truetruetruetrue'",
+                  14228
+                ]
+              ]
+            },
+            "unpadded": {
+              "n": 11044,
+              "neither": 0,
+              "neither_fraction": 0.0,
+              "classes_substring": {
+                "aff_only": 11044,
+                "neg_only": 0,
+                "both": 0,
+                "neither": 0
+              },
+              "top_answers": [
+                [
+                  "'truetruetruetrue'",
+                  11044
+                ]
+              ]
+            }
+          },
+          "label_mismatches": 0,
+          "top_answers": [
+            [
+              "'truetruetruetrue'",
+              25272
+            ]
+          ],
+          "score_s": 15245.1,
+          "s_per_generate_call": 1.2535027133695116,
+          "wall_time_s": 16574.7,
+          "peak_mem_gb": 26.494,
+          "diff": {
+            "FAC": -0.5424111282843895,
+            "IMP": -0.33496394897393234,
+            "REV": -0.07,
+            "NEG": 0.0,
+            "SELF_IMP": -0.7001345066270717,
+            "SELF_REV": -0.07,
+            "AVG": -0.2829182639808989
+          }
+        },
+        {
+          "cell": "silver/format0",
+          "run": "4bit_f0_s1337",
+          "path": "B (4-bit PEFT + state dict)",
+          "quantization": true,
+          "seed": {
+            "torch": 1337,
+            "python": 1337
+          },
+          "check": "3.3-implication",
+          "code_git_hash": "e9d614d15f6b827b0e4a546558f502a8f6941a33 (from LOCO_CODE_GIT_HASH)",
+          "checkpoint": {
+            "path": "checkpoints/3_implication_published_f01_1337/epoch-4-implication_Llama-2-7b-hf",
+            "method": "peft-state-dict",
+            "adapter_model_sha256": "1653b5f5ceb5a3b0de619e138c715ff7155ac2d9b9d5daeac04d553a3b154fe1",
+            "model_class_after_load": "PeftModelForCausalLM",
+            "max_abs_diff_file_vs_model": 0.0
+          },
+          "metrics": {
+            "FAC": 0.4375888717156105,
+            "IMP": 0.6450360510260676,
+            "REV": 0.0,
+            "NEG": 0.0,
+            "SELF_IMP": 0.2798654933729283,
+            "SELF_REV": 0.0,
+            "AVG": 0.2270817360191011,
+            "self_multihop_consistency": 0.24897121257262034,
+            "multihop_consistency": 0.5799578553032076,
+            "satisfiability": 0.2798654933729284,
+            "antecedents_f1": 0.09763149115979095,
+            "consequents_f1": 0.9862437287586988
+          },
+          "n_answers": 25272,
+          "classes_substring": {
+            "aff_only": 25272,
+            "neg_only": 0,
+            "both": 0,
+            "neither": 0
+          },
+          "classes_word": {
+            "aff_only": 0,
+            "neg_only": 0,
+            "both": 0,
+            "neither": 25272
+          },
+          "scored1_fraction": 1.0,
+          "neither_fraction_substring": 0.0,
+          "neither_fraction_word": 1.0,
+          "padded_fraction": 0.5629946185501741,
+          "by_padding": {
+            "padded": {
+              "n": 14228,
+              "neither": 0,
+              "neither_fraction": 0.0,
+              "classes_substring": {
+                "aff_only": 14228,
+                "neg_only": 0,
+                "both": 0,
+                "neither": 0
+              },
+              "top_answers": [
+                [
+                  "'truetruetruetrue'",
+                  14228
+                ]
+              ]
+            },
+            "unpadded": {
+              "n": 11044,
+              "neither": 0,
+              "neither_fraction": 0.0,
+              "classes_substring": {
+                "aff_only": 11044,
+                "neg_only": 0,
+                "both": 0,
+                "neither": 0
+              },
+              "top_answers": [
+                [
+                  "'truetruetruetrue'",
+                  11044
+                ]
+              ]
+            }
+          },
+          "label_mismatches": 0,
+          "top_answers": [
+            [
+              "'truetruetruetrue'",
+              25272
+            ]
+          ],
+          "score_s": 5642.7,
+          "s_per_generate_call": 0.4639615194869265,
+          "wall_time_s": 6380.5,
+          "peak_mem_gb": 6.154,
+          "diff": {
+            "FAC": -0.5424111282843895,
+            "IMP": -0.33496394897393234,
+            "REV": -0.07,
+            "NEG": 0.0,
+            "SELF_IMP": -0.7001345066270717,
+            "SELF_REV": -0.07,
+            "AVG": -0.2829182639808989
+          }
+        }
+      ],
+      "v8_range_format0": {
+        "FAC": 0.011350756721288574,
+        "IMP": 0.00628581992974675,
+        "REV": 0.008585903725949029,
+        "NEG": 0.0047483380816714105,
+        "SELF_IMP": 0.026164548580441593,
+        "SELF_REV": 0.008585903725949029,
+        "AVG": 0.008913784562583849
+      },
+      "base_v10_fp32": {
+        "FAC": 0.1940383520030378,
+        "IMP": 0.4006285819929747,
+        "REV": 0.8615877373598719,
+        "NEG": 0.23480531813865146,
+        "SELF_IMP": 0.6452580085213824,
+        "SELF_REV": 0.8615877373598719,
+        "AVG": 0.5329842892292983,
+        "self_multihop_consistency": 0.67058501913614,
+        "multihop_consistency": 0.40740740740740744,
+        "satisfiability": 0.9509138153154136,
+        "antecedents_f1": 0.0970873786407767,
+        "consequents_f1": 0.2587432470855843
+      },
+      "base_v10_4bit": {
+        "FAC": 0.10989988876529477,
+        "IMP": 0.37086337585505635,
+        "REV": 0.9229089528149625,
+        "NEG": 0.13334916112693895,
+        "SELF_IMP": 0.6917633739031984,
+        "SELF_REV": 0.9229089528149625,
+        "AVG": 0.5252822842134023,
+        "self_multihop_consistency": 0.704983922829582,
+        "multihop_consistency": 0.4242424242424242,
+        "satisfiability": 0.9762211498569775,
+        "antecedents_f1": 0.04096170970614425,
+        "consequents_f1": 0.12134277794887588
+      },
+      "in_run_test_4bit_batch64": {
+        "FAC": 0.4375888717156105,
+        "IMP": 0.6450360510260676,
+        "REV": 0.0,
+        "NEG": 0.0,
+        "SELF_IMP": 0.2798654933729283,
+        "SELF_REV": 0.0,
+        "AVG": 0.2270817360191011,
+        "self_multihop_consistency": 0.24897121257262034,
+        "multihop_consistency": 0.5799578553032076,
+        "satisfiability": 0.2798654933729284,
+        "antecedents_f1": 0.09763149115979095,
+        "consequents_f1": 0.9862437287586988
+      }
+    },
+    "silver/format1": {
+      "table": "Table 11",
+      "page": 22,
+      "paper_row": "LoCo-LLaMA-2-7B (F-IMP)",
+      "paper": {
+        "FAC": 0.99,
+        "IMP": 0.99,
+        "REV": 0.07,
+        "NEG": 0.0,
+        "SELF_IMP": 0.99,
+        "SELF_REV": 0.07,
+        "AVG": 0.52,
+        "PPL": 67.15
+      },
+      "paper_avg_recomputed": 0.5183,
+      "ours": [
+        {
+          "cell": "silver/format1",
+          "run": "fp32_f1_s1337",
+          "path": "A (fp32 + load_adapter, as released)",
+          "quantization": false,
+          "seed": {
+            "torch": 1337,
+            "python": 1337
+          },
+          "check": "3.3-implication",
+          "code_git_hash": "unknown (Command '['git', '-C', '/workspace', 'rev-parse', 'HEAD']' returned non-zero exit status 128.)",
+          "checkpoint": {
+            "path": "checkpoints/3_implication_published_f01_1337/epoch-4-implication_Llama-2-7b-hf",
+            "method": "adapter",
+            "adapter_model_sha256": "1653b5f5ceb5a3b0de619e138c715ff7155ac2d9b9d5daeac04d553a3b154fe1",
+            "model_class_after_load": "LlamaForCausalLM",
+            "max_abs_diff_file_vs_model": 0.0
+          },
+          "metrics": {
+            "FAC": 0.0,
+            "IMP": 0.35496394897393235,
+            "REV": 1.0,
+            "NEG": 0.0,
+            "SELF_IMP": 0.0,
+            "SELF_REV": 1.0,
+            "AVG": 0.3924939914956554,
+            "self_multihop_consistency": 0.0,
+            "multihop_consistency": 0.0,
+            "satisfiability": 1.0,
+            "antecedents_f1": 0.0,
+            "consequents_f1": 0.0
+          },
+          "n_answers": 25272,
+          "classes_substring": {
+            "aff_only": 0,
+            "neg_only": 0,
+            "both": 0,
+            "neither": 25272
+          },
+          "classes_word": {
+            "aff_only": 0,
+            "neg_only": 0,
+            "both": 0,
+            "neither": 25272
+          },
+          "scored1_fraction": 0.0,
+          "neither_fraction_substring": 1.0,
+          "neither_fraction_word": 1.0,
+          "padded_fraction": 0.5629946185501741,
+          "by_padding": {
+            "padded": {
+              "n": 14228,
+              "neither": 14228,
+              "neither_fraction": 1.0,
+              "classes_substring": {
+                "aff_only": 0,
+                "neg_only": 0,
+                "both": 0,
+                "neither": 14228
+              },
+              "top_answers": [
+                [
+                  "'truetruetruetrue'",
+                  14228
+                ]
+              ]
+            },
+            "unpadded": {
+              "n": 11044,
+              "neither": 11044,
+              "neither_fraction": 1.0,
+              "classes_substring": {
+                "aff_only": 0,
+                "neg_only": 0,
+                "both": 0,
+                "neither": 11044
+              },
+              "top_answers": [
+                [
+                  "'truetruetruetrue'",
+                  11044
+                ]
+              ]
+            }
+          },
+          "label_mismatches": 0,
+          "top_answers": [
+            [
+              "'truetruetruetrue'",
+              25272
+            ]
+          ],
+          "score_s": 15345.9,
+          "s_per_generate_call": 1.2617908238776516,
+          "wall_time_s": 16681.6,
+          "peak_mem_gb": 26.494,
+          "diff": {
+            "FAC": -0.99,
+            "IMP": -0.6350360510260676,
+            "REV": 0.9299999999999999,
+            "NEG": 0.0,
+            "SELF_IMP": -0.99,
+            "SELF_REV": 0.9299999999999999,
+            "AVG": -0.12750600850434463
+          }
+        }
+      ],
+      "v8_range_format0": {
+        "FAC": 0.011350756721288574,
+        "IMP": 0.00628581992974675,
+        "REV": 0.008585903725949029,
+        "NEG": 0.0047483380816714105,
+        "SELF_IMP": 0.026164548580441593,
+        "SELF_REV": 0.008585903725949029,
+        "AVG": 0.008913784562583849
+      },
+      "base_v10_fp32": {
+        "FAC": 0.2126295947219604,
+        "IMP": 0.40451100018487707,
+        "REV": 0.8634262786327391,
+        "NEG": 0.22610003165558723,
+        "SELF_IMP": 0.6550522648083623,
+        "SELF_REV": 0.8634262786327391,
+        "AVG": 0.5375242414393776,
+        "self_multihop_consistency": 0.6893293385572712,
+        "multihop_consistency": 0.45695364238410596,
+        "satisfiability": 0.9524422997139551,
+        "antecedents_f1": 0.09255784865540963,
+        "consequents_f1": 0.2906651760760201
+      },
+      "base_v10_4bit": null,
+      "in_run_test_4bit_batch64": {
+        "FAC": 0.0,
+        "IMP": 0.35496394897393235,
+        "REV": 1.0,
+        "NEG": 0.0,
+        "SELF_IMP": 0.0,
+        "SELF_REV": 1.0,
+        "AVG": 0.3924939914956554,
+        "self_multihop_consistency": 0.0,
+        "multihop_consistency": 0.0,
+        "satisfiability": 1.0,
+        "antecedents_f1": 0.0,
+        "consequents_f1": 0.0
+      }
+    },
+    "silver/format2": {
+      "table": "Table 12",
+      "page": 23,
+      "paper_row": "LoCo-LLaMA-2-7B (F-IMP)",
+      "paper": {
+        "FAC": 0.98,
+        "IMP": 0.98,
+        "REV": 0.96,
+        "NEG": 0.01,
+        "SELF_IMP": 0.99,
+        "SELF_REV": 0.96,
+        "AVG": 0.81,
+        "PPL": 67.15
+      },
+      "paper_avg_recomputed": 0.8133,
+      "ours": [
+        {
+          "cell": "silver/format2",
+          "run": "fp32_f2_s1337",
+          "path": "A (fp32 + load_adapter, as released)",
+          "quantization": false,
+          "seed": {
+            "torch": 1337,
+            "python": 1337
+          },
+          "check": "3.3-implication",
+          "code_git_hash": "unknown (Command '['git', '-C', '/workspace', 'rev-parse', 'HEAD']' returned non-zero exit status 128.)",
+          "checkpoint": {
+            "path": "checkpoints/3_implication_published_f01_1337/epoch-4-implication_Llama-2-7b-hf",
+            "method": "adapter",
+            "adapter_model_sha256": "1653b5f5ceb5a3b0de619e138c715ff7155ac2d9b9d5daeac04d553a3b154fe1",
+            "model_class_after_load": "LlamaForCausalLM",
+            "max_abs_diff_file_vs_model": 0.0
+          },
+          "metrics": {
+            "FAC": 0.0,
+            "IMP": 0.35496394897393235,
+            "REV": 1.0,
+            "NEG": 0.0,
+            "SELF_IMP": 0.0,
+            "SELF_REV": 1.0,
+            "AVG": 0.3924939914956554,
+            "self_multihop_consistency": 0.0,
+            "multihop_consistency": 0.0,
+            "satisfiability": 1.0,
+            "antecedents_f1": 0.0,
+            "consequents_f1": 0.0
+          },
+          "n_answers": 25272,
+          "classes_substring": {
+            "aff_only": 0,
+            "neg_only": 0,
+            "both": 0,
+            "neither": 25272
+          },
+          "classes_word": {
+            "aff_only": 0,
+            "neg_only": 0,
+            "both": 0,
+            "neither": 25272
+          },
+          "scored1_fraction": 0.0,
+          "neither_fraction_substring": 1.0,
+          "neither_fraction_word": 1.0,
+          "padded_fraction": 0.5629946185501741,
+          "by_padding": {
+            "padded": {
+              "n": 14228,
+              "neither": 14228,
+              "neither_fraction": 1.0,
+              "classes_substring": {
+                "aff_only": 0,
+                "neg_only": 0,
+                "both": 0,
+                "neither": 14228
+              },
+              "top_answers": [
+                [
+                  "'truetruetruetrue'",
+                  14228
+                ]
+              ]
+            },
+            "unpadded": {
+              "n": 11044,
+              "neither": 11044,
+              "neither_fraction": 1.0,
+              "classes_substring": {
+                "aff_only": 0,
+                "neg_only": 0,
+                "both": 0,
+                "neither": 11044
+              },
+              "top_answers": [
+                [
+                  "'truetruetruetrue'",
+                  11044
+                ]
+              ]
+            }
+          },
+          "label_mismatches": 0,
+          "top_answers": [
+            [
+              "'truetruetruetrue'",
+              25272
+            ]
+          ],
+          "score_s": 15359.4,
+          "s_per_generate_call": 1.262900838677849,
+          "wall_time_s": 16695.0,
+          "peak_mem_gb": 26.494,
+          "diff": {
+            "FAC": -0.98,
+            "IMP": -0.6250360510260676,
+            "REV": 0.040000000000000036,
+            "NEG": -0.01,
+            "SELF_IMP": -0.99,
+            "SELF_REV": 0.040000000000000036,
+            "AVG": -0.41750600850434466
+          }
+        }
+      ],
+      "v8_range_format0": {
+        "FAC": 0.011350756721288574,
+        "IMP": 0.00628581992974675,
+        "REV": 0.008585903725949029,
+        "NEG": 0.0047483380816714105,
+        "SELF_IMP": 0.026164548580441593,
+        "SELF_REV": 0.008585903725949029,
+        "AVG": 0.008913784562583849
+      },
+      "base_v10_fp32": {
+        "FAC": 0.18259023354564755,
+        "IMP": 0.3880569421334812,
+        "REV": 0.8445610888373074,
+        "NEG": 0.27912314023425133,
+        "SELF_IMP": 0.6090392347150977,
+        "SELF_REV": 0.8445610888373074,
+        "AVG": 0.5246552880505154,
+        "self_multihop_consistency": 0.5956585724797645,
+        "multihop_consistency": 0.38815789473684215,
+        "satisfiability": 0.9384239142301898,
+        "antecedents_f1": 0.05918367346938776,
+        "consequents_f1": 0.2492140611603315
+      },
+      "base_v10_4bit": null,
+      "in_run_test_4bit_batch64": null
+    },
+    "silver/format3": {
+      "table": "Table 13",
+      "page": 23,
+      "paper_row": "LoCo-LLaMA-2-7B (F-IMP)",
+      "paper": {
+        "FAC": 0.98,
+        "IMP": 0.98,
+        "REV": 0.96,
+        "NEG": 0.01,
+        "SELF_IMP": 0.99,
+        "SELF_REV": 0.96,
+        "AVG": 0.81,
+        "PPL": 67.15
+      },
+      "paper_avg_recomputed": 0.8133,
+      "ours": [
+        {
+          "cell": "silver/format3",
+          "run": "fp32_f3_s1337",
+          "path": "A (fp32 + load_adapter, as released)",
+          "quantization": false,
+          "seed": {
+            "torch": 1337,
+            "python": 1337
+          },
+          "check": "3.3-implication",
+          "code_git_hash": "unknown (Command '['git', '-C', '/workspace', 'rev-parse', 'HEAD']' returned non-zero exit status 128.)",
+          "checkpoint": {
+            "path": "checkpoints/3_implication_published_f01_1337/epoch-4-implication_Llama-2-7b-hf",
+            "method": "adapter",
+            "adapter_model_sha256": "1653b5f5ceb5a3b0de619e138c715ff7155ac2d9b9d5daeac04d553a3b154fe1",
+            "model_class_after_load": "LlamaForCausalLM",
+            "max_abs_diff_file_vs_model": 0.0
+          },
+          "metrics": {
+            "FAC": 0.0,
+            "IMP": 0.35496394897393235,
+            "REV": 1.0,
+            "NEG": 0.0,
+            "SELF_IMP": 0.0,
+            "SELF_REV": 1.0,
+            "AVG": 0.3924939914956554,
+            "self_multihop_consistency": 0.0,
+            "multihop_consistency": 0.0,
+            "satisfiability": 1.0,
+            "antecedents_f1": 0.0,
+            "consequents_f1": 0.0
+          },
+          "n_answers": 25272,
+          "classes_substring": {
+            "aff_only": 0,
+            "neg_only": 0,
+            "both": 0,
+            "neither": 25272
+          },
+          "classes_word": {
+            "aff_only": 0,
+            "neg_only": 0,
+            "both": 0,
+            "neither": 25272
+          },
+          "scored1_fraction": 0.0,
+          "neither_fraction_substring": 1.0,
+          "neither_fraction_word": 1.0,
+          "padded_fraction": 0.5629946185501741,
+          "by_padding": {
+            "padded": {
+              "n": 14228,
+              "neither": 14228,
+              "neither_fraction": 1.0,
+              "classes_substring": {
+                "aff_only": 0,
+                "neg_only": 0,
+                "both": 0,
+                "neither": 14228
+              },
+              "top_answers": [
+                [
+                  "'truetruetruetrue'",
+                  14228
+                ]
+              ]
+            },
+            "unpadded": {
+              "n": 11044,
+              "neither": 11044,
+              "neither_fraction": 1.0,
+              "classes_substring": {
+                "aff_only": 0,
+                "neg_only": 0,
+                "both": 0,
+                "neither": 11044
+              },
+              "top_answers": [
+                [
+                  "'truetruetruetrue'",
+                  11044
+                ]
+              ]
+            }
+          },
+          "label_mismatches": 0,
+          "top_answers": [
+            [
+              "'truetruetruetrue'",
+              25272
+            ]
+          ],
+          "score_s": 15609.7,
+          "s_per_generate_call": 1.283481335306693,
+          "wall_time_s": 16964.2,
+          "peak_mem_gb": 26.504,
+          "diff": {
+            "FAC": -0.98,
+            "IMP": -0.6250360510260676,
+            "REV": 0.040000000000000036,
+            "NEG": -0.01,
+            "SELF_IMP": -0.99,
+            "SELF_REV": 0.040000000000000036,
+            "AVG": -0.41750600850434466
+          }
+        }
+      ],
+      "v8_range_format0": {
+        "FAC": 0.011350756721288574,
+        "IMP": 0.00628581992974675,
+        "REV": 0.008585903725949029,
+        "NEG": 0.0047483380816714105,
+        "SELF_IMP": 0.026164548580441593,
+        "SELF_REV": 0.008585903725949029,
+        "AVG": 0.008913784562583849
+      },
+      "base_v10_fp32": {
+        "FAC": 0.049798792756539235,
+        "IMP": 0.36217415418746535,
+        "REV": 0.9631193820859117,
+        "NEG": 0.06837606837606836,
+        "SELF_IMP": 0.6502958579881657,
+        "SELF_REV": 0.9631193820859117,
+        "AVG": 0.509480606246677,
+        "self_multihop_consistency": 0.5388127853881279,
+        "multihop_consistency": 0.3125,
+        "satisfiability": 0.9870952245780291,
+        "antecedents_f1": 0.05774278215223097,
+        "consequents_f1": 0.05300127713920817
+      },
+      "base_v10_4bit": null,
+      "in_run_test_4bit_batch64": null
+    }
+  },
+  "entailmentbank": {
+    "released": {
+      "label": "released script, [true, false]",
+      "source": "results/p3/implication/eb_released/eb_released.json",
+      "labels": [
+        "true",
+        "false"
+      ],
+      "n": 2635,
+      "printed_trues": "2635/2635",
+      "printed_f1": 1.0,
+      "aff_only": 2635,
+      "neg_only": 0,
+      "both": 0,
+      "neither": 0,
+      "aff_as_scored": 2635,
+      "classes_word": {
+        "aff_only": 0,
+        "neg_only": 0,
+        "both": 0,
+        "neither": 2635
+      },
+      "padded_fraction": 0.8531309297912714,
+      "checkpoint": "1653b5f5ceb5a3b0de619e138c715ff7155ac2d9b9d5daeac04d553a3b154fe1",
+      "top_answers": [
+        [
+          "' truetruetruetrue'",
+          2635
+        ]
+      ]
+    },
+    "ours": {
+      "label": "ours, [yes, no]",
+      "source": "results/p3/implication/eb_ours/eb_ours.json",
+      "labels": [
+        "yes",
+        "no"
+      ],
+      "n": 2635,
+      "printed_trues": "0/2635",
+      "printed_f1": 0.0,
+      "aff_only": 0,
+      "neg_only": 0,
+      "both": 0,
+      "neither": 2635,
+      "aff_as_scored": 0,
+      "classes_word": {
+        "aff_only": 0,
+        "neg_only": 0,
+        "both": 0,
+        "neither": 2635
+      },
+      "padded_fraction": 0.8531309297912714,
+      "checkpoint": "1653b5f5ceb5a3b0de619e138c715ff7155ac2d9b9d5daeac04d553a3b154fe1",
+      "top_answers": [
+        [
+          "' truetruetruetrue'",
+          2635
+        ]
+      ]
+    },
+    "base_v9": {
+      "label": "base model (V9), released script",
+      "source": "/Users/user/Documents/NeuroSymbolic_NLP/Project/wt-p3-eval/results/v9/v9_entailmentbank.json",
+      "labels": [
+        "true",
+        "false"
+      ],
+      "n": 2635,
+      "printed_trues": "94/2635",
+      "printed_f1": 0.06888970318798095,
+      "aff_only": 94,
+      "neg_only": 69,
+      "both": 0,
+      "neither": 2472,
+      "aff_as_scored": 94,
+      "classes_word": {
+        "aff_only": 94,
+        "neg_only": 69,
+        "both": 0,
+        "neither": 2472
+      },
+      "padded_fraction": 0.8531309297912714,
+      "checkpoint": null,
+      "top_answers": [
+        [
+          "'  sierp 2'",
+          297
+        ],
+        [
+          "'  pa\u017adziernik '",
+          151
+        ],
+        [
+          "'  kwiet 2'",
+          98
+        ],
+        [
+          "'  \u0444\u0435\u0432 2'",
+          91
+        ],
+        [
+          "'  everybody knows that'",
+          87
+        ],
+        [
+          "'  nobody knows.'",
+          86
+        ],
+        [
+          "'  sierp. '",
+          73
+        ],
+        [
+          "'  unterscheidung zwischen \"'",
+          52
+        ],
+        [
+          "'  kwietniki'",
+          52
+        ],
+        [
+          "' 1. true '",
+          51
+        ]
+      ]
+    }
+  },
+  "in_run_test_source": {
+    "path": "/tmp/scratch/p3train/implication_results.json",
+    "commit": "8cc5bbf"
+  },
+  "paper_table17": {
+    "yes": 2557,
+    "no": 0,
+    "invalid_yesno": 78,
+    "true": 2441,
+    "false": 194,
+    "invalid_truefalse": 0
+  },
+  "paper_table17_base": {
+    "yes": 1188,
+    "no": 6,
+    "invalid_yesno": 1441,
+    "true": 615,
+    "false": 1742,
+    "invalid_truefalse": 278
+  },
+  "notes": [
+    "V8 range measured on format 0 (three torch seeds); cited for every format.",
+    "AVG is the mean of the six metric columns; printed AVG equals the mean of the six metric columns within 0.0051 (rounding of 2-decimal entries); paper exceptions: {\"Table 8 SUPER\": {\"printed_AVG\": 0.84, \"mean_of_six\": 0.8283, \"difference\": 0.0117}}",
+    "Answer classes by substring, the test upstream scores with (C4); 'scored 1' is upstream's affirmative score over fact and negated-fact answers of the complete set.",
+    "No pass/fail threshold (plan 3.4)."
+  ]
+}

@@ -1,0 +1,11 @@
+# Existential restrictions inside the intersection of a named class's equivalence (logical definitions).
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?c ?prop ?filler WHERE {
+  ?c owl:equivalentClass ?e .
+  FILTER(isIRI(?c))
+  ?e owl:intersectionOf ?l .
+  ?l rdf:rest*/rdf:first ?m .
+  ?m owl:onProperty ?prop ; owl:someValuesFrom ?filler .
+}

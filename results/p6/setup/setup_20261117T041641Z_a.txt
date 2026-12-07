@@ -1,0 +1,16 @@
+Tue Nov 17 04:16:41 AM UTC 2026
+== step ontologies
++ mkdir -p data/raw/ontologies
++ cp --preserve=timestamps '../loco-belief/data/raw/ontologies/doid.owl' data/raw/ontologies/doid.owl
++ cp --preserve=timestamps '../loco-belief/data/raw/ontologies/mondo.owl' data/raw/ontologies/mondo.owl
++ chmod a-w data/raw/ontologies/doid.owl data/raw/ontologies/mondo.owl
++ stat -c '%n %s' data/raw/ontologies/doid.owl data/raw/ontologies/mondo.owl
+data/raw/ontologies/doid.owl 28804846
+data/raw/ontologies/mondo.owl 254759953
++ printf '%s  %s\n' 7b80ccc70f5d84e7bf3dd93fd2a2f3883506076e35f592bd750490708bb5ab1f data/raw/ontologies/doid.owl cbf3e02cc0aefed4fa6925162a5b1d1a48fbf0418586341967d5fd68fd7185d1 data/raw/ontologies/mondo.owl | sha256sum -c -
+data/raw/ontologies/doid.owl: OK
+data/raw/ontologies/mondo.owl: OK
++ test $(stat -c %s data/raw/ontologies/doid.owl) -eq 28804846 && test $(stat -c %s data/raw/ontologies/mondo.owl) -eq 254759953
+== step container
++ docker run -dit --name loco-p6onto --memory 32g --cpus 8 --shm-size 1g -e CUDA_VISIBLE_DEVICES= -e ROBOT_JAVA_ARGS=-Xmx24G -v '/home/user/Documents/NeuroSymbolic_NLP/Project/loco-belief-wt-p6-onto':/workspace -w /workspace loco-belief:dev
+797ecb6bc9b2cfde75b87e5df17d2c55b10ebba53fe62a2741d11e6a41632785

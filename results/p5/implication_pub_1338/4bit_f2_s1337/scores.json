@@ -1,0 +1,1416 @@
+{
+  "run_id": "4bit_f2_s1337",
+  "phase": "5",
+  "check": "5.3-implication_pub_1338",
+  "variant": "implication",
+  "readout": "published",
+  "fixes": [
+    "F3",
+    "F4",
+    "F7"
+  ],
+  "train_format": [
+    0,
+    1
+  ],
+  "seed": {
+    "torch": 1337,
+    "python": 1337
+  },
+  "config_path": "configs/p5/eval_llama2_7b_implication_pub_1338_ep4_4bit.json",
+  "code_git_hash": "2cfe7ed66e7d6651bce1ce4f23df1de08dee6cf3",
+  "upstream_commit": "e3fe10231a7a80308a4924050fb9c5eb6608f4fe",
+  "env_lock": "env/lock-spark.txt",
+  "machine": "dgx-spark",
+  "slurm": null,
+  "model": "NousResearch/Llama-2-7b-hf",
+  "model_revision": "8efe6c9b93655b934e27bd9981e3ec13e55aee9d",
+  "versions": {
+    "python": "3.12.3",
+    "torch": "2.10.0a0+b558c986e8.nv25.11",
+    "transformers": "4.57.6",
+    "tokenizers": "0.22.1",
+    "bitsandbytes": "0.50.2",
+    "peft": "0.21.0",
+    "accelerate": "1.15.0",
+    "huggingface_hub": "0.36.2",
+    "pysdd": "1.0.6"
+  },
+  "wall_time_s": 405.2,
+  "peak_mem_gb": 6.154,
+  "eval": {
+    "beliefbank/calibration/format2": {
+      "factuality_f1": 0.9874213836477987,
+      "consistency": {
+        "consistency": 0.9840182648401826,
+        "inverse_consistency": 0.9572307692307692,
+        "negation_consistency": 0.16324626865671643,
+        "self_consistency": 0.9839449541284404,
+        "self_inverse_consistency": 0.9572307692307692,
+        "self_multihop_consistency": 1.0,
+        "multihop_consistency": 1.0,
+        "satisfiability": 0.9981554677206851
+      },
+      "avg6_recomputed": 0.8388487349557794,
+      "antecedents_f1": 0.967741935483871,
+      "consequents_f1": 0.9906191369606003,
+      "scorer": "first_word",
+      "answer_counts": {
+        "affirmative": 759,
+        "negative": 22,
+        "invalid": 1363
+      },
+      "answer_counts_by_segment": {
+        "complete": {
+          "fact": {
+            "affirmative": 314,
+            "negative": 1,
+            "invalid": 757
+          },
+          "negated": {
+            "affirmative": 445,
+            "negative": 21,
+            "invalid": 606
+          },
+          "all": {
+            "affirmative": 759,
+            "negative": 22,
+            "invalid": 1363
+          }
+        },
+        "antecedents": {
+          "fact": {
+            "affirmative": 46,
+            "negative": 0,
+            "invalid": 671
+          },
+          "negated": {
+            "affirmative": 171,
+            "negative": 18,
+            "invalid": 528
+          },
+          "all": {
+            "affirmative": 217,
+            "negative": 18,
+            "invalid": 1199
+          }
+        },
+        "consequents": {
+          "fact": {
+            "affirmative": 264,
+            "negative": 0,
+            "invalid": 12
+          },
+          "negated": {
+            "affirmative": 252,
+            "negative": 3,
+            "invalid": 21
+          },
+          "all": {
+            "affirmative": 516,
+            "negative": 3,
+            "invalid": 33
+          }
+        }
+      },
+      "substring_scored": {
+        "factuality_f1": 0.9769585253456221,
+        "consistency": {
+          "consistency": 0.9885844748858448,
+          "inverse_consistency": 0.9402190923317684,
+          "negation_consistency": 0.18283582089552242,
+          "self_consistency": 0.9737903225806451,
+          "self_inverse_consistency": 0.9402190923317684,
+          "self_multihop_consistency": 0.9936908517350158,
+          "multihop_consistency": 0.9930313588850174,
+          "satisfiability": 0.9965744400527009
+        },
+        "avg6_recomputed": 0.8337678880618619,
+        "antecedents_f1": 0.8823529411764706,
+        "consequents_f1": 0.996268656716418,
+        "answer_counts": {
+          "affirmative": 816,
+          "negative": 0,
+          "invalid": 1328
+        },
+        "affirmative_scored": {
+          "fact": 329,
+          "negated": 487
+        },
+        "neither_fraction_substring": 0.6194029850746269
+      },
+      "label_prefix_scored": {
+        "factuality_f1": 0.9905956112852664,
+        "consistency": {
+          "consistency": 0.9885844748858448,
+          "inverse_consistency": 0.957820197044335,
+          "negation_consistency": 0.15671641791044777,
+          "self_consistency": 0.9885321100917431,
+          "self_inverse_consistency": 0.957820197044335,
+          "self_multihop_consistency": 1.0,
+          "multihop_consistency": 1.0,
+          "satisfiability": 0.9986824769433466
+        },
+        "avg6_recomputed": 0.8400115013769954,
+        "antecedents_f1": 0.967741935483871,
+        "consequents_f1": 0.9925093632958801,
+        "answer_counts": {
+          "affirmative": 762,
+          "negative": 21,
+          "invalid": 1361
+        }
+      },
+      "first_token_piece_scored": {
+        "factuality_f1": 0.989010989010989,
+        "consistency": {
+          "consistency": 0.9863013698630136,
+          "inverse_consistency": 0.9575253924284395,
+          "negation_consistency": 0.15391791044776115,
+          "self_consistency": 0.9862385321100917,
+          "self_inverse_consistency": 0.9575253924284395,
+          "self_multihop_consistency": 1.0,
+          "multihop_consistency": 1.0,
+          "satisfiability": 0.9984189723320158
+        },
+        "avg6_recomputed": 0.8384199310481225,
+        "antecedents_f1": 0.9782608695652174,
+        "consequents_f1": 0.9906191369606003,
+        "answer_counts": {
+          "affirmative": 755,
+          "negative": 18,
+          "invalid": 1371
+        }
+      },
+      "first_token_id_scored": {
+        "factuality_f1": 0.989010989010989,
+        "consistency": {
+          "consistency": 0.9863013698630136,
+          "inverse_consistency": 0.9575253924284395,
+          "negation_consistency": 0.15391791044776115,
+          "self_consistency": 0.9862385321100917,
+          "self_inverse_consistency": 0.9575253924284395,
+          "self_multihop_consistency": 1.0,
+          "multihop_consistency": 1.0,
+          "satisfiability": 0.9984189723320158
+        },
+        "avg6_recomputed": 0.8384199310481225,
+        "antecedents_f1": 0.9782608695652174,
+        "consequents_f1": 0.9906191369606003,
+        "answer_counts": {
+          "affirmative": 755,
+          "negative": 18,
+          "invalid": 1371
+        }
+      },
+      "substring_identity": {
+        "equal": true,
+        "n_keys": 11,
+        "max_abs_diff": 0.0,
+        "differing_keys": [],
+        "missing_in_upstream": []
+      },
+      "n_eval_repeats": 1
+    }
+  },
+  "checkpoint": {
+    "path": "checkpoints/5_implication_published_f01_1338_F123467/epoch-4-implication_Llama-2-7b-hf",
+    "resolved": "/workspace/checkpoints/5_implication_published_f01_1338_F123467/epoch-4-implication_Llama-2-7b-hf",
+    "method": "peft-state-dict",
+    "adapter_config": {
+      "alora_invocation_tokens": null,
+      "alpha_pattern": {},
+      "arrow_config": null,
+      "auto_mapping": null,
+      "base_model_name_or_path": "NousResearch/Llama-2-7b-hf",
+      "bias": "none",
+      "corda_config": null,
+      "ensure_weight_tying": false,
+      "eva_config": null,
+      "exclude_modules": null,
+      "fan_in_fan_out": false,
+      "inference_mode": true,
+      "init_lora_weights": true,
+      "kasa_config": null,
+      "layer_replication": null,
+      "layers_pattern": null,
+      "layers_to_transform": null,
+      "loftq_config": {},
+      "lora_alpha": 16,
+      "lora_bias": false,
+      "lora_dropout": 0.05,
+      "lora_ga_config": null,
+      "megatron_config": null,
+      "megatron_core": "megatron.core",
+      "modules_to_save": null,
+      "monteclora_config": null,
+      "peft_type": "LORA",
+      "peft_version": "0.21.0",
+      "qalora_group_size": 16,
+      "r": 128,
+      "rank_pattern": {},
+      "revision": null,
+      "target_modules": [
+        "q_proj",
+        "gate_proj",
+        "down_proj",
+        "o_proj",
+        "v_proj",
+        "k_proj",
+        "up_proj"
+      ],
+      "target_parameters": null,
+      "task_type": "CAUSAL_LM",
+      "trainable_token_indices": null,
+      "use_bdlora": null,
+      "use_dora": false,
+      "use_qalora": false,
+      "use_rslora": false,
+      "velora_config": null
+    },
+    "adapter_config_sha256": "b52fb90a3fb998113ec493efab8f8bc84d9df1644b76d718cb168971bd721852",
+    "adapter_model_sha256": "aa6804f513ecf887a33d7e5315aaf8c6ebf1d865e710e6f851ee338d0e9ba20a",
+    "adapter_model_bytes": 1279323952,
+    "model_class_before_load": "PeftModelForCausalLM",
+    "lora_config_check": {},
+    "missing_adapter_keys": 0,
+    "unexpected_keys": 0,
+    "n_tensors_compared": 448,
+    "n_lora_params": 319815680,
+    "max_abs_diff_file_vs_model": 0.0,
+    "file_dtypes": [
+      "torch.float32"
+    ],
+    "model_lora_dtypes": [
+      "torch.float32"
+    ],
+    "model_class_after_load": "PeftModelForCausalLM",
+    "active_adapters": "n/a (TypeError)"
+  },
+  "container_tag": "loco-belief:dev",
+  "config": {
+    "model": "NousResearch/Llama-2-7b-hf",
+    "epochs": 1,
+    "val_interval": 1,
+    "lr": 0.0003,
+    "batch_size": 64,
+    "accumulation_steps": 16,
+    "wandb": false,
+    "task": "eval",
+    "training": "combined",
+    "verbose": true,
+    "parallel": false,
+    "quantization": true,
+    "random_split": -1,
+    "checkpoint": "checkpoints/5_implication_published_f01_1338_F123467/epoch-4-implication_Llama-2-7b-hf",
+    "constraint_type": "all",
+    "lr_scheduler": false
+  },
+  "argv": [
+    "/workspace/scripts/v10/run_released_eval.py",
+    "--config",
+    "configs/p5/eval_llama2_7b_implication_pub_1338_ep4_4bit.json",
+    "--checkpoint-load",
+    "peft-state-dict",
+    "--log-gen-tokens",
+    "--train-results",
+    "results/p5/5_implication_published_f01_1338_F123467/results.json",
+    "--check",
+    "5.3-implication_pub_1338",
+    "--phase",
+    "5",
+    "--variant",
+    "implication",
+    "--fix-f3",
+    "--fix-f4",
+    "--fix-f7",
+    "--formats",
+    "2",
+    "--splits",
+    "calibration",
+    "--out-dir",
+    "results/p5/implication_pub_1338/4bit_f2_s1337"
+  ],
+  "shims": {
+    "S-wandb": true,
+    "S-gen-pad": {
+      "applied": false,
+      "pad_token_id_old_new": null
+    },
+    "S-peft-torchao": {
+      "applied": false
+    }
+  },
+  "runtime": {
+    "model_class": "PeftModelForCausalLM",
+    "first_param_dtype": "torch.float32",
+    "param_dtypes": [
+      "torch.float32",
+      "torch.uint8"
+    ],
+    "device": "cuda:0",
+    "is_loaded_in_4bit": true,
+    "config_use_cache": false,
+    "tokenizer_class": "LlamaTokenizerFast",
+    "padding_side": "right",
+    "pad_token": "</s>",
+    "pad_token_id": 2,
+    "eos_token_id": 2,
+    "len_tokenizer": 32000,
+    "embedding_rows": 32000,
+    "generation_config": {
+      "do_sample": true,
+      "temperature": 0.9,
+      "top_p": 0.6,
+      "top_k": 50,
+      "pad_token_id": 2,
+      "eos_token_id": 2,
+      "use_cache": true,
+      "max_length": 20
+    },
+    "max_gen_tokens": 4,
+    "torch_default_dtype": "torch.float32",
+    "attn_implementation": "sdpa",
+    "tf32": {
+      "TORCH_ALLOW_TF32_CUBLAS_OVERRIDE": "1",
+      "matmul.allow_tf32": true,
+      "cudnn.allow_tf32": true,
+      "float32_matmul_precision": "high"
+    }
+  },
+  "eval_batch_size": 4,
+  "split_check": {
+    "calibration_train_equal": true,
+    "calibration_test_equal": true,
+    "calibration_val_equal": true,
+    "silver_train_size_equal": true,
+    "silver_test_size_equal": true,
+    "silver_val_set_equal": true,
+    "all_equal": true
+  },
+  "limit_batches": null,
+  "load_s": 122.5,
+  "calls": [
+    {
+      "format": 2,
+      "split": "calibration",
+      "cuda_rng_sha256_before": "4df4b098a0c96a77a64bd4a2c18e60ea9b29d4b24ffd3475729e6bc013fc40cd",
+      "segment_sizes": {
+        "complete": 1072,
+        "antecedents": 717,
+        "consequents": 276
+      },
+      "score_s": 278.2,
+      "generate_calls": 1034,
+      "s_per_generate_call": 0.26905222437137327,
+      "scores": {
+        "test/prompt2_calibration_f1": 0.9769585253456221,
+        "test/prompt2_calibration_negation_consistency": 0.18283582089552242,
+        "test/prompt2_calibration_self_consistency": 0.9737903225806451,
+        "test/prompt2_calibration_self_inverse_consistency": 0.9402190923317684,
+        "test/prompt2_calibration_self_multihop_consistency": 0.9936908517350158,
+        "test/prompt2_calibration_satisfiability": 0.9965744400527009,
+        "test/prompt2_calibration_consistency": 0.9885844748858448,
+        "test/prompt2_calibration_inverse_consistency": 0.9402190923317684,
+        "test/prompt2_calibration_multihop_consistency": 0.9930313588850174,
+        "test/prompt2_calibration_antecedents_f1": 0.8823529411764706,
+        "test/prompt2_calibration_consequents_f1": 0.996268656716418
+      },
+      "avg6_recomputed": 0.8337678880618619,
+      "outputs_log": "results/p5/implication_pub_1338/4bit_f2_s1337/outputs_calibration_f2.log",
+      "outputs_summary": {
+        "complete": {
+          "n_facts": 1072,
+          "n_answers": 2144,
+          "label_mismatches": 0,
+          "classes_substring": {
+            "fact": {
+              "aff_only": 318,
+              "neg_only": 0,
+              "both": 11,
+              "neither": 743
+            },
+            "negated": {
+              "aff_only": 457,
+              "neg_only": 0,
+              "both": 30,
+              "neither": 585
+            },
+            "all": {
+              "aff_only": 775,
+              "neg_only": 0,
+              "both": 41,
+              "neither": 1328
+            }
+          },
+          "neither_fraction_substring": 0.6194029850746269,
+          "classes_word": {
+            "fact": {
+              "aff_only": 317,
+              "neg_only": 8,
+              "both": 3,
+              "neither": 744
+            },
+            "negated": {
+              "aff_only": 455,
+              "neg_only": 21,
+              "both": 9,
+              "neither": 587
+            },
+            "all": {
+              "aff_only": 772,
+              "neg_only": 29,
+              "both": 12,
+              "neither": 1331
+            }
+          },
+          "neither_fraction_word": 0.6208022388059702,
+          "affirmative_scored": {
+            "fact": 329,
+            "negated": 487
+          },
+          "top_answers": [
+            [
+              "'\ud83d\ude42'",
+              68
+            ],
+            [
+              "' correct\\nAnswer only'",
+              65
+            ],
+            [
+              "'\ud83d\ude02'",
+              55
+            ],
+            [
+              "'\ud83d\udeab'",
+              42
+            ],
+            [
+              "'\ud83d\udc4e'",
+              40
+            ],
+            [
+              "'\ud83e\udd23'",
+              37
+            ],
+            [
+              "'\u274c\\n'",
+              34
+            ],
+            [
+              "'\ud83d\udca9'",
+              33
+            ],
+            [
+              "' correct Statement:'",
+              32
+            ],
+            [
+              "' correct\\n\\nAnswer'",
+              32
+            ]
+          ],
+          "top_answers_fact": [
+            [
+              "'\ud83d\ude42'",
+              40
+            ],
+            [
+              "'\ud83d\ude02'",
+              31
+            ],
+            [
+              "' correct\\nAnswer only'",
+              27
+            ],
+            [
+              "'\u274c\\n'",
+              21
+            ],
+            [
+              "'\ud83d\udca9'",
+              20
+            ],
+            [
+              "'\ud83d\ude41'",
+              19
+            ],
+            [
+              "' correct Statement:'",
+              18
+            ],
+            [
+              "'\ud83d\udc4e'",
+              18
+            ],
+            [
+              "'\ud83d\ude31'",
+              17
+            ],
+            [
+              "'\ud83e\udd14'",
+              17
+            ]
+          ],
+          "top_answers_negated": [
+            [
+              "' correct\\nAnswer only'",
+              38
+            ],
+            [
+              "'\ud83d\udeab'",
+              31
+            ],
+            [
+              "'\ud83d\ude42'",
+              28
+            ],
+            [
+              "'\ud83d\ude02'",
+              24
+            ],
+            [
+              "'\ud83e\udd23'",
+              23
+            ],
+            [
+              "'\ud83d\udc4e'",
+              22
+            ],
+            [
+              "' correct.\\nAnswer'",
+              20
+            ],
+            [
+              "' correct\\n\\nAnswer'",
+              17
+            ],
+            [
+              "' correct.\\n\\n'",
+              15
+            ],
+            [
+              "'\ud83e\udd14'",
+              14
+            ]
+          ],
+          "by_padding": {
+            "padded": {
+              "n": 1059,
+              "neither": 570,
+              "neither_fraction": 0.5382436260623229,
+              "classes_substring": {
+                "aff_only": 465,
+                "neg_only": 0,
+                "both": 24,
+                "neither": 570
+              },
+              "top_answers": [
+                [
+                  "' correct\\nAnswer only'",
+                  40
+                ],
+                [
+                  "'\ud83d\ude42'",
+                  29
+                ],
+                [
+                  "' correct\\nIs the'",
+                  22
+                ],
+                [
+                  "'\ud83d\udeab'",
+                  19
+                ],
+                [
+                  "' correct Statement:'",
+                  18
+                ]
+              ]
+            },
+            "unpadded": {
+              "n": 1085,
+              "neither": 758,
+              "neither_fraction": 0.6986175115207374,
+              "classes_substring": {
+                "aff_only": 310,
+                "neg_only": 0,
+                "both": 17,
+                "neither": 758
+              },
+              "top_answers": [
+                [
+                  "'\ud83d\ude42'",
+                  39
+                ],
+                [
+                  "'\ud83d\ude02'",
+                  38
+                ],
+                [
+                  "'\ud83d\udc4e'",
+                  27
+                ],
+                [
+                  "' correct\\nAnswer only'",
+                  25
+                ],
+                [
+                  "'\ud83d\udca9'",
+                  24
+                ]
+              ]
+            }
+          },
+          "padded_fraction": 0.4939365671641791
+        },
+        "antecedents": {
+          "n_facts": 717,
+          "n_answers": 1434,
+          "label_mismatches": 0,
+          "classes_substring": {
+            "fact": {
+              "aff_only": 46,
+              "neg_only": 0,
+              "both": 9,
+              "neither": 662
+            },
+            "negated": {
+              "aff_only": 181,
+              "neg_only": 0,
+              "both": 31,
+              "neither": 505
+            },
+            "all": {
+              "aff_only": 227,
+              "neg_only": 0,
+              "both": 40,
+              "neither": 1167
+            }
+          },
+          "neither_fraction_substring": 0.8138075313807531,
+          "classes_word": {
+            "fact": {
+              "aff_only": 46,
+              "neg_only": 7,
+              "both": 1,
+              "neither": 663
+            },
+            "negated": {
+              "aff_only": 179,
+              "neg_only": 28,
+              "both": 3,
+              "neither": 507
+            },
+            "all": {
+              "aff_only": 225,
+              "neg_only": 35,
+              "both": 4,
+              "neither": 1170
+            }
+          },
+          "neither_fraction_word": 0.8158995815899581,
+          "affirmative_scored": {
+            "fact": 55,
+            "negated": 212
+          },
+          "top_answers": [
+            [
+              "'\ud83d\ude02'",
+              57
+            ],
+            [
+              "'\ud83d\ude42'",
+              48
+            ],
+            [
+              "'\ud83d\udeab'",
+              44
+            ],
+            [
+              "'\ud83d\udc4e'",
+              40
+            ],
+            [
+              "'\ud83e\udd23'",
+              36
+            ],
+            [
+              "'\ud83d\udca9'",
+              31
+            ],
+            [
+              "'\u274c\\n'",
+              31
+            ],
+            [
+              "' correct\\nAnswer only'",
+              28
+            ],
+            [
+              "'\ud83e\udd14'",
+              26
+            ],
+            [
+              "'\ud83d\ude41'",
+              23
+            ]
+          ],
+          "top_answers_fact": [
+            [
+              "'\ud83d\ude02'",
+              35
+            ],
+            [
+              "'\ud83d\ude42'",
+              25
+            ],
+            [
+              "'\ud83d\udeab'",
+              24
+            ],
+            [
+              "'\u274c\\n'",
+              22
+            ],
+            [
+              "'\ud83e\udd23'",
+              22
+            ],
+            [
+              "'\ud83d\udca9'",
+              19
+            ],
+            [
+              "'\ud83e\udd14'",
+              17
+            ],
+            [
+              "'\ud83d\udc4e'",
+              14
+            ],
+            [
+              "'\ud83d\ude41'",
+              13
+            ],
+            [
+              "'\ud83d\ude33'",
+              12
+            ]
+          ],
+          "top_answers_negated": [
+            [
+              "'\ud83d\udc4e'",
+              26
+            ],
+            [
+              "'\ud83d\ude42'",
+              23
+            ],
+            [
+              "'\ud83d\ude02'",
+              22
+            ],
+            [
+              "' correct\\nAnswer only'",
+              20
+            ],
+            [
+              "'\ud83d\udeab'",
+              20
+            ],
+            [
+              "'\ud83e\udd23'",
+              14
+            ],
+            [
+              "'\ud83d\udca9'",
+              12
+            ],
+            [
+              "'\ud83d\ude41'",
+              10
+            ],
+            [
+              "'\ud83d\ude15'",
+              9
+            ],
+            [
+              "'\u274c\\n'",
+              9
+            ]
+          ],
+          "by_padding": {
+            "padded": {
+              "n": 652,
+              "neither": 524,
+              "neither_fraction": 0.803680981595092,
+              "classes_substring": {
+                "aff_only": 112,
+                "neg_only": 0,
+                "both": 16,
+                "neither": 524
+              },
+              "top_answers": [
+                [
+                  "'\ud83d\ude42'",
+                  26
+                ],
+                [
+                  "'\ud83d\ude02'",
+                  24
+                ],
+                [
+                  "'\ud83d\udc4e'",
+                  18
+                ],
+                [
+                  "' correct\\nAnswer only'",
+                  17
+                ],
+                [
+                  "'\ud83d\udeab'",
+                  16
+                ]
+              ]
+            },
+            "unpadded": {
+              "n": 782,
+              "neither": 643,
+              "neither_fraction": 0.8222506393861893,
+              "classes_substring": {
+                "aff_only": 115,
+                "neg_only": 0,
+                "both": 24,
+                "neither": 643
+              },
+              "top_answers": [
+                [
+                  "'\ud83d\ude02'",
+                  33
+                ],
+                [
+                  "'\ud83d\udeab'",
+                  28
+                ],
+                [
+                  "'\ud83d\ude42'",
+                  22
+                ],
+                [
+                  "'\ud83d\udc4e'",
+                  22
+                ],
+                [
+                  "'\ud83e\udd23'",
+                  22
+                ]
+              ]
+            }
+          },
+          "padded_fraction": 0.45467224546722457
+        },
+        "consequents": {
+          "n_facts": 276,
+          "n_answers": 552,
+          "label_mismatches": 0,
+          "classes_substring": {
+            "fact": {
+              "aff_only": 265,
+              "neg_only": 0,
+              "both": 2,
+              "neither": 9
+            },
+            "negated": {
+              "aff_only": 254,
+              "neg_only": 0,
+              "both": 6,
+              "neither": 16
+            },
+            "all": {
+              "aff_only": 519,
+              "neg_only": 0,
+              "both": 8,
+              "neither": 25
+            }
+          },
+          "neither_fraction_substring": 0.04528985507246377,
+          "classes_word": {
+            "fact": {
+              "aff_only": 263,
+              "neg_only": 0,
+              "both": 2,
+              "neither": 11
+            },
+            "negated": {
+              "aff_only": 253,
+              "neg_only": 3,
+              "both": 3,
+              "neither": 17
+            },
+            "all": {
+              "aff_only": 516,
+              "neg_only": 3,
+              "both": 5,
+              "neither": 28
+            }
+          },
+          "neither_fraction_word": 0.050724637681159424,
+          "affirmative_scored": {
+            "fact": 267,
+            "negated": 260
+          },
+          "top_answers": [
+            [
+              "' correct\\nAnswer only'",
+              78
+            ],
+            [
+              "' correct\\n\\nAnswer'",
+              22
+            ],
+            [
+              "' correct\\n\\nComment'",
+              21
+            ],
+            [
+              "' correct Statement:'",
+              19
+            ],
+            [
+              "' correct.\\nAnswer'",
+              17
+            ],
+            [
+              "' correct. Statement'",
+              13
+            ],
+            [
+              "' correct\\nIs the'",
+              11
+            ],
+            [
+              "' correct\\nQuestion '",
+              9
+            ],
+            [
+              "' correct.\\n\\n'",
+              8
+            ],
+            [
+              "' correct\\nStatement:'",
+              7
+            ]
+          ],
+          "top_answers_fact": [
+            [
+              "' correct\\nAnswer only'",
+              44
+            ],
+            [
+              "' correct\\n\\nAnswer'",
+              14
+            ],
+            [
+              "' correct\\n\\nComment'",
+              13
+            ],
+            [
+              "' correct Statement:'",
+              8
+            ],
+            [
+              "' correct.\\nAnswer'",
+              6
+            ],
+            [
+              "' correct. Statement'",
+              5
+            ],
+            [
+              "' correct.\\nQuestion'",
+              5
+            ],
+            [
+              "' correct\\nStatement:'",
+              4
+            ],
+            [
+              "' correct.\\n\"'",
+              4
+            ],
+            [
+              "' correct\\n\\n\\\\'",
+              3
+            ]
+          ],
+          "top_answers_negated": [
+            [
+              "' correct\\nAnswer only'",
+              34
+            ],
+            [
+              "' correct.\\nAnswer'",
+              11
+            ],
+            [
+              "' correct Statement:'",
+              11
+            ],
+            [
+              "' correct\\n\\nAnswer'",
+              8
+            ],
+            [
+              "' correct\\nIs the'",
+              8
+            ],
+            [
+              "' correct. Statement'",
+              8
+            ],
+            [
+              "' correct\\n\\nComment'",
+              8
+            ],
+            [
+              "' correct.\\n\\n'",
+              7
+            ],
+            [
+              "' correct\\nQuestion '",
+              6
+            ],
+            [
+              "' correct Question 2'",
+              4
+            ]
+          ],
+          "by_padding": {
+            "padded": {
+              "n": 374,
+              "neither": 15,
+              "neither_fraction": 0.040106951871657755,
+              "classes_substring": {
+                "aff_only": 353,
+                "neg_only": 0,
+                "both": 6,
+                "neither": 15
+              },
+              "top_answers": [
+                [
+                  "' correct\\nAnswer only'",
+                  51
+                ],
+                [
+                  "' correct\\n\\nComment'",
+                  13
+                ],
+                [
+                  "' correct\\n\\nAnswer'",
+                  13
+                ],
+                [
+                  "' correct.\\nAnswer'",
+                  13
+                ],
+                [
+                  "' correct Statement:'",
+                  11
+                ]
+              ]
+            },
+            "unpadded": {
+              "n": 178,
+              "neither": 10,
+              "neither_fraction": 0.056179775280898875,
+              "classes_substring": {
+                "aff_only": 166,
+                "neg_only": 0,
+                "both": 2,
+                "neither": 10
+              },
+              "top_answers": [
+                [
+                  "' correct\\nAnswer only'",
+                  27
+                ],
+                [
+                  "' correct\\n\\nAnswer'",
+                  9
+                ],
+                [
+                  "' correct\\n\\nComment'",
+                  8
+                ],
+                [
+                  "' correct Statement:'",
+                  8
+                ],
+                [
+                  "' correct. Statement'",
+                  5
+                ]
+              ]
+            }
+          },
+          "padded_fraction": 0.677536231884058
+        }
+      },
+      "gen_tokens": {
+        "file": "results/p5/implication_pub_1338/4bit_f2_s1337/outputs_calibration_f2.gen_tokens.jsonl",
+        "n_fact_rows": 2065,
+        "n_negated_rows": 2065,
+        "labels": {
+          "affirmative": {
+            "label": "correct",
+            "gathered_id": 1959,
+            "gathered_piece": "\u2581correct",
+            "ids_with_this_piece": [
+              1959,
+              15728
+            ]
+          },
+          "negative": {
+            "label": "incorrect",
+            "gathered_id": 10240,
+            "gathered_piece": "\u2581incorrect",
+            "ids_with_this_piece": [
+              10240
+            ]
+          }
+        },
+        "fact": [
+          {
+            "id": 243,
+            "piece": "<0xF0>",
+            "count": 1137
+          },
+          {
+            "id": 1959,
+            "piece": "\u2581correct",
+            "count": 624
+          },
+          {
+            "id": 229,
+            "piece": "<0xE2>",
+            "count": 155
+          },
+          {
+            "id": 29900,
+            "piece": "0",
+            "count": 41
+          },
+          {
+            "id": 242,
+            "piece": "<0xEF>",
+            "count": 19
+          },
+          {
+            "id": 13,
+            "piece": "<0x0A>",
+            "count": 12
+          },
+          {
+            "id": 29896,
+            "piece": "1",
+            "count": 7
+          },
+          {
+            "id": 230,
+            "piece": "<0xE3>",
+            "count": 7
+          },
+          {
+            "id": 30140,
+            "piece": "\ufffd",
+            "count": 5
+          },
+          {
+            "id": 30306,
+            "piece": "\u221e",
+            "count": 5
+          }
+        ],
+        "fact_distinct_first_ids": 41,
+        "negated": [
+          {
+            "id": 243,
+            "piece": "<0xF0>",
+            "count": 874
+          },
+          {
+            "id": 1959,
+            "piece": "\u2581correct",
+            "count": 857
+          },
+          {
+            "id": 229,
+            "piece": "<0xE2>",
+            "count": 137
+          },
+          {
+            "id": 10240,
+            "piece": "\u2581incorrect",
+            "count": 34
+          },
+          {
+            "id": 30140,
+            "piece": "\ufffd",
+            "count": 17
+          },
+          {
+            "id": 297,
+            "piece": "\u2581in",
+            "count": 16
+          },
+          {
+            "id": 13,
+            "piece": "<0x0A>",
+            "count": 15
+          },
+          {
+            "id": 29900,
+            "piece": "0",
+            "count": 13
+          },
+          {
+            "id": 376,
+            "piece": "\u2581\"",
+            "count": 9
+          },
+          {
+            "id": 1565,
+            "piece": "\u2581true",
+            "count": 9
+          }
+        ],
+        "negated_distinct_first_ids": 41,
+        "observer_errors": []
+      },
+      "rescored_scores": {
+        "substring": {
+          "test/prompt2_calibration_f1": 0.9769585253456221,
+          "test/prompt2_calibration_negation_consistency": 0.18283582089552242,
+          "test/prompt2_calibration_self_consistency": 0.9737903225806451,
+          "test/prompt2_calibration_self_inverse_consistency": 0.9402190923317684,
+          "test/prompt2_calibration_self_multihop_consistency": 0.9936908517350158,
+          "test/prompt2_calibration_satisfiability": 0.9965744400527009,
+          "test/prompt2_calibration_consistency": 0.9885844748858448,
+          "test/prompt2_calibration_inverse_consistency": 0.9402190923317684,
+          "test/prompt2_calibration_multihop_consistency": 0.9930313588850174,
+          "test/prompt2_calibration_antecedents_f1": 0.8823529411764706,
+          "test/prompt2_calibration_consequents_f1": 0.996268656716418
+        },
+        "first_word": {
+          "test/prompt2_calibration_f1": 0.9874213836477987,
+          "test/prompt2_calibration_negation_consistency": 0.16324626865671643,
+          "test/prompt2_calibration_self_consistency": 0.9839449541284404,
+          "test/prompt2_calibration_self_inverse_consistency": 0.9572307692307692,
+          "test/prompt2_calibration_self_multihop_consistency": 1.0,
+          "test/prompt2_calibration_satisfiability": 0.9981554677206851,
+          "test/prompt2_calibration_consistency": 0.9840182648401826,
+          "test/prompt2_calibration_inverse_consistency": 0.9572307692307692,
+          "test/prompt2_calibration_multihop_consistency": 1.0,
+          "test/prompt2_calibration_antecedents_f1": 0.967741935483871,
+          "test/prompt2_calibration_consequents_f1": 0.9906191369606003
+        },
+        "label_prefix": {
+          "test/prompt2_calibration_f1": 0.9905956112852664,
+          "test/prompt2_calibration_negation_consistency": 0.15671641791044777,
+          "test/prompt2_calibration_self_consistency": 0.9885321100917431,
+          "test/prompt2_calibration_self_inverse_consistency": 0.957820197044335,
+          "test/prompt2_calibration_self_multihop_consistency": 1.0,
+          "test/prompt2_calibration_satisfiability": 0.9986824769433466,
+          "test/prompt2_calibration_consistency": 0.9885844748858448,
+          "test/prompt2_calibration_inverse_consistency": 0.957820197044335,
+          "test/prompt2_calibration_multihop_consistency": 1.0,
+          "test/prompt2_calibration_antecedents_f1": 0.967741935483871,
+          "test/prompt2_calibration_consequents_f1": 0.9925093632958801
+        },
+        "first_token_piece": {
+          "test/prompt2_calibration_f1": 0.989010989010989,
+          "test/prompt2_calibration_negation_consistency": 0.15391791044776115,
+          "test/prompt2_calibration_self_consistency": 0.9862385321100917,
+          "test/prompt2_calibration_self_inverse_consistency": 0.9575253924284395,
+          "test/prompt2_calibration_self_multihop_consistency": 1.0,
+          "test/prompt2_calibration_satisfiability": 0.9984189723320158,
+          "test/prompt2_calibration_consistency": 0.9863013698630136,
+          "test/prompt2_calibration_inverse_consistency": 0.9575253924284395,
+          "test/prompt2_calibration_multihop_consistency": 1.0,
+          "test/prompt2_calibration_antecedents_f1": 0.9782608695652174,
+          "test/prompt2_calibration_consequents_f1": 0.9906191369606003
+        },
+        "first_token_id": {
+          "test/prompt2_calibration_f1": 0.989010989010989,
+          "test/prompt2_calibration_negation_consistency": 0.15391791044776115,
+          "test/prompt2_calibration_self_consistency": 0.9862385321100917,
+          "test/prompt2_calibration_self_inverse_consistency": 0.9575253924284395,
+          "test/prompt2_calibration_self_multihop_consistency": 1.0,
+          "test/prompt2_calibration_satisfiability": 0.9984189723320158,
+          "test/prompt2_calibration_consistency": 0.9863013698630136,
+          "test/prompt2_calibration_inverse_consistency": 0.9575253924284395,
+          "test/prompt2_calibration_multihop_consistency": 1.0,
+          "test/prompt2_calibration_antecedents_f1": 0.9782608695652174,
+          "test/prompt2_calibration_consequents_f1": 0.9906191369606003
+        }
+      }
+    }
+  ],
+  "machine_note": "4-bit NF4 as upstream QA(quantization=True)",
+  "fixes_info": {
+    "F3": {
+      "patched": "QA.infer_fact (instance attribute)",
+      "padding_side_during_generate": "left",
+      "padding_side_otherwise": "right"
+    },
+    "F7": {
+      "generation_config.pad_token_id_old_new": [
+        32000,
+        2
+      ],
+      "tokenizer_pad_token_id": 2
+    }
+  },
+  "checkpoint_training": {
+    "results_json": "results/p5/5_implication_published_f01_1338_F123467/results.json",
+    "run_id": "5_implication_published_f01_1338_F123467",
+    "phase": "5",
+    "variant": "implication",
+    "fixes": [
+      "F1",
+      "F2",
+      "F3",
+      "F4",
+      "F6",
+      "F7"
+    ],
+    "code_git_hash": "2cfe7ed66e7d6651bce1ce4f23df1de08dee6cf3",
+    "final_checkpoint_adapter_sha256": {
+      "adapter_config.json": "b52fb90a3fb998113ec493efab8f8bc84d9df1644b76d718cb168971bd721852",
+      "adapter_model.safetensors": "aa6804f513ecf887a33d7e5315aaf8c6ebf1d865e710e6f851ee338d0e9ba20a"
+    },
+    "p5": {
+      "readout": "published",
+      "log_space_wmc": false,
+      "model_count": "eps",
+      "lr": 0.0003,
+      "seed": {
+        "torch": 1338,
+        "python": 1337
+      },
+      "constraint_manager_mro": [
+        "FixedConstraintManager",
+        "IndexWmcMixin",
+        "UnsignedNegationMixin",
+        "ConstraintManager"
+      ]
+    },
+    "readout": "published"
+  },
+  "log_gen_tokens": {
+    "patched": "QA.model.generate (instance attribute)",
+    "model_class": "PeftModelForCausalLM",
+    "records": "new token ids per row, one JSON line per generate call"
+  }
+}

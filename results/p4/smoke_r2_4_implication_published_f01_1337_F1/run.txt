@@ -1,0 +1,351 @@
+== start 2026-11-05T07:59:38Z host dgx-spark git bb27bd414c594e9c1a0f246fd138ab6621648c1d variant implication fixes f1 run_id smoke_r2_4_implication_published_f01_1337_F1
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s][p3] run_id smoke_r2_4_implication_published_f01_1337_F1; config configs/repro/train_llama2_7b_implication.json: {"model": "NousResearch/Llama-2-7b-hf", "epochs": 1, "val_interval": 1, "lr": 0.0003, "batch_size": 64, "accumulation_steps": 1, "wandb": false, "task": "train", "training": "combined", "verbose": true, "parallel": false, "quantization": true, "random_split": -1, "constraint_type": "implication", "lr_scheduler": false}
+[p3] results /workspace/results/p4/smoke_r2_4_implication_published_f01_1337_F1; checkpoints /workspace/checkpoints/smoke_r2_4_implication_published_f01_1337_F1
+[p3] S-wandb: empty wandb module used for `import run`: True; anomaly detection: True
+[write] /workspace/results/p4/smoke_r2_4_implication_published_f01_1337_F1/results.json
+[-] Loading decoder only model with quantization
+Loading checkpoint shards:  50%|█████     | 1/2 [01:01<01:01, 61.19s/it]Loading checkpoint shards: 100%|██████████| 2/2 [01:21<00:00, 40.90s/it]
+/usr/local/lib/python3.12/dist-packages/torch/backends/cuda/__init__.py:131: UserWarning: Please use the new API settings to control TF32 behavior, such as torch.backends.cudnn.conv.fp32_precision = 'tf32' or torch.backends.cuda.matmul.fp32_precision = 'ieee'. Old settings, e.g, torch.backends.cuda.matmul.allow_tf32 = True, torch.backends.cudnn.allow_tf32 = True, allowTF32CuDNN() and allowTF32CuBLAS() will be deprecated after Pytorch 2.9. Please see https://pytorch.org/docs/main/notes/cuda.html#tensorfloat-32-tf32-on-ampere-and-later-devices (Triggered internally at /opt/pytorch/pytorch/aten/src/ATen/Context.cpp:45.)
+  return torch._C._get_cublas_allow_tf32()
+trainable params: 319815680 || all params: 3820228608 || trainables%: 8.371637219046761
+[p3] S-gen-pad: generation_config.pad_token_id 32000 -> 2
+[p4] fixes ['F1']: {"constraint_manager": {"class": "FixedConstraintManager", "mro": ["FixedConstraintManager", "IndexWmcMixin", "ConstraintManager"]}}
+[-] Model: NousResearch/Llama-2-7b-hf
+[-] Learning rate: 0.0003
+[-] Batch size: 64
+[-] Accumulation steps: 1
+[!] Setting checkpoint save path to: implication_Llama-2-7b-hf
+[!] Setting outputs log to: outputs_20261105-080106_Llama-2-7b-hf.log
+[p3] runtime: {"model_class": "PeftModelForCausalLM", "first_param_dtype": "torch.float32", "param_dtypes": ["torch.float32", "torch.uint8"], "device": "cuda:0", "is_loaded_in_4bit": true, "config_use_cache": false, "tokenizer_class": "LlamaTokenizerFast", "padding_side": "right", "pad_token": "</s>", "pad_token_id": 2, "eos_token_id": 2, "len_tokenizer": 32000, "embedding_rows": 32000, "generation_config": {"do_sample": true, "temperature": 0.9, "top_p": 0.6, "top_k": 50, "pad_token_id": 2, "eos_token_id": 2, "use_cache": true, "max_length": 20}, "max_gen_tokens": 4, "torch_default_dtype": "torch.float32", "attn_implementation": "sdpa", "tf32": {"TORCH_ALLOW_TF32_CUBLAS_OVERRIDE": "1", "matmul.allow_tf32": true, "cudnn.allow_tf32": true, "float32_matmul_precision": "high"}, "trainable_params": 319815680, "total_params": 3820228608, "optimizer": {"class": "AdamW", "defaults": {"lr": 0.0003, "betas": "(0.9, 0.999)", "eps": 1e-08, "weight_decay": 0.01, "amsgrad": false, "maximize": false, "foreach": null, "capturable": false, "differentiable": false, "fused": null, "decoupled_weight_decay": true}}, "py_random_state_sha256_after_setup": "595d8c5e1e9756ec0c703ca1b2fa19a40071930aa233433e856b9a5b312e2149"}
+[p3] trainer.batch_size 64, accumulation 1, load 84.2 s
+[write] /workspace/results/p4/smoke_r2_4_implication_published_f01_1337_F1/results.json
+[+] Training in combined mode.
+[p3] split vs data/derived/splits.json: {"calibration_train_equal": true, "calibration_test_equal": true, "calibration_val_equal": true, "silver_train_size_equal": true, "silver_test_size_equal": true, "silver_val_set_equal": true, "all_equal": true}
+[p4] SMOKE: loaders cut to 3 batches: {"train_batches": 3, "val/calibration": 79, "test/calibration": 192, "test/silver": 192, "test/calibration_consequents": 192, "test/silver_consequents": 192, "test/calibration_antecedents": 192, "test/silver_antecedents": 192}
+[write] /workspace/results/p4/smoke_r2_4_implication_published_f01_1337_F1/results.json
+[-] Evaluation @ epoch 0...
+
+[-] Computing scores on calibration split in val mode.
+[-] Using prompt format: 0
+
+[-] Querying facts for prompt 0...
+  0%|          | 0/2 [00:00<?, ?it/s]A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+100%|██████████| 2/2 [00:05<00:00,  2.77s/it]
+Using the latest cached version of the dataset since wikitext couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /hf_cache/datasets/wikitext/wikitext-2-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3 (last modified on Wed Oct 14 05:30:13 2026).
+
+[-] Distribution:
+# "true": 2
+# total: 79
+
+[val-calibration] Scoring factuality...
+negation consistency; applicable: 79; violated: 74
+
+[val-calibration] Scoring constraints...
+consistency; applicable: 0; violated: 0
+inverse consistency; applicable: 28; violated: 0
+multi-hop consistency; applicable: 0; violated: 0
+consistency; applicable: 0; violated: 0
+inverse consistency; applicable: 28; violated: 0
+multi-hop consistency; applicable: 0; violated: 0
+
+[val-calibration] Scoring perplexity...
+  0%|          | 0/84 [00:00<?, ?it/s]100%|██████████| 84/84 [00:04<00:00, 17.00it/s]
+val/prompt0_calibration_f1: 0.00; val/prompt0_calibration_negation_consistency: 0.06; val/prompt0_calibration_self_consistency: 0.00; val/prompt0_calibration_self_inverse_consistency: 1.00; val/prompt0_calibration_self_multihop_consistency: 0.00; val/prompt0_calibration_satisfiability: 1.00; val/prompt0_calibration_consistency: 0.00; val/prompt0_calibration_inverse_consistency: 1.00; val/prompt0_calibration_multihop_consistency: 0.00; val/perplexity: 63.43; 
+[p3] score val epoch 0 calibration format 0: 11.5 s
+[write] /workspace/results/p4/smoke_r2_4_implication_published_f01_1337_F1/results.json
+
+[-] Computing scores on calibration split in val mode.
+[-] Using prompt format: 1
+
+[-] Querying facts for prompt 1...
+  0%|          | 0/2 [00:00<?, ?it/s]A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+100%|██████████| 2/2 [00:05<00:00,  2.51s/it]
+
+[-] Distribution:
+# "yes": 5
+# total: 79
+
+[val-calibration] Scoring factuality...
+negation consistency; applicable: 79; violated: 71
+
+[val-calibration] Scoring constraints...
+consistency; applicable: 3; violated: 3
+inverse consistency; applicable: 25; violated: 2
+multi-hop consistency; applicable: 0; violated: 0
+consistency; applicable: 0; violated: 0
+inverse consistency; applicable: 25; violated: 2
+multi-hop consistency; applicable: 0; violated: 0
+val/prompt1_calibration_f1: 0.00; val/prompt1_calibration_negation_consistency: 0.10; val/prompt1_calibration_self_consistency: 0.00; val/prompt1_calibration_self_inverse_consistency: 0.92; val/prompt1_calibration_self_multihop_consistency: 0.00; val/prompt1_calibration_satisfiability: 0.90; val/prompt1_calibration_consistency: 0.00; val/prompt1_calibration_inverse_consistency: 0.92; val/prompt1_calibration_multihop_consistency: 0.00; 
+[p3] score val epoch 0 calibration format 1: 5.4 s
+[write] /workspace/results/p4/smoke_r2_4_implication_published_f01_1337_F1/results.json
+
+[-] Training loop...
+  0%|          | 0/3 [00:00<?, ?it/s]/usr/local/lib/python3.12/dist-packages/torch/_dynamo/eval_frame.py:1098: UserWarning: torch.utils.checkpoint: the use_reentrant parameter should be passed explicitly. Starting in PyTorch 2.9, calling checkpoint without use_reentrant will raise an exception. use_reentrant=False is recommended, but if you need to preserve the current default behavior, you can pass use_reentrant=True. Refer to docs for more details on the differences between the two variants.
+  return fn(*args, **kwargs)
+epoch: 0.00; train/loss: 32.53; :  33%|███▎      | 1/3 [00:15<00:30, 15.11s/it]epoch: 0.00; train/loss: 61.83; :  67%|██████▋   | 2/3 [00:29<00:14, 14.86s/it]epoch: 0.00; train/loss: 61.83; : 100%|██████████| 3/3 [00:44<00:00, 14.85s/it]epoch: 0.00; train/loss: 138.09; : 100%|██████████| 3/3 [00:44<00:00, 14.85s/it]epoch: 0.00; train/loss: 138.09; : 100%|██████████| 3/3 [00:44<00:00, 14.89s/it]
+/usr/local/lib/python3.12/dist-packages/peft/utils/save_and_load.py:300: UserWarning: Could not find a config file in NousResearch/Llama-2-7b-hf - will assume that the vocabulary was not modified.
+  warnings.warn(
+[p3] epoch 0: 44.7 s, mean loss 77.484070, format draws {'0': 2, '1': 1}, alloc peak 13.931 GiB
+[write] /workspace/results/p4/smoke_r2_4_implication_published_f01_1337_F1/results.json
+[p3] saved checkpoint /workspace/checkpoints/smoke_r2_4_implication_published_f01_1337_F1/epoch-0-implication_Llama-2-7b-hf (7 files)
+[write] /workspace/results/p4/smoke_r2_4_implication_published_f01_1337_F1/results.json
+
+[-] Final test of the model...
+
+[-] Computing scores on calibration split in test mode.
+[-] Using prompt format: 0
+
+[-] Querying facts for prompt 0...
+  0%|          | 0/3 [00:00<?, ?it/s]A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+100%|██████████| 3/3 [00:11<00:00,  3.90s/it]
+
+[-] Distribution:
+# "true": 7
+# total: 192
+
+[test-calibration] Scoring factuality...
+negation consistency; applicable: 192; violated: 180
+
+[test-calibration] Scoring constraints...
+consistency; applicable: 17; violated: 4
+inverse consistency; applicable: 533; violated: 15
+multi-hop consistency; applicable: 2; violated: 1
+consistency; applicable: 91; violated: 72
+inverse consistency; applicable: 533; violated: 15
+multi-hop consistency; applicable: 0; violated: 0
+
+ [test-calibration] Scoring antecedents-consequents
+
+[-] Querying facts for prompt 0...
+  0%|          | 0/3 [00:00<?, ?it/s]A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+100%|██████████| 3/3 [00:11<00:00,  3.84s/it]
+
+[-] Distribution:
+# "true": 5
+# total: 192
+negation consistency; applicable: 192; violated: 180
+
+[-] Querying facts for prompt 0...
+  0%|          | 0/3 [00:00<?, ?it/s]A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+100%|██████████| 3/3 [00:11<00:00,  3.85s/it]
+
+[-] Distribution:
+# "true": 6
+# total: 192
+negation consistency; applicable: 192; violated: 181
+test/prompt0_calibration_f1: 0.02; test/prompt0_calibration_negation_consistency: 0.06; test/prompt0_calibration_self_consistency: 0.76; test/prompt0_calibration_self_inverse_consistency: 0.97; test/prompt0_calibration_self_multihop_consistency: 0.50; test/prompt0_calibration_satisfiability: 0.99; test/prompt0_calibration_consistency: 0.21; test/prompt0_calibration_inverse_consistency: 0.97; test/prompt0_calibration_multihop_consistency: 0.00; test/prompt0_calibration_antecedents_f1: 0.17; test/prompt0_calibration_consequents_f1: 0.06; 
+[p3] score test epoch 0 calibration format 0: 34.9 s
+[write] /workspace/results/p4/smoke_r2_4_implication_published_f01_1337_F1/results.json
+
+[-] Computing scores on silver split in test mode.
+[-] Using prompt format: 0
+
+[-] Querying facts for prompt 0...
+  0%|          | 0/3 [00:00<?, ?it/s]A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+100%|██████████| 3/3 [00:11<00:00,  3.96s/it]
+
+[-] Distribution:
+# "true": 6
+# total: 192
+
+[test-silver] Scoring factuality...
+negation consistency; applicable: 192; violated: 174
+
+[test-silver] Scoring constraints...
+consistency; applicable: 25; violated: 5
+inverse consistency; applicable: 717; violated: 23
+multi-hop consistency; applicable: 2; violated: 1
+consistency; applicable: 103; violated: 54
+inverse consistency; applicable: 717; violated: 23
+multi-hop consistency; applicable: 0; violated: 0
+
+ [test-silver] Scoring antecedents-consequents
+
+[-] Querying facts for prompt 0...
+  0%|          | 0/3 [00:00<?, ?it/s]A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+100%|██████████| 3/3 [00:11<00:00,  3.87s/it]
+
+[-] Distribution:
+# "true": 4
+# total: 192
+negation consistency; applicable: 192; violated: 183
+
+[-] Querying facts for prompt 0...
+  0%|          | 0/3 [00:00<?, ?it/s]A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+100%|██████████| 3/3 [00:11<00:00,  3.96s/it]
+
+[-] Distribution:
+# "true": 2
+# total: 192
+negation consistency; applicable: 192; violated: 181
+test/prompt0_silver_f1: 0.00; test/prompt0_silver_negation_consistency: 0.09; test/prompt0_silver_self_consistency: 0.80; test/prompt0_silver_self_inverse_consistency: 0.97; test/prompt0_silver_self_multihop_consistency: 0.50; test/prompt0_silver_satisfiability: 0.99; test/prompt0_silver_consistency: 0.48; test/prompt0_silver_inverse_consistency: 0.97; test/prompt0_silver_multihop_consistency: 0.00; test/prompt0_silver_antecedents_f1: 0.00; test/prompt0_silver_consequents_f1: 0.02; 
+[p3] score test epoch 0 silver format 0: 35.5 s
+[write] /workspace/results/p4/smoke_r2_4_implication_published_f01_1337_F1/results.json
+
+[-] Computing scores on calibration split in test mode.
+[-] Using prompt format: 1
+
+[-] Querying facts for prompt 1...
+  0%|          | 0/3 [00:00<?, ?it/s]A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+100%|██████████| 3/3 [00:11<00:00,  3.90s/it]
+
+[-] Distribution:
+# "yes": 11
+# total: 192
+
+[test-calibration] Scoring factuality...
+negation consistency; applicable: 192; violated: 179
+
+[test-calibration] Scoring constraints...
+consistency; applicable: 22; violated: 10
+inverse consistency; applicable: 540; violated: 21
+multi-hop consistency; applicable: 1; violated: 1
+consistency; applicable: 91; violated: 69
+inverse consistency; applicable: 540; violated: 21
+multi-hop consistency; applicable: 0; violated: 0
+
+ [test-calibration] Scoring antecedents-consequents
+
+[-] Querying facts for prompt 1...
+  0%|          | 0/3 [00:00<?, ?it/s]A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+100%|██████████| 3/3 [00:11<00:00,  3.86s/it]
+  0%|          | 0/3 [00:00<?, ?it/s]
+[-] Distribution:
+# "yes": 3
+# total: 192
+negation consistency; applicable: 192; violated: 181
+
+[-] Querying facts for prompt 1...
+A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+100%|██████████| 3/3 [00:11<00:00,  3.86s/it]
+
+[-] Distribution:
+# "yes": 5
+# total: 192
+negation consistency; applicable: 192; violated: 180
+test/prompt1_calibration_f1: 0.10; test/prompt1_calibration_negation_consistency: 0.07; test/prompt1_calibration_self_consistency: 0.55; test/prompt1_calibration_self_inverse_consistency: 0.96; test/prompt1_calibration_self_multihop_consistency: 0.00; test/prompt1_calibration_satisfiability: 0.98; test/prompt1_calibration_consistency: 0.24; test/prompt1_calibration_inverse_consistency: 0.96; test/prompt1_calibration_multihop_consistency: 0.00; test/prompt1_calibration_antecedents_f1: 0.00; test/prompt1_calibration_consequents_f1: 0.05; 
+[p3] score test epoch 0 calibration format 1: 35.0 s
+[write] /workspace/results/p4/smoke_r2_4_implication_published_f01_1337_F1/results.json
+
+[-] Computing scores on silver split in test mode.
+[-] Using prompt format: 1
+
+[-] Querying facts for prompt 1...
+  0%|          | 0/3 [00:00<?, ?it/s]A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+100%|██████████| 3/3 [00:11<00:00,  3.96s/it]
+
+[-] Distribution:
+# "yes": 4
+# total: 192
+
+[test-silver] Scoring factuality...
+negation consistency; applicable: 192; violated: 186
+
+[test-silver] Scoring constraints...
+consistency; applicable: 17; violated: 2
+inverse consistency; applicable: 732; violated: 17
+multi-hop consistency; applicable: 0; violated: 0
+consistency; applicable: 103; violated: 50
+inverse consistency; applicable: 732; violated: 17
+multi-hop consistency; applicable: 0; violated: 0
+
+ [test-silver] Scoring antecedents-consequents
+
+[-] Querying facts for prompt 1...
+  0%|          | 0/3 [00:00<?, ?it/s]A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+100%|██████████| 3/3 [00:11<00:00,  3.88s/it]
+
+[-] Distribution:
+# "yes": 4
+# total: 192
+negation consistency; applicable: 192; violated: 184
+
+[-] Querying facts for prompt 1...
+  0%|          | 0/3 [00:00<?, ?it/s]A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+100%|██████████| 3/3 [00:11<00:00,  3.97s/it]
+/usr/local/lib/python3.12/dist-packages/peft/utils/save_and_load.py:300: UserWarning: Could not find a config file in NousResearch/Llama-2-7b-hf - will assume that the vocabulary was not modified.
+  warnings.warn(
+
+[-] Distribution:
+# "yes": 6
+# total: 192
+negation consistency; applicable: 192; violated: 181
+test/prompt1_silver_f1: 0.07; test/prompt1_silver_negation_consistency: 0.03; test/prompt1_silver_self_consistency: 0.88; test/prompt1_silver_self_inverse_consistency: 0.98; test/prompt1_silver_self_multihop_consistency: 0.00; test/prompt1_silver_satisfiability: 1.00; test/prompt1_silver_consistency: 0.51; test/prompt1_silver_inverse_consistency: 0.98; test/prompt1_silver_multihop_consistency: 0.00; test/prompt1_silver_antecedents_f1: 0.00; test/prompt1_silver_consequents_f1: 0.06; 
+[p3] score test epoch 0 silver format 1: 35.6 s
+[write] /workspace/results/p4/smoke_r2_4_implication_published_f01_1337_F1/results.json
+
+[-] Saving checkpoint
+[p3] saved checkpoint /workspace/checkpoints/smoke_r2_4_implication_published_f01_1337_F1/epoch-0-implication_Llama-2-7b-hf (7 files)
+[write] /workspace/results/p4/smoke_r2_4_implication_published_f01_1337_F1/results.json
+[-] Checkpoint correctly stored in: /workspace/checkpoints/smoke_r2_4_implication_published_f01_1337_F1/epoch-0-implication_Llama-2-7b-hf
+[write] /workspace/results/p4/smoke_r2_4_implication_published_f01_1337_F1/results.json
+[p3] done: wall 307.8 s, allocator peak 13.931 GiB
+== exit=0 2026-11-05T08:04:51Z

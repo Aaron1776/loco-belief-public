@@ -1,0 +1,29 @@
+job 35040249 on c3gpu-c2-u11 start 2026-10-29T08:52:43-06:00; account ucb-general partition aa100 qos gpu-normal gres 0 TresPerNode=gres/gpu:a100-40gb:1
+code 07c60a9346021f6e8e0eb86395fc4b66a42b372d; src/scripts clean: yes
+upstream e3fe10231a7a80308a4924050fb9c5eb6608f4fe; submodule clean: yes
+env /projects/user/software/anaconda/envs/loco_lms_pinned; module miniforge/24.11.3-0; python Python 3.10.13
+RUN_ID=fp32_f0_s1337_r2 CONFIG=configs/v10/eval_llama2_7b_zeroshot.json FORMATS=0 SPLITS=calibration silver EXTRA=
+Thu Oct 29 08:52:44 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 590.48.01              Driver Version: 590.48.01      CUDA Version: 13.1     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA A100-PCIE-40GB          On  |   00000000:21:00.0 Off |                    0 |
+| N/A   27C    P0             34W /  250W |       0MiB /  40960MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+locale before the exports: LANG=en_US.UTF-8 LC_ALL= PYTHONIOENCODING= PYTHONUTF8=; python preferred encoding UTF-8
+locale env: LANG=en_US.UTF-8 LC_ALL=C.UTF-8 PYTHONIOENCODING=utf-8 PYTHONUTF8=1
+locale -a (utf): C.utf8 en_AU.utf8 en_BW.utf8 en_CA.utf8 en_DK.utf8 en_GB.utf8 en_HK.utf8 en_IE.utf8 en_NZ.utf8 en_PH.utf8 en_SC.utf8 en_SG.utf8 en_US.utf8 en_US.utf8@ampm en_ZA.utf8 en_ZW.utf8 
+python preferred encoding and utf8_mode: UTF-8 1

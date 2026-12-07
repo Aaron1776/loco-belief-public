@@ -1,0 +1,10 @@
+# Every named class typed owl:Class, with rdfs:label and owl:deprecated (one row per combination).
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?c ?label ?dep WHERE {
+  ?c a owl:Class .
+  FILTER(isIRI(?c))
+  OPTIONAL { ?c rdfs:label ?label }
+  OPTIONAL { ?c owl:deprecated ?dep }
+}
